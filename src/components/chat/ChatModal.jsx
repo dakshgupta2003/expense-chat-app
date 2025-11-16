@@ -3,29 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
-
-// Mock responses for the chatbot
-const getMockResponse = (userMessage) => {
-  const lowerMessage = userMessage.toLowerCase();
-  
-  if (lowerMessage.includes('food') || lowerMessage.includes('eat')) {
-    return "You've spent ₹100 on food in November 2025. Your largest food expense was at HUNGERBOX (₹100).";
-  }
-  
-  if (lowerMessage.includes('travel') || lowerMessage.includes('uber')) {
-    return "Your travel expenses for November 2025 total ₹1,438. This includes Uber (₹38.70) and ABHIBUS (₹1,399.30).";
-  }
-  
-  if (lowerMessage.includes('total') || lowerMessage.includes('spent')) {
-    return "You've spent a total of ₹4,425 in November 2025. Your largest expense was the Goa Trip at ₹1,399.30.";
-  }
-  
-  if (lowerMessage.includes('save') || lowerMessage.includes('saving')) {
-    return "Based on your spending pattern, you could save approximately ₹500-800 monthly by reducing discretionary spending like food delivery.";
-  }
-  
-  return "I can help you analyze your spending! Try asking about specific categories like food, travel, or your total expenses.";
-};
+import QuickQuestions from './QuickQuestions';
+import SpendingDonutChart from './SpendingDonutChart';
+import { sendChatQuery, fetchCategorySpending } from '../../services/api';
 
 const suggestedQuestions = [
   "How much did I spend on food?",
@@ -34,7 +14,7 @@ const suggestedQuestions = [
   "Any saving tips?"
 ];
 
-const ChatModal = ({ isOpen, onClose }) => {
+const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -44,6 +24,10 @@ const ChatModal = ({ isOpen, onClose }) => {
     }
   ]);
   
+  const [isLoading, setIsLoading] = useState(false);
+  const [categorySpending, setCategorySpending] = useState({});
+  const [totalSpending, setTotalSpending] = useState(0);
+  const [chartLoading, setChartLoading] = useState(true);
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -54,7 +38,27 @@ const ChatModal = ({ isOpen, onClose }) => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = (text) => {
+  // Fetch category spending when modal opens
+  useEffect(() => {
+    if (isOpen && messages.length === 1) {
+      loadCategorySpending();
+    }
+  }, [isOpen]);
+
+  const loadCategorySpending = async () => {
+    try {
+      setChartLoading(true);
+      const data = await fetchCategorySpending(userId);
+      setCategorySpending(data.categorySpending);
+      setTotalSpending(data.totalSpending);
+    } catch (error) {
+      console.error('Error loading category spending:', error);
+    } finally {
+      setChartLoading(false);
+    }
+  };
+
+  const handleSendMessage = async (text) => {
     // Add user message
     const userMessage = {
       id: Date.now(),
@@ -64,17 +68,42 @@ const ChatModal = ({ isOpen, onClose }) => {
     };
     
     setMessages(prev => [...prev, userMessage]);
+    setIsLoading(true);
 
-    // Simulate bot thinking and response
-    setTimeout(() => {
+    try {
+      // Call backend API
+      const response = await sendChatQuery(text, userId);
+      
+      // Debug logging
+      console.log('Chatbot response:', response);
+      console.log('Visualization data:', response.visualization);
+      
+      // Format quick response with "Answer" label
+      let responseText = response.text || response;
+      if (response.is_quick_response) {
+        responseText = `**Answer**\n\n**Q: ${text}**\n\n${responseText}`;
+      }
+      
       const botMessage = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: getMockResponse(text),
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        text: responseText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        visualization: response.visualization || null
       };
       setMessages(prev => [...prev, botMessage]);
-    }, 800);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      const errorMessage = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: 'Sorry, I encountered an error. Please make sure the backend is running and try again.',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSuggestedQuestion = (question) => {
@@ -122,14 +151,49 @@ const ChatModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide">
-              <div className="max-w-2xl mx-auto">
+            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide" style={{ overflowX: 'visible' }}>
+              <div className="max-w-2xl mx-auto" style={{ position: 'relative', overflow: 'visible' }}>
                 {messages.map((message) => (
                   <ChatMessage key={message.id} message={message} />
                 ))}
                 
+                {/* Donut Chart - Show only when first message and no user messages yet */}
+                {messages.length === 1 && !isLoading && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mt-6 bg-gray-50 rounded-2xl p-4"
+                    style={{ overflow: 'visible', position: 'relative' }}
+                  >
+                    {chartLoading ? (
+                      <div className="flex items-center justify-center py-12">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                        <span className="ml-3 text-gray-600">Loading chart...</span>
+                      </div>
+                    ) : (
+                      <SpendingDonutChart
+                        categorySpending={categorySpending}
+                        totalSpending={totalSpending}
+                      />
+                    )}
+                  </motion.div>
+                )}
+                
+                {/* Loading indicator */}
+                {isLoading && (
+                  <div className="flex items-center gap-2 p-3">
+                    <div className="flex gap-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                    </div>
+                    <span className="text-sm text-gray-500">Thinking...</span>
+                  </div>
+                )}
+                
                 {/* Suggested Questions */}
-                {messages.length === 1 && (
+                {messages.length === 1 && !isLoading && (
                   <div className="mt-6">
                     <p className="text-xs text-gray-500 mb-3 text-center">Quick questions:</p>
                     <div className="grid grid-cols-2 gap-2">
@@ -150,6 +214,9 @@ const ChatModal = ({ isOpen, onClose }) => {
               </div>
             </div>
 
+            {/* Quick Questions - Only show after user has sent at least one message */}
+            {messages.length > 1 && <QuickQuestions onQuestionClick={handleSendMessage} />}
+            
             {/* Input Area */}
             <ChatInput onSendMessage={handleSendMessage} />
           </motion.div>

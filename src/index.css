@@ -48,3 +48,19 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Recharts tooltip styling to prevent overlap */
+.recharts-tooltip-wrapper {
+  z-index: 9999 !important;
+  pointer-events: none !important;
+}
+
+.recharts-default-tooltip {
+  background-color: rgba(17, 24, 39, 0.98) !important;
+  border: 2px solid rgba(55, 65, 81, 0.9) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+}

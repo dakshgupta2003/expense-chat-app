@@ -1,19 +1,20 @@
-import { X, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
-import { sendMessage, formatTransactionData } from '../../services/chatApi';
-import { detectIntent, getLocalResponse, INTENT } from '../../utils/intentDetector';
+import QuickQuestions from './QuickQuestions';
+import SpendingDonutChart from './SpendingDonutChart';
+import { sendChatQuery, fetchCategorySpending } from '../../services/api';
 
 const suggestedQuestions = [
-  "Show me my transactions this month",
-  "What are my recent expenses?",
-  "Show my top spending categories",
-  "Show me my 2 recent transactions"
+  "How much did I spend on food?",
+  "Show my travel expenses",
+  "What's my total spending?",
+  "Any saving tips?"
 ];
 
-const ChatModal = ({ isOpen, onClose }) => {
+const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -22,9 +23,11 @@ const ChatModal = ({ isOpen, onClose }) => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [sessionId] = useState(() => `session-${Date.now()}`);
   
+  const [isLoading, setIsLoading] = useState(false);
+  const [categorySpending, setCategorySpending] = useState({});
+  const [totalSpending, setTotalSpending] = useState(0);
+  const [chartLoading, setChartLoading] = useState(true);
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -34,6 +37,26 @@ const ChatModal = ({ isOpen, onClose }) => {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Fetch category spending when modal opens
+  useEffect(() => {
+    if (isOpen && messages.length === 1) {
+      loadCategorySpending();
+    }
+  }, [isOpen]);
+
+  const loadCategorySpending = async () => {
+    try {
+      setChartLoading(true);
+      const data = await fetchCategorySpending(userId);
+      setCategorySpending(data.categorySpending);
+      setTotalSpending(data.totalSpending);
+    } catch (error) {
+      console.error('Error loading category spending:', error);
+    } finally {
+      setChartLoading(false);
+    }
+  };
 
   const handleSendMessage = async (text) => {
     // Add user message
@@ -45,75 +68,39 @@ const ChatModal = ({ isOpen, onClose }) => {
     };
     
     setMessages(prev => [...prev, userMessage]);
-
-    // 🧠 STEP 1: Detect Intent (Frontend Quick Filter)
-    const intent = detectIntent(text);
-    console.log('🎯 Detected intent:', intent, 'for message:', text);
-
-    // 💬 Handle conversational intents locally (no API call)
-    if (intent !== INTENT.DATA_QUERY) {
-      console.log('✅ Handling locally - no backend call needed');
-      
-      // Simulate brief thinking time for natural feel
-      setIsLoading(true);
-      setTimeout(() => {
-        const botMessage = {
-          id: Date.now() + 1,
-          sender: 'bot',
-          text: getLocalResponse(intent, text),
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          isLocal: true, // Mark as local response
-        };
-        
-        setMessages(prev => [...prev, botMessage]);
-        setIsLoading(false);
-      }, 500); // Brief delay for natural conversation flow
-      
-      return; // Don't call backend API
-    }
-
-    // 📊 DATA QUERY: Call backend API with AI + Elasticsearch
-    console.log('📡 Data query detected - calling backend API...');
     setIsLoading(true);
 
     try {
-      // Call the real backend API
-      const response = await sendMessage(text, sessionId);
+      // Call backend API (Python FastAPI + Azure OpenAI)
+      const response = await sendChatQuery(text, userId);
       
-      // Format the response
-      let botText = response.message;
-      let transactionData = null;
+      // Debug logging
+      console.log('Chatbot response:', response);
+      console.log('Visualization data:', response.visualization);
       
-      if (response.success && response.data) {
-        transactionData = formatTransactionData(response.data);
-        
-        // If we have transaction data, enhance the message
-        if (transactionData && transactionData.total > 0) {
-          botText += `\n\n📊 Found ${transactionData.total} transaction${transactionData.total > 1 ? 's' : ''}`;
-        }
+      // Format quick response with "Answer" label
+      let responseText = response.text || response;
+      if (response.is_quick_response) {
+        responseText = `**Answer**\n\n**Q: ${text}**\n\n${responseText}`;
       }
-
+      
       const botMessage = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: botText,
+        text: responseText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        transactionData, // Attach transaction data for special rendering
+        visualization: response.visualization || null
       };
       
       setMessages(prev => [...prev, botMessage]);
     } catch (error) {
       console.error('Error sending message:', error);
-      
-      // Add error message
       const errorMessage = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: `⚠️ Sorry, I encountered an error: ${error.message}. Please make sure the backend server is running on port 3001.`,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        isError: true,
+        text: 'Sorry, I encountered an error. Please make sure the backend is running and try again.',
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
-      
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
@@ -167,28 +154,44 @@ const ChatModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide">
-              <div className="max-w-2xl mx-auto">
+            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide" style={{ overflowX: 'visible' }}>
+              <div className="max-w-2xl mx-auto" style={{ position: 'relative', overflow: 'visible' }}>
                 {messages.map((message) => (
                   <ChatMessage key={message.id} message={message} />
                 ))}
                 
-                {/* Loading Indicator */}
-                {isLoading && (
-                  <div className="flex items-start gap-3 mb-4">
-                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
-                      <Sparkles className="w-4 h-4 text-white" />
-                    </div>
-                    <div className="bg-gray-100 rounded-2xl px-4 py-3 max-w-[80%]">
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
-                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
-                        </div>
-                        <span className="text-xs text-gray-500">Analyzing your expenses...</span>
+                {/* Donut Chart - Show only when first message and no user messages yet */}
+                {messages.length === 1 && !isLoading && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.2 }}
+                    className="mt-6 bg-gray-50 rounded-2xl p-4"
+                    style={{ overflow: 'visible', position: 'relative' }}
+                  >
+                    {chartLoading ? (
+                      <div className="flex items-center justify-center py-12">
+                        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+                        <span className="ml-3 text-gray-600">Loading chart...</span>
                       </div>
+                    ) : (
+                      <SpendingDonutChart
+                        categorySpending={categorySpending}
+                        totalSpending={totalSpending}
+                      />
+                    )}
+                  </motion.div>
+                )}
+                
+                {/* Loading indicator */}
+                {isLoading && (
+                  <div className="flex items-center gap-2 p-3">
+                    <div className="flex gap-1">
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                      <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
                     </div>
+                    <span className="text-sm text-gray-500">Thinking...</span>
                   </div>
                 )}
                 
@@ -215,6 +218,9 @@ const ChatModal = ({ isOpen, onClose }) => {
               </div>
             </div>
 
+            {/* Quick Questions - Only show after user has sent at least one message */}
+            {messages.length > 1 && <QuickQuestions onQuestionClick={handleSendMessage} />}
+            
             {/* Input Area */}
             <ChatInput onSendMessage={handleSendMessage} disabled={isLoading} />
           </motion.div>
@@ -225,4 +231,3 @@ const ChatModal = ({ isOpen, onClose }) => {
 };
 
 export default ChatModal;
-

@@ -1,0 +1,175 @@
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+
+/**
+ * Transform backend transaction to frontend format
+ */
+const transformTransaction = (backendTxn) => {
+  const category = backendTxn.tags?.tag || 'Other';
+  const isDebit = backendTxn.txnIndicator === 2;
+  const participant = backendTxn.participants?.find(p => p.name && p.name !== 'User') || backendTxn.participants?.[1];
+  const merchant = participant?.name || 'Merchant';
+  
+  // Map category to frontend format
+  const categoryMap = {
+    'Shopping': { name: 'Shopping', color: 'bg-purple-100 text-purple-700', icon: 'shopping-bag' },
+    'Money Transfer': { name: 'Money Transfer', color: 'bg-green-100 text-green-700', icon: 'user' },
+    'Groceries': { name: 'Groceries', color: 'bg-cyan-100 text-cyan-700', icon: 'store' },
+    'Food': { name: 'Food', color: 'bg-orange-100 text-orange-700', icon: 'utensils' },
+    'Transport': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    'Bills & Recharges': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    'Entertainment': { name: 'Entertainment', color: 'bg-pink-100 text-pink-700', icon: 'film' },
+    'Healthcare': { name: 'Healthcare', color: 'bg-red-100 text-red-700', icon: 'heart' },
+    'Education': { name: 'Education', color: 'bg-yellow-100 text-yellow-700', icon: 'book' },
+    'Travel': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    'Investment': { name: 'Investment', color: 'bg-emerald-100 text-emerald-700', icon: 'trending-up' },
+    'Recharge': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' }
+  };
+
+  const categoryInfo = categoryMap[category] || { 
+    name: category, 
+    color: 'bg-gray-100 text-gray-700', 
+    icon: 'circle' 
+  };
+
+  // Convert amount from paisa to rupees
+  const amount = backendTxn.amount / 100;
+  
+  // Convert timestamp to date
+  const date = new Date(backendTxn.txnDate);
+
+  return {
+    id: backendTxn.txnId,
+    merchant: merchant,
+    amount: isDebit ? -Math.abs(amount) : Math.abs(amount),
+    type: isDebit ? 'debit' : 'credit',
+    date: date.toISOString(),
+    category: categoryInfo.name,
+    icon: categoryInfo.icon,
+    categoryColor: categoryInfo.color,
+    bank: {
+      name: participant?.bankData?.bankName || 'Bank',
+      logo: participant?.bankData?.bankName?.includes('ICICI') 
+        ? '/banks/icici_bank_logo.jpg' 
+        : '/banks/pnb_bank_logo.png'
+    }
+  };
+};
+
+/**
+ * Fetch transactions from backend
+ */
+export const fetchTransactions = async (userId = '14869243', limit = 50, offset = 0) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/transactions?user_id=${userId}&limit=${limit}&offset=${offset}`
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return data.map(transformTransaction);
+  } catch (error) {
+    console.error('Error fetching transactions:', error);
+    throw error;
+  }
+};
+
+/**
+ * Fetch spending summary from backend
+ */
+export const fetchSpendingSummary = async (userId = '14869243') => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/analytics/summary?user_id=${userId}`
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return {
+      currentMonthSpending: data.current_month_spending || 0,
+      totalSpending: data.total_spending || 0,
+      month: new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+    };
+  } catch (error) {
+    console.error('Error fetching spending summary:', error);
+    throw error;
+  }
+};
+
+/**
+ * Calculate balance from transactions
+ */
+export const calculateBalance = (transactions) => {
+  const total = transactions.reduce((sum, txn) => sum + txn.amount, 0);
+  // Assuming starting balance, you might want to get this from backend
+  const startingBalance = 10000; // This could come from backend
+  return startingBalance + total;
+};
+
+/**
+ * Fetch category-wise spending for chart (current month only)
+ */
+export const fetchCategorySpending = async (userId = '14869243') => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/analytics/categories/current-month?user_id=${userId}`
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return {
+      categorySpending: data.category_spending || {},
+      totalSpending: data.total_spending || 0
+    };
+  } catch (error) {
+    console.error('Error fetching category spending:', error);
+    throw error;
+  }
+};
+
+/**
+ * Send chat query to backend
+ */
+export const sendChatQuery = async (query, userId = '14869243', conversationId = null) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/chatbot/query`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        query,
+        user_id: userId,
+        conversation_id: conversationId || userId  // Use userId as conversation_id for context tracking
+      })
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    // Debug logging
+    console.log('API Response:', data);
+    console.log('Visualization in response:', data.visualization);
+    
+    // Return full response including visualization data
+    return {
+      text: data.response || 'Sorry, I could not process your query.',
+      visualization: data.visualization || null,
+      is_quick_response: data.is_quick_response || false
+    };
+  } catch (error) {
+    console.error('Error sending chat query:', error);
+    throw error;
+  }
+};
+

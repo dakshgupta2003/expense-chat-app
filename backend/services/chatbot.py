@@ -1,0 +1,405 @@
+import os
+from typing import List, Dict, Any, Optional
+from openai import AzureOpenAI
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+from ..models.transaction import Transaction
+from ..services.analytics import (
+    get_category_spending,
+    get_month_over_month_comparison,
+    get_top_categories,
+    get_total_spending,
+    get_current_month_spending,
+    get_spending_trends
+)
+from ..services.investment import (
+    generate_investment_suggestions,
+    get_category_investment_opportunity
+)
+from ..services.gold_price import get_paytm_gold_investment_info
+from ..services.quick_responses import get_quick_response
+
+# Initialize Azure OpenAI client
+def get_openai_client():
+    """Get Azure OpenAI client"""
+    return AzureOpenAI(
+        azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT", "https://<your-endpoint>.openai.azure.com/"),
+        api_key=os.getenv("AZURE_OPENAI_KEY", os.getenv("AZURE_OPENAI_API_KEY", "<your-api-key>")),  # Support both variable names
+        api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-08-01-preview")
+    )
+
+
+def extract_analytics_data(transactions: List[Transaction]) -> Dict[str, Any]:
+    """Extract analytics data from transactions for context"""
+    return {
+        "total_spending": get_total_spending(transactions),
+        "current_month_spending": get_current_month_spending(transactions),
+        "category_spending": get_category_spending(transactions),
+        "top_categories": get_top_categories(transactions, top_n=5),
+        "mom_comparison": get_month_over_month_comparison(transactions),
+        "total_transactions": len(transactions)
+    }
+
+
+def detect_query_type_and_extract_viz_data(query: str, transactions: List[Transaction], previous_context: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """Detect query type and extract visualization data if applicable"""
+    query_lower = query.lower()
+    
+    # Category keywords mapping
+    category_keywords = {
+        "Food": ["food", "restaurant", "dining", "groceries", "eat", "zomato", "swiggy"],
+        "Travel": ["travel", "trip", "flight", "hotel"],
+        "Transport": ["transport", "uber", "ola", "metro", "cab"],
+        "Shopping": ["shopping", "purchase", "buy", "amazon", "flipkart"],
+        "Entertainment": ["entertainment", "movie", "streaming", "music", "netflix", "prime"],
+        "Bills & Recharges": ["bill", "utility", "electricity", "water", "internet", "recharge"],
+        "Money Transfer": ["transfer", "send money", "p2p"],
+        "Healthcare": ["health", "pharmacy", "medicine", "hospital"],
+        "Education": ["education", "course", "tuition"]
+    }
+    
+    # Detect mentioned category
+    mentioned_category = None
+    for category, keywords in category_keywords.items():
+        if any(kw in query_lower for kw in keywords):
+            mentioned_category = category
+            break
+    
+    # Check for transaction list queries (e.g., "show me all my transactions for travel", "what were my transactions")
+    transaction_list_keywords = [
+        "all my transactions", "list of transactions", "show transactions", 
+        "my transactions for", "transactions in", "transactions for",
+        "what were my transactions", "what are my transactions"
+    ]
+    
+    # Check if this is a transaction list query (should be checked BEFORE chart queries)
+    is_transaction_list_query = any(keyword in query_lower for keyword in transaction_list_keywords)
+    
+    # Check if query mentions "this month" or "current month"
+    is_current_month_query = any(phrase in query_lower for phrase in ["this month", "current month", "for this month", "in this month"])
+    
+    # Use previous context if current query doesn't mention a category but previous query did
+    # This handles follow-up queries like "show the transactions please" after "show all my food spends"
+    if not mentioned_category and previous_context and previous_context.get("category"):
+        # Check if query is asking for transactions/list (follow-up query)
+        follow_up_keywords = ["show", "transactions", "list", "please", "them", "those", "it", "the"]
+        if any(keyword in query_lower for keyword in follow_up_keywords):
+            mentioned_category = previous_context.get("category")
+            # Also inherit current month filter if it was in previous context
+            if previous_context.get("is_current_month"):
+                is_current_month_query = True
+            # If previous query was about transactions, this follow-up is also a transaction list query
+            if previous_context.get("query_type") == "transaction_list" or is_transaction_list_query:
+                is_transaction_list_query = True
+    
+    if is_transaction_list_query and mentioned_category:
+        # Filter transactions by category
+        from ..utils.category_mapper import get_category_from_transaction
+        from datetime import datetime
+        
+        filtered_transactions = [
+            txn for txn in transactions
+            if txn.txnIndicator == 2 and get_category_from_transaction(txn) == mentioned_category
+        ]
+        
+        # Filter by current month if requested
+        if is_current_month_query:
+            now = datetime.now()
+            current_month_start = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            current_month_start_ts = int(current_month_start.timestamp() * 1000)
+            filtered_transactions = [
+                txn for txn in filtered_transactions
+                if txn.txnDate >= current_month_start_ts
+            ]
+        
+        # Sort by date (newest first) and limit to 50
+        filtered_transactions.sort(key=lambda x: x.txnDate, reverse=True)
+        filtered_transactions = filtered_transactions[:50]
+        
+        # Convert to list of dicts for JSON serialization
+        transaction_list = []
+        for txn in filtered_transactions:
+            participant = txn.participants[1] if len(txn.participants) > 1 else txn.participants[0] if txn.participants else None
+            merchant_name = participant.name if participant else "Unknown"
+            transaction_list.append({
+                "txnId": txn.txnId,
+                "amount": round(txn.amount / 100.0, 2),
+                "merchant": merchant_name,
+                "date": txn.txnDate,
+                "category": mentioned_category
+            })
+        
+        return {
+            "type": "transaction_list",
+            "category": mentioned_category,
+            "transactions": transaction_list,
+            "count": len(transaction_list)
+        }
+    
+    # Check for month-over-month queries
+    mom_keywords = ["month over month", "month-over-month", "mom", "compare months", "monthly comparison", "spending over months"]
+    if any(keyword in query_lower for keyword in mom_keywords):
+        mom_data = get_month_over_month_comparison(transactions)
+        
+        if mentioned_category and mentioned_category in mom_data.get("category_wise", {}):
+            # Return category-specific MoM data
+            category_mom = mom_data["category_wise"][mentioned_category]
+            # Sort by month chronologically (oldest first)
+            sorted_category_mom = sorted(category_mom, key=lambda x: x["month"])
+            return {
+                "type": "category_mom",
+                "category": mentioned_category,
+                "data": sorted_category_mom[-6:] if len(sorted_category_mom) > 6 else sorted_category_mom,  # Last 6 months
+                "chart_type": "bar"
+            }
+        else:
+            # Return overall MoM data
+            monthly_totals = mom_data.get("monthly_totals", {})
+            # Sort months chronologically (oldest first) and take last 6
+            sorted_items = sorted(monthly_totals.items())
+            chart_data = [
+                {"month": month, "amount": amount}
+                for month, amount in sorted_items[-6:]  # Last 6 months
+            ]
+            return {
+                "type": "mom",
+                "data": chart_data,
+                "chart_type": "bar"
+            }
+    
+    # Check for category spending queries - prefer MoM if available (but not transaction lists)
+    # Skip if this is a transaction list query
+    if not is_transaction_list_query and mentioned_category and ("spend" in query_lower or "expense" in query_lower or "cost" in query_lower or "show" in query_lower):
+        # For category expense queries, prefer showing MoM data if available
+        mom_data = get_month_over_month_comparison(transactions)
+        if mentioned_category in mom_data.get("category_wise", {}):
+            category_mom = mom_data["category_wise"][mentioned_category]
+            if len(category_mom) > 1:  # Only show MoM if we have multiple months
+                sorted_category_mom = sorted(category_mom, key=lambda x: x["month"])
+                return {
+                    "type": "category_mom",
+                    "category": mentioned_category,
+                    "data": sorted_category_mom[-6:] if len(sorted_category_mom) > 6 else sorted_category_mom,
+                    "chart_type": "bar"
+                }
+        
+        # Fallback to total category spending if MoM not available
+        category_spending = get_category_spending(transactions)
+        if mentioned_category in category_spending:
+            return {
+                "type": "category_spending",
+                "category": mentioned_category,
+                "amount": category_spending[mentioned_category],
+                "chart_type": "donut"
+            }
+    
+    # Check for overall category breakdown
+    if any(keyword in query_lower for keyword in ["category", "categories", "breakdown", "spending by category"]):
+        category_spending = get_category_spending(transactions)
+        chart_data = [
+            {"name": cat, "value": round(amt, 2)}
+            for cat, amt in sorted(category_spending.items(), key=lambda x: x[1], reverse=True)[:8]
+        ]
+        return {
+            "type": "category_breakdown",
+            "data": chart_data,
+            "chart_type": "donut"
+        }
+    
+    # Check for gold/investment queries - return gold price chart
+    gold_keywords = ["gold", "paytm gold", "invest in gold"]
+    if any(keyword in query_lower for keyword in gold_keywords):
+        from ..services.gold_price import get_paytm_gold_investment_info
+        gold_data = get_paytm_gold_investment_info()
+        return {
+            "type": "gold_price",
+            "data": gold_data["price_history"],
+            "current_price": gold_data["current_price_per_gram"],
+            "returns_2_years": gold_data["returns_2_years"],
+            "chart_type": "line"
+        }
+    
+    return None
+
+
+def process_chatbot_query(
+    query: str,
+    transactions: List[Transaction],
+    user_id: str,
+    previous_context: Optional[Dict[str, Any]] = None
+) -> Dict[str, Any]:
+    """Process a chatbot query and return response"""
+    
+    # Check for quick responses first (predefined answers for common questions)
+    quick_response = get_quick_response(query)
+    if quick_response:
+        return {
+            "response": quick_response,
+            "query": query,
+            "analytics_data": {},
+            "has_investment_suggestion": False,
+            "visualization": None,
+            "is_quick_response": True
+        }
+    
+    # Extract analytics data for context
+    analytics_data = extract_analytics_data(transactions)
+    
+    # Build system prompt
+    system_prompt = """You are a helpful financial assistant for Paytm users. You help users understand their transaction history and spending patterns.
+
+You have access to the user's transaction data and analytics. When answering questions:
+1. Be conversational and friendly
+2. Use Indian Rupee (₹) format for amounts
+3. Provide specific numbers from the data when available
+4. Keep responses concise but informative
+5. If asked about spending in a category, provide the amount and percentage of total spending
+6. For month-over-month comparisons, highlight the change percentage
+7. Format your responses with markdown:
+   - Use **bold** for important numbers and amounts
+   - Use line breaks (\\n) to separate sections
+   - Use bullet points (-) for lists
+   - Use clear headings and structure
+8. IMPORTANT: Only suggest investment opportunities when the user explicitly asks about investments, savings, future planning, or financial planning. Do NOT proactively suggest investments in regular spending queries.
+
+Example format:
+**Total Spending:** ₹50,000
+**Current Month:** ₹15,000
+
+Month-wise breakdown:
+- November 2025: ₹15,000
+- October 2025: ₹18,000
+- September 2025: ₹17,000
+
+Available data:
+- Total spending: ₹{total_spending}
+- Current month spending: ₹{current_month_spending}
+- Top categories: {top_categories}
+- Category-wise spending: {category_spending}
+- Month-over-month comparison: {mom_comparison}
+
+When users explicitly ask about investment opportunities, savings, or future planning, you should recommend Paytm's investment products:
+- **Paytm Money**: For stock market investments (Nifty50, mutual funds) with 12% CAGR
+- **Paytm Gold**: For gold investments with historical returns. Mention the current gold price and returns over the last 2 years.
+
+Always mention both products when giving investment advice.""".format(
+        total_spending=analytics_data["total_spending"],
+        current_month_spending=analytics_data["current_month_spending"],
+        top_categories=analytics_data["top_categories"],
+        category_spending=analytics_data["category_spending"],
+        mom_comparison=analytics_data["mom_comparison"]
+    )
+    
+    # Try to get investment suggestions only if query is specifically about investments/savings/future planning
+    investment_context = ""
+    investment_keywords = [
+        "investment", "invest", "investments", "investing",
+        "savings", "save money", "saving money", "save for", "saving tips", "savings tips",
+        "future plan", "future planning", "plan for future",
+        "find money", "make money", "earn money",
+        "retirement", "retirement plan", "retirement planning",
+        "mutual fund", "mutual funds", "stocks", "nifty", "sip",
+        "financial planning", "wealth", "wealth creation",
+        "gold", "paytm gold", "paytm money"
+    ]
+    
+    query_lower_for_investment = query.lower()
+    investment_data = None
+    gold_data = None
+    
+    # Only show investment advice if query explicitly mentions investment-related topics
+    if any(keyword in query_lower_for_investment for keyword in investment_keywords):
+        suggestions = generate_investment_suggestions(transactions)
+        
+        # Get Paytm Gold information for cross-selling
+        gold_data = get_paytm_gold_investment_info()
+        
+        if suggestions:
+            top_suggestion = suggestions[0]
+            investment_data = {
+                "suggestions": suggestions,
+                "top_suggestion": top_suggestion
+            }
+            
+            # Build investment context with Paytm products
+            gold_returns = gold_data["returns_2_years"]["return_percentage"]
+            investment_context = f"\n\nInvestment Opportunities:\n\n1. **Paytm Money (Stocks)**: {top_suggestion['message']} In 5 years, you could have ₹{top_suggestion['projections']['5_years']['future_value']:.2f} by investing ₹{top_suggestion['suggested_monthly_investment']:.2f}/month in Nifty50 with 12% CAGR.\n\n2. **Paytm Gold**: Gold has seen {gold_returns:.1f}% returns in the last 2 years. Current price: ₹{gold_data['current_price_per_gram']:.2f}/gram. You can start investing in gold from just ₹1 with secure digital storage."
+    
+    # Build user prompt with context
+    user_prompt = f"{query}\n\n{investment_context}"
+    
+    try:
+        client = get_openai_client()
+        # Use AZURE_DEPLOYMENT_NAME or AZURE_MODEL_NAME, fallback to AZURE_OPENAI_MODEL
+        model_name = os.getenv("AZURE_DEPLOYMENT_NAME") or os.getenv("AZURE_MODEL_NAME") or os.getenv("AZURE_OPENAI_MODEL", "gpt-4o")
+        response = client.chat.completions.create(
+            model=model_name,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ],
+            temperature=0.7,
+            max_tokens=500
+        )
+        
+        answer = response.choices[0].message.content
+        
+        # Detect if visualization is needed (use previous context for follow-up queries)
+        viz_data = detect_query_type_and_extract_viz_data(query, transactions, previous_context)
+        
+        # If investment query and no visualization yet, add gold price chart
+        if bool(investment_context) and not viz_data and gold_data:
+            viz_data = {
+                "type": "gold_price",
+                "data": gold_data["price_history"],
+                "current_price": gold_data["current_price_per_gram"],
+                "returns_2_years": gold_data["returns_2_years"],
+                "chart_type": "line"
+            }
+        
+        result = {
+            "response": answer,
+            "query": query,
+            "analytics_data": analytics_data,
+            "has_investment_suggestion": bool(investment_context),
+            "visualization": viz_data
+        }
+        
+        # Add investment data if available
+        if investment_data:
+            result["investment_data"] = investment_data
+        if gold_data:
+            result["gold_data"] = gold_data
+        
+        return result
+    except Exception as e:
+        # Fallback response if OpenAI fails
+        # Still try to detect visualization even on error
+        viz_data = detect_query_type_and_extract_viz_data(query, transactions, previous_context)
+        
+        return {
+            "response": f"I apologize, but I'm having trouble processing your query right now. However, I can tell you that your total spending is ₹{analytics_data['total_spending']} and your current month spending is ₹{analytics_data['current_month_spending']}. Please try again later.",
+            "query": query,
+            "analytics_data": analytics_data,
+            "error": str(e),
+            "visualization": viz_data
+        }
+
+
+def get_quick_insights(transactions: List[Transaction]) -> Dict[str, Any]:
+    """Get quick insights for the user"""
+    trends = get_spending_trends(transactions)
+    suggestions = generate_investment_suggestions(transactions)
+    
+    return {
+        "insights": {
+            "total_spending": trends["total_spending"],
+            "current_month": trends["current_month_spending"],
+            "top_category": trends["top_categories"][0] if trends["top_categories"] else None,
+            "mom_change": trends["mom_comparison"].get("mom_percentage_change", 0)
+        },
+        "investment_suggestions": suggestions[:3] if suggestions else []
+    }
+

@@ -1,37 +1,16 @@
-import { X, Sparkles } from 'lucide-react';
+import { X, Sparkles, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
-
-// Mock responses for the chatbot
-const getMockResponse = (userMessage) => {
-  const lowerMessage = userMessage.toLowerCase();
-  
-  if (lowerMessage.includes('food') || lowerMessage.includes('eat')) {
-    return "You've spent ₹100 on food in November 2025. Your largest food expense was at HUNGERBOX (₹100).";
-  }
-  
-  if (lowerMessage.includes('travel') || lowerMessage.includes('uber')) {
-    return "Your travel expenses for November 2025 total ₹1,438. This includes Uber (₹38.70) and ABHIBUS (₹1,399.30).";
-  }
-  
-  if (lowerMessage.includes('total') || lowerMessage.includes('spent')) {
-    return "You've spent a total of ₹4,425 in November 2025. Your largest expense was the Goa Trip at ₹1,399.30.";
-  }
-  
-  if (lowerMessage.includes('save') || lowerMessage.includes('saving')) {
-    return "Based on your spending pattern, you could save approximately ₹500-800 monthly by reducing discretionary spending like food delivery.";
-  }
-  
-  return "I can help you analyze your spending! Try asking about specific categories like food, travel, or your total expenses.";
-};
+import { sendMessage, formatTransactionData } from '../../services/chatApi';
+import { detectIntent, getLocalResponse, INTENT } from '../../utils/intentDetector';
 
 const suggestedQuestions = [
-  "How much did I spend on food?",
-  "Show my travel expenses",
-  "What's my total spending?",
-  "Any saving tips?"
+  "Show me my transactions this month",
+  "What are my recent expenses?",
+  "Show my top spending categories",
+  "Show me my 2 recent transactions"
 ];
 
 const ChatModal = ({ isOpen, onClose }) => {
@@ -43,6 +22,8 @@ const ChatModal = ({ isOpen, onClose }) => {
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [sessionId] = useState(() => `session-${Date.now()}`);
   
   const messagesEndRef = useRef(null);
 
@@ -54,7 +35,7 @@ const ChatModal = ({ isOpen, onClose }) => {
     scrollToBottom();
   }, [messages]);
 
-  const handleSendMessage = (text) => {
+  const handleSendMessage = async (text) => {
     // Add user message
     const userMessage = {
       id: Date.now(),
@@ -65,20 +46,84 @@ const ChatModal = ({ isOpen, onClose }) => {
     
     setMessages(prev => [...prev, userMessage]);
 
-    // Simulate bot thinking and response
-    setTimeout(() => {
+    // 🧠 STEP 1: Detect Intent (Frontend Quick Filter)
+    const intent = detectIntent(text);
+    console.log('🎯 Detected intent:', intent, 'for message:', text);
+
+    // 💬 Handle conversational intents locally (no API call)
+    if (intent !== INTENT.DATA_QUERY) {
+      console.log('✅ Handling locally - no backend call needed');
+      
+      // Simulate brief thinking time for natural feel
+      setIsLoading(true);
+      setTimeout(() => {
+        const botMessage = {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: getLocalResponse(intent, text),
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          isLocal: true, // Mark as local response
+        };
+        
+        setMessages(prev => [...prev, botMessage]);
+        setIsLoading(false);
+      }, 500); // Brief delay for natural conversation flow
+      
+      return; // Don't call backend API
+    }
+
+    // 📊 DATA QUERY: Call backend API with AI + Elasticsearch
+    console.log('📡 Data query detected - calling backend API...');
+    setIsLoading(true);
+
+    try {
+      // Call the real backend API
+      const response = await sendMessage(text, sessionId);
+      
+      // Format the response
+      let botText = response.message;
+      let transactionData = null;
+      
+      if (response.success && response.data) {
+        transactionData = formatTransactionData(response.data);
+        
+        // If we have transaction data, enhance the message
+        if (transactionData && transactionData.total > 0) {
+          botText += `\n\n📊 Found ${transactionData.total} transaction${transactionData.total > 1 ? 's' : ''}`;
+        }
+      }
+
       const botMessage = {
         id: Date.now() + 1,
         sender: 'bot',
-        text: getMockResponse(text),
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        text: botText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        transactionData, // Attach transaction data for special rendering
       };
+      
       setMessages(prev => [...prev, botMessage]);
-    }, 800);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      
+      // Add error message
+      const errorMessage = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: `⚠️ Sorry, I encountered an error: ${error.message}. Please make sure the backend server is running on port 3001.`,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isError: true,
+      };
+      
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSuggestedQuestion = (question) => {
-    handleSendMessage(question);
+    if (!isLoading) {
+      handleSendMessage(question);
+    }
   };
 
   return (
@@ -128,8 +173,27 @@ const ChatModal = ({ isOpen, onClose }) => {
                   <ChatMessage key={message.id} message={message} />
                 ))}
                 
+                {/* Loading Indicator */}
+                {isLoading && (
+                  <div className="flex items-start gap-3 mb-4">
+                    <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center flex-shrink-0">
+                      <Sparkles className="w-4 h-4 text-white" />
+                    </div>
+                    <div className="bg-gray-100 rounded-2xl px-4 py-3 max-w-[80%]">
+                      <div className="flex items-center gap-2">
+                        <div className="flex gap-1">
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
+                          <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></div>
+                        </div>
+                        <span className="text-xs text-gray-500">Analyzing your expenses...</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
                 {/* Suggested Questions */}
-                {messages.length === 1 && (
+                {messages.length === 1 && !isLoading && (
                   <div className="mt-6">
                     <p className="text-xs text-gray-500 mb-3 text-center">Quick questions:</p>
                     <div className="grid grid-cols-2 gap-2">
@@ -137,7 +201,8 @@ const ChatModal = ({ isOpen, onClose }) => {
                         <button
                           key={index}
                           onClick={() => handleSuggestedQuestion(question)}
-                          className="text-sm px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition-colors text-left"
+                          disabled={isLoading}
+                          className="text-sm px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition-colors text-left disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {question}
                         </button>
@@ -151,7 +216,7 @@ const ChatModal = ({ isOpen, onClose }) => {
             </div>
 
             {/* Input Area */}
-            <ChatInput onSendMessage={handleSendMessage} />
+            <ChatInput onSendMessage={handleSendMessage} disabled={isLoading} />
           </motion.div>
         </>
       )}

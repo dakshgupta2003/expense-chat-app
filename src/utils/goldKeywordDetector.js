@@ -109,11 +109,11 @@ export const getGoldContextMessage = (userMessage) => {
   const lowerMessage = userMessage.toLowerCase();
   
   if (lowerMessage.includes('price') || lowerMessage.includes('rate')) {
-    return "Here's the current Paytm Gold price trend for 2025:";
+    return "Here's the current Gold price trend for 2025:";
   }
   
   if (lowerMessage.includes('investment') || lowerMessage.includes('invest')) {
-    return "📊 Here's how Paytm Gold has been performing as an investment in 2025:";
+    return "📊 Here's how Gold has been performing as an investment in 2025:";
   }
   
   if (lowerMessage.includes('return') || lowerMessage.includes('profit')) {
@@ -121,11 +121,11 @@ export const getGoldContextMessage = (userMessage) => {
   }
   
   if (lowerMessage.includes('trend') || lowerMessage.includes('chart')) {
-    return "📈 Here's the Paytm Gold price trend for the year 2025:";
+    return "📈 Here's the Gold price trend for the year 2025:";
   }
   
   // Default message
-  return "Here's the latest Paytm Gold price information:";
+  return "Here's the latest Gold price information:";
 };
 
 export default {

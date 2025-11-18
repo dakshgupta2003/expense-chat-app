@@ -56,9 +56,8 @@ const GoldPriceChart = () => {
   return (
     <div className="w-full py-4 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-xl p-4 border border-orange-200">
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center gap-2">
-          <span className="text-2xl">📈</span>
-          Paytm Gold Price Trend
+        <h3 className="text-lg font-bold text-gray-900 mb-3">
+          Gold Price Trend
         </h3>
         <div className="grid grid-cols-2 gap-3 text-sm mb-3">
           <div className="bg-white rounded-lg p-3 shadow-sm">
@@ -120,7 +119,7 @@ const GoldPriceChart = () => {
           <span className="font-semibold">💡 Investment Tip:</span> Gold prices showed significant volatility in 2025, with a notable dip in July and strong recovery thereafter.
         </p>
         <p className="text-xs text-gray-600">
-          Start investing in Paytm Gold from just ₹1. Secure digital storage, 24K purity, zero making charges.
+          Start investing in Gold from just ₹1. Secure digital storage, 24K purity, zero making charges.
         </p>
       </div>
     </div>

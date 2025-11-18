@@ -1,10 +1,13 @@
+import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { formatCurrency } from '../../utils/formatters';
 import { getGoldTrendData, getYearToDateStats } from '../../utils/goldDataLoader';
 
 const GoldPriceChart = () => {
-  // Load data from JSON file
-  const goldData = getGoldTrendData();
+  const [selectedYear, setSelectedYear] = useState('2025');
+  
+  // Load data from JSON file based on selected year
+  const goldData = getGoldTrendData(selectedYear);
   const ytdStats = getYearToDateStats();
 
   if (!goldData || !goldData.priceHistory || goldData.priceHistory.length === 0) {
@@ -37,7 +40,7 @@ const GoldPriceChart = () => {
             WebkitBackdropFilter: 'blur(10px)',
           }}
         >
-          <p className="text-white font-semibold mb-1">{data.month} 2025</p>
+          <p className="text-white font-semibold mb-1">{data.month} {selectedYear}</p>
           <p className="text-orange-400 font-bold text-base mb-1">
             ₹{data.price.toLocaleString('en-IN')}/10gm
           </p>
@@ -56,9 +59,36 @@ const GoldPriceChart = () => {
   return (
     <div className="w-full py-4 bg-gradient-to-br from-orange-50 to-yellow-50 rounded-xl p-4 border border-orange-200">
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-gray-900 mb-3">
-          Gold Price Trend
-        </h3>
+        {/* Header with Year Selector */}
+        <div className="flex items-center justify-between mb-3">
+          <h3 className="text-lg font-bold text-gray-900">
+            Gold Price Trend
+          </h3>
+          
+          {/* Year Toggle Buttons */}
+          <div className="flex items-center gap-1 bg-white rounded-lg p-1 shadow-sm border border-orange-200">
+            <button
+              onClick={() => setSelectedYear('2025')}
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                selectedYear === '2025'
+                  ? 'bg-orange-500 text-white shadow-md'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+              }`}
+            >
+              2025
+            </button>
+            <button
+              onClick={() => setSelectedYear('2024')}
+              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                selectedYear === '2024'
+                  ? 'bg-orange-500 text-white shadow-md'
+                  : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+              }`}
+            >
+              2024
+            </button>
+          </div>
+        </div>
         <div className="grid grid-cols-2 gap-3 text-sm mb-3">
           <div className="bg-white rounded-lg p-3 shadow-sm">
             <span className="text-gray-600 text-xs block mb-1">Current Price</span>
@@ -69,11 +99,11 @@ const GoldPriceChart = () => {
           </div>
           <div className="bg-white rounded-lg p-3 shadow-sm">
             <span className="text-gray-600 text-xs block mb-1">YTD Returns</span>
-            <span className={`font-bold text-base ${ytdStats.changePercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-              {ytdStats.changePercent >= 0 ? '+' : ''}{ytdStats.changePercent.toFixed(1)}%
+            <span className={`font-bold text-base ${goldData.yearToDateChangePercent >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              {goldData.yearToDateChangePercent >= 0 ? '+' : ''}{goldData.yearToDateChangePercent.toFixed(1)}%
             </span>
             <span className="text-gray-500 text-xs ml-1">
-              (₹{ytdStats.change.toLocaleString('en-IN')})
+              (₹{goldData.yearToDateChange.toLocaleString('en-IN')})
             </span>
           </div>
         </div>
@@ -85,7 +115,7 @@ const GoldPriceChart = () => {
             <span className="font-medium">Low:</span> ₹{goldData.yearLow.toLocaleString('en-IN')}
           </div>
           <div>
-            <span className="font-medium">Updated:</span> {goldData.currentMonth}
+            <span className="font-medium">Year:</span> {selectedYear}
           </div>
         </div>
       </div>
@@ -116,7 +146,9 @@ const GoldPriceChart = () => {
       </ResponsiveContainer>
       <div className="mt-3 p-3 bg-white rounded-lg border border-orange-200">
         <p className="text-xs text-gray-700 mb-2">
-          <span className="font-semibold">💡 Investment Tip:</span> Gold prices showed significant volatility in 2025, with a notable dip in July and strong recovery thereafter.
+          <span className="font-semibold">💡 Investment Tip:</span> {selectedYear === '2025' 
+            ? 'Gold prices showed significant volatility in 2025, with a notable dip in July and strong recovery thereafter.' 
+            : 'Gold prices in 2024 showed steady growth throughout the year, with a significant surge in November reaching ₹77,800.'}
         </p>
         <p className="text-xs text-gray-600">
           Start investing in Paytm Gold from just ₹1 via Paytm Money. Secure digital storage, 24K purity, zero making charges.

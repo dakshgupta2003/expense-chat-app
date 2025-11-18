@@ -101,16 +101,110 @@
         "date": "2025-12-31",
         "notes": "Estimated, trend end"
       }
+    ],
+    "2024": [
+      {
+        "month": "January",
+        "monthNum": 1,
+        "price": 58150,
+        "date": "2024-01-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "February",
+        "monthNum": 2,
+        "price": 56900,
+        "date": "2024-02-29",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "March",
+        "monthNum": 3,
+        "price": 60600,
+        "date": "2024-03-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "April",
+        "monthNum": 4,
+        "price": 67050,
+        "date": "2024-04-30",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "May",
+        "monthNum": 5,
+        "price": 67150,
+        "date": "2024-05-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "June",
+        "monthNum": 6,
+        "price": 66500,
+        "date": "2024-06-30",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "July",
+        "monthNum": 7,
+        "price": 67500,
+        "date": "2024-07-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "August",
+        "monthNum": 8,
+        "price": 65550,
+        "date": "2024-08-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "September",
+        "monthNum": 9,
+        "price": 68650,
+        "date": "2024-09-30",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "October",
+        "monthNum": 10,
+        "price": 70950,
+        "date": "2024-10-31",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "November",
+        "monthNum": 11,
+        "price": 77800,
+        "date": "2024-11-30",
+        "notes": "24K gold price"
+      },
+      {
+        "month": "December",
+        "monthNum": 12,
+        "price": 75500,
+        "date": "2024-12-31",
+        "notes": "24K gold price"
+      }
     ]
   },
   "historicalComparison": {
-    "2024": {
-      "averagePrice": 88000,
-      "yearEndPrice": 98000
+    "2025": {
+      "averagePrice": 108435,
+      "yearStartPrice": 98000,
+      "yearEndPrice": 125000,
+      "yearHigh": 125000,
+      "yearLow": 94630,
+      "yearGrowth": 27.55
     },
-    "2023": {
-      "averagePrice": 75000,
-      "yearEndPrice": 85000
+    "2024": {
+      "averagePrice": 66858,
+      "yearStartPrice": 58150,
+      "yearEndPrice": 75500,
+      "yearHigh": 77800,
+      "yearLow": 56900,
+      "yearGrowth": 29.84
     }
   },
   "insights": {

@@ -2,10 +2,16 @@ import goldData from '../data/goldPriceData.json';
 
 /**
  * Get formatted gold trend data for charts
+ * @param {string} year - Year to fetch data for (default: '2025')
  * @returns {Object} Chart-ready gold price data
  */
-export const getGoldTrendData = () => {
-  const monthlyData = goldData.yearlyData['2025'];
+export const getGoldTrendData = (year = '2025') => {
+  const monthlyData = goldData.yearlyData[year];
+  
+  if (!monthlyData) {
+    console.error(`No data found for year: ${year}`);
+    return null;
+  }
   
   // Transform data for line chart
   const priceHistory = monthlyData.map(item => ({
@@ -17,18 +23,32 @@ export const getGoldTrendData = () => {
     notes: item.notes
   }));
 
+  // Get year-specific comparison data
+  const yearComparison = goldData.historicalComparison[year];
+  
+  // Calculate year-specific stats
+  const prices = monthlyData.map(m => m.price);
+  const yearHigh = Math.max(...prices);
+  const yearLow = Math.min(...prices);
+  const startPrice = prices[0];
+  const endPrice = prices[prices.length - 1];
+  const yearChange = endPrice - startPrice;
+  const yearChangePercent = ((yearChange / startPrice) * 100).toFixed(2);
+
   return {
-    currentPrice: goldData.summary.currentPrice,
-    currentPriceFormatted: `₹${goldData.summary.currentPrice.toLocaleString('en-IN')}`,
-    currentMonth: goldData.summary.currentMonth,
-    yearToDateChange: goldData.summary.yearToDateChange,
-    yearToDateChangePercent: goldData.summary.yearToDateChangePercent,
-    yearHigh: goldData.summary.yearHigh,
-    yearLow: goldData.summary.yearLow,
+    year,
+    currentPrice: year === '2025' ? goldData.summary.currentPrice : endPrice,
+    currentPriceFormatted: `₹${(year === '2025' ? goldData.summary.currentPrice : endPrice).toLocaleString('en-IN')}`,
+    currentMonth: year === '2025' ? goldData.summary.currentMonth : 'December',
+    yearToDateChange: year === '2025' ? goldData.summary.yearToDateChange : yearChange,
+    yearToDateChangePercent: year === '2025' ? goldData.summary.yearToDateChangePercent : parseFloat(yearChangePercent),
+    yearHigh,
+    yearLow,
     priceHistory,
     unit: goldData.metadata.unit,
     lastUpdated: goldData.metadata.lastUpdated,
-    insights: goldData.insights
+    insights: goldData.insights,
+    yearComparison
   };
 };
 

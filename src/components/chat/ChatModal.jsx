@@ -5,7 +5,8 @@ import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
 import QuickQuestions from './QuickQuestions';
 import SpendingDonutChart from './SpendingDonutChart';
-import { sendChatQuery, fetchCategorySpending } from '../../services/api';
+import { sendChatQuery } from '../../services/api';
+import { loadCurrentMonthSpending } from '../../utils/monthlyDataLoader';
 
 const suggestedQuestions = [
   "How much did I spend on food?",
@@ -19,7 +20,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     {
       id: 1,
       sender: 'bot',
-      text: 'Hello! 👋 I can help you understand your spending patterns. Ask me anything about your expenses!',
+      text: 'Hello! 👋 I can help you understand your spending patterns for November 2025. Ask me anything about your expenses!',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -27,6 +28,8 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [categorySpending, setCategorySpending] = useState({});
   const [totalSpending, setTotalSpending] = useState(0);
+  const [categoryReceived, setCategoryReceived] = useState({});
+  const [totalReceived, setTotalReceived] = useState(0);
   const [chartLoading, setChartLoading] = useState(true);
   const messagesEndRef = useRef(null);
 
@@ -48,9 +51,13 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const loadCategorySpending = async () => {
     try {
       setChartLoading(true);
-      const data = await fetchCategorySpending(userId);
+      // Load data from local JSON file (November 2025 data)
+      const data = loadCurrentMonthSpending();
       setCategorySpending(data.categorySpending);
       setTotalSpending(data.totalSpending);
+      setCategoryReceived(data.categoryReceived);
+      setTotalReceived(data.totalReceived);
+      console.log('Loaded spending data from JSON:', data);
     } catch (error) {
       console.error('Error loading category spending:', error);
     } finally {
@@ -178,6 +185,8 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                       <SpendingDonutChart
                         categorySpending={categorySpending}
                         totalSpending={totalSpending}
+                        categoryReceived={categoryReceived}
+                        totalReceived={totalReceived}
                       />
                     )}
                   </motion.div>

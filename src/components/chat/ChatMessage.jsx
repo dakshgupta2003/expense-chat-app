@@ -131,6 +131,13 @@ const ChatMessage = ({ message }) => {
           )}
         </div>
         
+        {/* Render gold chart if flag is present */}
+        {isBot && message.showGoldChart && (
+          <div className="mt-3" style={{ overflow: 'visible' }}>
+            <GoldPriceChart />
+          </div>
+        )}
+
         {/* Render server-sent visualization if present */}
         {hasServerVisualization && (
           <div className="mt-3 bg-white rounded-xl p-4 shadow-md border border-gray-200" style={{ overflow: 'visible' }}>

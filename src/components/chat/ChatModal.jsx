@@ -7,12 +7,13 @@ import QuickQuestions from './QuickQuestions';
 import SpendingDonutChart from './SpendingDonutChart';
 import { sendChatQuery } from '../../services/api';
 import { loadCurrentMonthSpending } from '../../utils/monthlyDataLoader';
+import { detectGoldIntent, getGoldContextMessage } from '../../utils/goldKeywordDetector';
 
 const suggestedQuestions = [
   "How much did I spend on food?",
   "Show my travel expenses",
   "What's my total spending?",
-  "Any saving tips?"
+  "Show me gold price trends"
 ];
 
 const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
@@ -78,6 +79,26 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     setIsLoading(true);
 
     try {
+      // 🔍 Check for gold/investment intent first
+      if (detectGoldIntent(text)) {
+        console.log('🪙 Gold intent detected!');
+        
+        // Generate contextual message based on user's query
+        const contextMessage = getGoldContextMessage(text);
+        
+        const botMessage = {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: contextMessage,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          showGoldChart: true // Flag to render gold chart
+        };
+        
+        setMessages(prev => [...prev, botMessage]);
+        setIsLoading(false);
+        return; // Don't call backend API for gold queries
+      }
+
       // Call backend API (Python FastAPI + Azure OpenAI)
       const response = await sendChatQuery(text, userId);
       

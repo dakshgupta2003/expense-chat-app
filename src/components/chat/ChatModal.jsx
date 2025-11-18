@@ -49,6 +49,32 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     }
   }, [isOpen]);
 
+  // Listen for SIP instruction events from QuickQuestions
+  useEffect(() => {
+    const handleSIPInstructions = (event) => {
+      const { title, instructions } = event.detail;
+      
+      // Format instructions as a bot message using existing backend content
+      const formattedText = `**${title}**\n\n${instructions.content}`;
+      
+      const botMessage = {
+        id: Date.now() + 1,
+        sender: 'bot',
+        text: formattedText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        showSIPInstructions: true
+      };
+      
+      setMessages(prev => [...prev, botMessage]);
+    };
+    
+    window.addEventListener('showSIPInstructions', handleSIPInstructions);
+    
+    return () => {
+      window.removeEventListener('showSIPInstructions', handleSIPInstructions);
+    };
+  }, []);
+
   const loadCategorySpending = async () => {
     try {
       setChartLoading(true);
@@ -248,8 +274,12 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
               </div>
             </div>
 
-            {/* Quick Questions - Only show after user has sent at least one message */}
-            {messages.length > 1 && <QuickQuestions onQuestionClick={handleSendMessage} />}
+            {/* Quick Questions - Only show when gold chart is visible in recent messages */}
+            {(() => {
+              // Check if any of the last 3 messages has a gold chart
+              const recentMessages = messages.slice(-3);
+              return recentMessages.some(msg => msg.showGoldChart);
+            })() && <QuickQuestions onQuestionClick={handleSendMessage} />}
             
             {/* Input Area */}
             <ChatInput onSendMessage={handleSendMessage} disabled={isLoading} />

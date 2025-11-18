@@ -1,0 +1,169 @@
+{
+  "userId": "1417094886",
+  "month": "November 2025",
+  "dateRange": {
+    "start": "2025-11-01T00:00:00+05:30",
+    "end": "2025-11-30T23:59:59+05:30"
+  },
+  "totalTransactions": 1,
+  "summary": {
+    "spent": 26,
+    "received": 4
+  },
+  "filters": {
+    "isVisible": true,
+    "showInListing": true
+  },
+  "transactions": [
+    {
+      "entityId": "1417094886",
+      "entityType": 1,
+      "groupId": "3_ESBZE2511170PBW0U7ZTSKZSWGXOUWWRGXI",
+      "isBankData": false,
+      "streamSource": 3,
+      "isSource": true,
+      "showInListing": true,
+      "isVisible": true,
+      "amount": 23000,
+      "currency": 1,
+      "txnType": 4,
+      "txnIndicator": 2,
+      "status": 2,
+      "originalStatus": 2,
+      "txnId": "ESBZE2511170PBW0U7ZTSKZSWGXOUWWRGXI",
+      "contextMap": {
+        "isDeemed": "false",
+        "refCategory": "10",
+        "purpose": "00",
+        "isDQR": "false",
+        "txnType": "PAY",
+        "txn_narration": "Payment of Hungerbox order - YOULNT61373",
+        "onUsMerchant": "false",
+        "merchantName": "Hungerbox",
+        "rrn": "392413000937",
+        "upiTxnCategory": "VPA2MERCHANT",
+        "isSelfTransfer": "false",
+        "refId": "E2511170PBW0U7",
+        "initiationMode": "04",
+        "channelCode": "paytm"
+      },
+      "tags": {
+        "tag": "\ud83e\udd58 Food",
+        "tagType": 2,
+        "createdDate": 1763366931445
+      },
+      "isNewDoc": true,
+      "docCreatedDate": 1763366930162,
+      "docUpdatedDate": 1763366931445,
+      "esDocUpdatedDate": 1763366931550,
+      "docEndStatusDate": 1763366931424,
+      "txnDate": 1763366930019,
+      "updatedDate": 1763366931290,
+      "location": {
+        "geoLocation": {
+          "lat": 28.532,
+          "lon": 77.361
+        },
+        "timeZone": "Indian Standard Time (GMT+5.30)"
+      },
+      "repeatPaymentData": {
+        "isRepeatable": false
+      },
+      "participants": [
+        {
+          "entityId": "1417094886",
+          "entityType": 1,
+          "name": "DAKSH GUPTA",
+          "amount": 23000,
+          "currency": 1,
+          "remarks": "Payment of Hungerbox order - YOULNT61373",
+          "status": 2,
+          "txnIndicator": 2,
+          "paymentSystem": 3,
+          "paymentTxnId": "ESBZE2511170PBW0U7ZTSKZSWGXOUWWRGXI",
+          "txnDate": "1763366930013",
+          "updatedDate": "1763366931286",
+          "contextMap": {
+            "handle": "@ptyes",
+            "mobileNumber": "917827662636",
+            "respCode": "00",
+            "iin": "508534"
+          },
+          "upiData": {
+            "vpa": "7827662636@ptyes"
+          },
+          "bankData": {
+            "accNumber": "- 3878",
+            "accountType": 1,
+            "bankName": "ICICI Bank",
+            "ifsc": "ICIC0001254",
+            "rrn": "392413000937"
+          },
+          "mobileData": {
+            "mobileNumber": "917827662636",
+            "countryCode": "91"
+          }
+        },
+        {
+          "entityType": 2,
+          "name": "Hungerbox",
+          "amount": 23000,
+          "currency": 1,
+          "remarks": "Payment of Hungerbox order - YOULNT61373",
+          "status": 2,
+          "txnIndicator": 1,
+          "paymentSystem": 3,
+          "paymentTxnId": "ESBZE2511170PBW0U7ZTSKZSWGXOUWWRGXI",
+          "txnDate": "1763366930013",
+          "updatedDate": "1763366931287",
+          "contextMap": {
+            "handle": "@mairtel",
+            "respCode": "00",
+            "iin": "990288"
+          },
+          "merchantData": {
+            "mccCode": "5812",
+            "merchantType": 4,
+            "uthCategory": "4"
+          },
+          "upiData": {
+            "vpa": "hungerbox.esbz@mairtel"
+          },
+          "bankData": {
+            "accNumber": "- 1067",
+            "accountType": 3,
+            "bankName": "Airtel Payments Bank",
+            "ifsc": "AIRP0000001",
+            "rrn": "392413000937"
+          },
+          "mobileData": {}
+        }
+      ],
+      "searchFields": {
+        "searchRemarks": "Payment of Hungerbox order - YOULNT61373",
+        "searchOtherName": "hungerbox",
+        "searchOtherVpa": "hungerbox.esbz@mairtel",
+        "searchUthMerchantCategory": [
+          "Food And Beverage",
+          "4"
+        ],
+        "searchReferenceId": "392413000937",
+        "selfDataUpdatedDate": "1763366930013",
+        "otherDataUpdatedDate": "1763366930013",
+        "searchPaymentSystem": [
+          "3",
+          "UPI"
+        ],
+        "bankAcctId": "3878_ICIC0001254",
+        "searchTags": [
+          "\ud83e\udd58 Food"
+        ],
+        "searchSelfAccTyp": [
+          "1"
+        ],
+        "txnIndicator": 2
+      },
+      "_source_host": "UTH_ES_Primary"
+    }
+  ]
+}

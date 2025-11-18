@@ -35,12 +35,12 @@ const ChatMessage = ({ message }) => {
         </div>
       )}
       
-      <div className={`max-w-[85%] ${isBot ? '' : 'flex flex-col items-end'}`}>
+      <div className={`${isBot ? 'max-w-[85%]' : 'max-w-[70%] flex flex-col items-end'}`}>
         <div
-          className={`${isBot ? 'max-w-full' : 'max-w-[70%]'} ${
+          className={`${
             isBot
-              ? 'bg-gray-50 text-gray-800'
-              : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-tr-none px-4 py-3 rounded-2xl'
+              ? 'bg-gray-50 text-gray-800 max-w-full'
+              : 'bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-3 rounded-2xl rounded-tr-none break-words'
           }`}
         >
           {/* Bot messages with potential charts */}
@@ -121,7 +121,7 @@ const ChatMessage = ({ message }) => {
           ) : (
             /* User messages - simple text */
             <>
-              <p className="text-sm leading-relaxed">{message.text}</p>
+              <p className="text-sm leading-relaxed break-words whitespace-pre-wrap">{message.text}</p>
               {message.timestamp && (
                 <p className="text-xs mt-1 text-blue-100">
                   {message.timestamp}

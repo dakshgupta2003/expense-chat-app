@@ -39,8 +39,8 @@ export AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-"2024-08-01-preview"
 export AZURE_DEPLOYMENT_NAME=${AZURE_DEPLOYMENT_NAME:-${AZURE_MODEL_NAME:-${AZURE_OPENAI_MODEL:-"gpt-4o"}}}
 
 # Start server (run from expense-chat-app directory)
-echo "Starting FastAPI server on http://localhost:8000"
-echo "API docs available at http://localhost:8000/docs"
+echo "Starting FastAPI server on http://localhost:8081"
+echo "API docs available at http://localhost:8081/docs"
 echo ""
-uvicorn backend.app:app --reload --port 8000
+uvicorn backend.app:app --reload --port 8081
 

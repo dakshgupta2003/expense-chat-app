@@ -26,8 +26,8 @@ expense-chat-app/
 ./start_backend.sh
 ```
 
-The backend will run on `http://localhost:8000`
-- API docs: `http://localhost:8000/docs`
+The backend will run on `http://localhost:8081`
+- API docs: `http://localhost:8081/docs`
 
 ### 2. Start Frontend
 
@@ -54,12 +54,12 @@ AZURE_DEPLOYMENT_NAME=gpt-4o
 
 ### Frontend
 
-The frontend automatically connects to `http://localhost:8000` by default.
+The frontend automatically connects to `http://localhost:8081` by default.
 
 To change the API URL, create a `.env` file in the root with:
 
 ```env
-VITE_API_URL=http://localhost:8000
+VITE_API_URL=http://localhost:8081
 ```
 
 ## Features
@@ -92,5 +92,5 @@ npm install
 - `POST /api/chatbot/query` - Send chatbot query
 - `GET /health` - Health check
 
-For full API documentation, visit `http://localhost:8000/docs` when the backend is running.
+For full API documentation, visit `http://localhost:8081/docs` when the backend is running.
 

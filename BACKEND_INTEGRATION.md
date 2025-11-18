@@ -23,12 +23,12 @@ The frontend has been successfully integrated with the backend API!
 
 ## 🔧 Configuration
 
-The frontend is configured to connect to `http://localhost:8000` by default.
+The frontend is configured to connect to `http://localhost:8081` by default.
 
 To change the backend URL, create a `.env` file in the `expense-chat-app` directory:
 
 ```env
-VITE_API_URL=http://localhost:8000
+VITE_API_URL=http://localhost:8081
 ```
 
 ## 🚀 Running the Application
@@ -39,7 +39,7 @@ cd hackathon
 ./start_backend.sh
 ```
 
-Backend will run on: http://localhost:8000
+Backend will run on: http://localhost:8081
 
 ### 2. Start Frontend
 ```bash
@@ -70,18 +70,18 @@ The frontend transforms this to:
 ## 🐛 Troubleshooting
 
 ### Frontend shows "Failed to load transactions"
-- Make sure backend is running on http://localhost:8000
+- Make sure backend is running on http://localhost:8081
 - Check browser console for CORS errors
 - Verify backend CORS settings allow requests from http://localhost:5173
 
 ### Chatbot not responding
 - Verify Azure OpenAI credentials are set in backend `.env` file
 - Check backend logs for API errors
-- Make sure backend chatbot endpoint is working (test at http://localhost:8000/docs)
+- Make sure backend chatbot endpoint is working (test at http://localhost:8081/docs)
 
 ### Transactions not showing
 - Check if backend is generating transactions for user_id `14869243`
-- Verify API endpoint is accessible: http://localhost:8000/api/transactions?user_id=14869243
+- Verify API endpoint is accessible: http://localhost:8081/api/transactions?user_id=14869243
 - Check browser Network tab for failed requests
 
 ## 📝 Notes

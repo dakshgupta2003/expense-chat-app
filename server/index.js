@@ -107,7 +107,7 @@ async function startServer() {
 
     // Initialize Azure OpenAI
     console.log('\n2️⃣  Initializing Azure OpenAI...');
-    azureOpenAIService.initialize();
+    await azureOpenAIService.initialize();
 
     // Connect to MCP server
     console.log('\n3️⃣  Connecting to MCP Server...');

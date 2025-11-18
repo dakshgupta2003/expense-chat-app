@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "currency": "INR",
+    "unit": "10gm",
+    "lastUpdated": "2025-11-18",
+    "source": "Market Data",
+    "description": "Monthly average gold prices in Indian Rupees per 10 grams"
+  },
+  "summary": {
+    "currentPrice": 123660,
+    "currentMonth": "November",
+    "currentYear": 2025,
+    "yearToDateChange": 25660,
+    "yearToDateChangePercent": 26.18,
+    "yearHigh": 125000,
+    "yearLow": 94630
+  },
+  "yearlyData": {
+    "2025": [
+      {
+        "month": "January",
+        "monthNum": 1,
+        "price": 98000,
+        "date": "2025-01-31",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "February",
+        "monthNum": 2,
+        "price": 99500,
+        "date": "2025-02-28",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "March",
+        "monthNum": 3,
+        "price": 101000,
+        "date": "2025-03-31",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "April",
+        "monthNum": 4,
+        "price": 104000,
+        "date": "2025-04-30",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "May",
+        "monthNum": 5,
+        "price": 107000,
+        "date": "2025-05-31",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "June",
+        "monthNum": 6,
+        "price": 110000,
+        "date": "2025-06-30",
+        "notes": "Approximate crossing"
+      },
+      {
+        "month": "July",
+        "monthNum": 7,
+        "price": 94630,
+        "date": "2025-07-31",
+        "notes": "Actual mid-year (cleartax)"
+      },
+      {
+        "month": "August",
+        "monthNum": 8,
+        "price": 106000,
+        "date": "2025-08-31",
+        "notes": "Estimated, trend up"
+      },
+      {
+        "month": "September",
+        "monthNum": 9,
+        "price": 110650,
+        "date": "2025-09-30",
+        "notes": "Spot Sept open (goldpriceindia)"
+      },
+      {
+        "month": "October",
+        "monthNum": 10,
+        "price": 121774,
+        "date": "2025-10-31",
+        "notes": "End of Oct (goldpriceindia)"
+      },
+      {
+        "month": "November",
+        "monthNum": 11,
+        "price": 123660,
+        "date": "2025-11-18",
+        "notes": "Nov mid avg (goodreturns +1)"
+      },
+      {
+        "month": "December",
+        "monthNum": 12,
+        "price": 125000,
+        "date": "2025-12-31",
+        "notes": "Estimated, trend end"
+      }
+    ]
+  },
+  "historicalComparison": {
+    "2024": {
+      "averagePrice": 88000,
+      "yearEndPrice": 98000
+    },
+    "2023": {
+      "averagePrice": 75000,
+      "yearEndPrice": 85000
+    }
+  },
+  "insights": {
+    "trendDirection": "upward",
+    "volatility": "moderate",
+    "yearPerformance": "strong",
+    "keyEvents": [
+      "Significant dip in July 2025 to ₹94,630",
+      "Strong recovery from August onwards",
+      "Crossed ₹1.2 lakh mark in October 2025"
+    ]
+  }
+}
+

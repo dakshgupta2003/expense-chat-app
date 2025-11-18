@@ -119,7 +119,7 @@ const GoldPriceChart = () => {
           <span className="font-semibold">💡 Investment Tip:</span> Gold prices showed significant volatility in 2025, with a notable dip in July and strong recovery thereafter.
         </p>
         <p className="text-xs text-gray-600">
-          Start investing in Gold from just ₹1. Secure digital storage, 24K purity, zero making charges.
+          Start investing in Paytm Gold from just ₹1 via Paytm Money. Secure digital storage, 24K purity, zero making charges.
         </p>
       </div>
     </div>

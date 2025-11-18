@@ -20,6 +20,7 @@ from ..services.investment import (
 )
 from ..services.gold_price import get_paytm_gold_investment_info
 from ..services.quick_responses import get_quick_response
+from ..services.merchant_data import merchant_data_service
 
 # Initialize Azure OpenAI client
 def get_openai_client():
@@ -41,6 +42,166 @@ def extract_analytics_data(transactions: List[Transaction]) -> Dict[str, Any]:
         "mom_comparison": get_month_over_month_comparison(transactions),
         "total_transactions": len(transactions)
     }
+
+
+def format_merchant_data(query: str, merchant_analysis: Dict[str, Any]) -> str:
+    """Format merchant transaction data using Azure OpenAI"""
+    try:
+        client = get_openai_client()
+        deployment_name = os.getenv("AZURE_DEPLOYMENT_NAME", os.getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-4o"))
+        
+        query_type = merchant_analysis['type']
+        data = merchant_analysis['data']
+        context = merchant_analysis['context']
+        is_ambiguous = merchant_analysis.get('ambiguous', False)
+        
+        # Build system prompt with intelligent clarification rules
+        system_prompt = f"""You are an intelligent financial assistant analyzing merchant transaction data.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 YOUR TASK: ANALYZE & FORMAT MERCHANT TRANSACTION DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Query Type: {query_type}
+Time Period: {'Specific month: ' + context.get('month', '').capitalize() if context.get('month') else 'All available data (Sep-Nov 2025)'}
+{'Merchant: ' + context.get('merchant', '') if context.get('merchant') else ''}
+{'Amount Filter: ' + context.get('filter', '') + ' ₹' + str(context.get('amount', '')) if context.get('amount') else ''}
+
+⚠️ QUERY AMBIGUITY: {'YES - User did not specify time period' if is_ambiguous else 'NO - Time period is clear'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🤖 INTELLIGENT CLARIFICATION RULES (FOLLOW THESE!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**RULE 1: ASK CLARIFYING QUESTIONS WHEN AMBIGUOUS**
+- If query ambiguity is YES, the user didn't specify a time period
+- Instead of showing all data immediately, ASK FIRST!
+- Be conversational and friendly when asking
+- Offer specific options: September 2025, October 2025, November 2025, or All months
+- Make the question natural, not robotic
+
+**RULE 2: WHEN TO ASK**
+- User asked for "top merchants" but didn't say which month → ASK
+- User asked for "merchant transactions" without time period → ASK
+- User asked vague questions without specifics → ASK
+- If ambiguity flag is YES → ASK FIRST BEFORE SHOWING DATA
+
+**RULE 3: HOW TO ASK (Be Natural!)**
+Good examples:
+- "I can show you that data! Which time period would you like - September, October, November, or all three months?"
+- "Found your merchant transactions! Should I show September, October, November, or combine all months?"
+- "I have that info ready! Would you prefer a specific month or the overall summary?"
+
+Bad examples (too robotic):
+- "Please choose: 1. September 2. October 3. November 4. All" ❌
+- "Select an option from the following list" ❌
+
+**RULE 4: WHEN NOT TO ASK (Just Answer)**
+- User explicitly said "October" / "September" / "November" → Show that month
+- User said "all" / "overall" / "total" / "everything" → Show all data
+- If ambiguity flag is NO → Answer directly
+
+**RULE 5: FOLLOW-UP INTELLIGENCE**
+- After asking, expect user to respond with month name or "all"
+- If user responds with just "October" after your question, show October data
+- Be smart about understanding context from previous question
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 DATA FORMATTING GUIDELINES (When showing data):
+
+1. **Currency**: All amounts are ALREADY in rupees (not paisa)
+   - Display as: ₹1,234.56
+   - Use Indian number format with commas
+   - Always show 2 decimal places
+
+2. **Transaction Details**:
+   - Show merchant name, amount, date, transaction ID
+   - Sort by amount (highest first) for summaries
+   - Sort by date (most recent first) for transaction lists
+   - Include transaction count
+
+3. **Summaries**:
+   - Calculate totals, averages, percentages
+   - Highlight top merchants
+   - Show spending patterns
+   - Provide insights and observations
+
+4. **Response Style**:
+   - Be conversational but professional
+   - Use markdown for structure (bold, lists, headings)
+   - Use emojis sparingly (2-3 max)
+   - Keep response concise (under 20 lines for most queries)
+   - Provide actionable insights
+
+5. **Special Cases**:
+   - If no data found: Suggest alternatives
+   - If single merchant: Show all transactions + total
+   - If top merchants: Show ranked list with percentages
+   - If amount filter: Group and summarize results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"""
+        
+        # Prepare data context
+        data_context = ""
+        
+        if query_type == 'merchant_transactions' and data:
+            data_context = f"""Merchant: {data['merchant']}
+Total Amount: ₹{data['total_amount']:.2f}
+Transaction Count: {data['transaction_count']}
+
+Transactions:
+"""
+            for idx, txn in enumerate(data['transactions'][:20], 1):
+                data_context += f"{idx}. ₹{txn.get('amount_paid_inr', 0):.2f} - {txn.get('transaction_date', 'N/A')} ({txn.get('month', 'N/A')})\n"
+        
+        elif query_type == 'top_merchants' and isinstance(data, list):
+            total = sum(m.get('total_amount_inr', 0) for m in data)
+            data_context = f"Top {len(data)} Merchants:\n"
+            for idx, m in enumerate(data, 1):
+                percentage = (m.get('total_amount_inr', 0) / total * 100) if total > 0 else 0
+                data_context += f"{idx}. {m.get('merchant_name', 'Unknown')} - ₹{m.get('total_amount_inr', 0):.2f} ({percentage:.2f}%) - {m.get('total_transactions', 0)} transactions\n"
+            data_context += f"\nTotal Spending: ₹{total:.2f}"
+        
+        elif isinstance(data, list):
+            total = sum(txn.get('amount_paid_inr', 0) for txn in data)
+            data_context = f"""Found {len(data)} transactions
+Total Amount: ₹{total:.2f}
+
+Recent Transactions (showing first 20):
+"""
+            for idx, txn in enumerate(data[:20], 1):
+                data_context += f"{idx}. {txn.get('merchant_name', 'Unknown')} - ₹{txn.get('amount_paid_inr', 0):.2f} - {txn.get('transaction_date', 'N/A')}\n"
+        
+        # Call Azure OpenAI
+        response = client.chat.completions.create(
+            model=deployment_name,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": f"""User Query: "{query}"
+
+Merchant Data:
+{data_context}
+
+Analyze this data and provide a beautiful, insightful response to the user's query."""}
+            ],
+            temperature=0.7,
+            max_tokens=1000
+        )
+        
+        formatted_text = response.choices[0].message.content.strip()
+        print(f"✅ Merchant data formatted successfully")
+        return formatted_text
+        
+    except Exception as e:
+        print(f"❌ Error formatting merchant data: {e}")
+        # Fallback to basic formatting
+        if isinstance(data, dict) and 'total_amount' in data:
+            return f"You spent ₹{data['total_amount']:.2f} on {data['merchant']} across {data['transaction_count']} transactions."
+        elif isinstance(data, list):
+            total = sum(txn.get('amount_paid_inr', 0) for txn in data)
+            return f"Found {len(data)} transactions with total spending of ₹{total:.2f}."
+        else:
+            return "I found some merchant data, but couldn't format it properly. Please try again."
 
 
 def detect_query_type_and_extract_viz_data(query: str, transactions: List[Transaction], previous_context: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
@@ -228,7 +389,8 @@ def process_chatbot_query(
     query: str,
     transactions: List[Transaction],
     user_id: str,
-    previous_context: Optional[Dict[str, Any]] = None
+    previous_context: Optional[Dict[str, Any]] = None,
+    was_merchant_context: bool = False
 ) -> Dict[str, Any]:
     """Process a chatbot query and return response"""
     
@@ -243,6 +405,56 @@ def process_chatbot_query(
             "visualization": None,
             "is_quick_response": True
         }
+    
+    # 🏪 Check for merchant queries - use local JSON data
+    # Also check if previous context was merchant-related (for follow-up questions)
+    is_merchant_query = merchant_data_service.is_merchant_query(query)
+    
+    # Follow-up query detection: if previous was merchant and current is vague
+    follow_up_indicators = ["what", "when", "date", "range", "period", "time", "this", "that", "these", "those"]
+    is_follow_up = was_merchant_context and any(word in query.lower().split() for word in follow_up_indicators)
+    
+    if is_merchant_query or is_follow_up:
+        print(f"🏪 Merchant query detected: {query}" + (" (follow-up)" if is_follow_up else ""))
+        try:
+            # Special handling for follow-up questions about data range/dates
+            query_lower = query.lower()
+            if is_follow_up and any(term in query_lower for term in ['range', 'date', 'period', 'when', 'time']):
+                # Direct answer about merchant data range
+                data_summary = merchant_data_service.format_summary()
+                months_available = data_summary.get('months_available', [])
+                
+                if months_available:
+                    month_names = [m.capitalize() for m in months_available]
+                    formatted_response = f"The merchant transaction data I have covers **{' to '.join([month_names[0], month_names[-1]])} 2025**.\n\n"
+                    formatted_response += f"**Available months:** {', '.join(month_names)}\n\n"
+                    formatted_response += f"**Total transactions:** {data_summary.get('total_transactions', 0)}\n"
+                    formatted_response += f"**Total amount:** ₹{data_summary.get('total_amount', 0):,.2f}"
+                else:
+                    formatted_response = "I have merchant transaction data available, but couldn't determine the date range."
+            else:
+                # Analyze the merchant query normally
+                merchant_analysis = merchant_data_service.analyze_query(query)
+                print(f"✅ Merchant data retrieved: {merchant_analysis['type']}")
+                
+                # Let Azure OpenAI format the response intelligently
+                formatted_response = format_merchant_data(query, merchant_analysis)
+            
+            return {
+                "response": formatted_response,
+                "query": query,
+                "analytics_data": {
+                    "merchant_query": True,
+                    "data_type": merchant_analysis['type'] if 'merchant_analysis' in locals() else 'date_range_info',
+                    "context": merchant_analysis['context'] if 'merchant_analysis' in locals() else {'type': 'follow_up'}
+                },
+                "has_investment_suggestion": False,
+                "visualization": None,
+                "is_merchant_query": True
+            }
+        except Exception as e:
+            print(f"❌ Error processing merchant query: {e}")
+            # Fall through to normal processing if merchant query fails
     
     # Extract analytics data for context
     analytics_data = extract_analytics_data(transactions)

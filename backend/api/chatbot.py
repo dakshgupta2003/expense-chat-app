@@ -9,6 +9,7 @@ router = APIRouter(prefix="/api/chatbot", tags=["chatbot"])
 # Conversation context cache - stores last query context per user
 # This allows follow-up queries to reference previous context
 _conversation_context = {}
+_merchant_query_context = {}  # Track if user was asking about merchants
 
 
 class ChatQuery(BaseModel):
@@ -32,11 +33,15 @@ async def process_query(query: ChatQuery):
         context_key = query.conversation_id or query.user_id
         previous_context = _conversation_context.get(context_key, {})
         
+        # Check if user was previously asking about merchants
+        was_merchant_query = _merchant_query_context.get(context_key, False)
+        
         result = process_chatbot_query(
             query=query.query,
             transactions=transactions,
             user_id=query.user_id,
-            previous_context=previous_context
+            previous_context=previous_context,
+            was_merchant_context=was_merchant_query
         )
         
         # Store current context for next query
@@ -86,6 +91,13 @@ async def process_query(query: ChatQuery):
                     "query_type": query_type,
                     "is_current_month": is_current_month
                 }
+        
+        # Track if this was a merchant query for context in next query
+        if result.get("is_merchant_query"):
+            _merchant_query_context[context_key] = True
+        else:
+            # Clear merchant context if it's not a merchant query
+            _merchant_query_context[context_key] = False
         
         return result
     except Exception as e:

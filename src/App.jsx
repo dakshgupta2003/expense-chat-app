@@ -3,24 +3,23 @@ import { ArrowLeft, MoreVertical } from 'lucide-react';
 import { motion } from 'framer-motion';
 import BankCards from './components/home/BankCards';
 import RecommendedSection from './components/home/RecommendedSection';
-import ChatSection from './components/home/ChatSection';
 import SearchBar from './components/transactions/SearchBar';
 import TransactionList from './components/transactions/TransactionList';
 import ChatModal from './components/chat/ChatModal';
-import { fetchTransactions, fetchSpendingSummary, calculateBalance } from './services/api';
+import { fetchProdTransactions, fetchProdSpendingSummary } from './services/api';
 
 function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [transactions, setTransactions] = useState([]);
   const [balance, setBalance] = useState(0);
   const [monthlyStats, setMonthlyStats] = useState({
-    month: new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
+    month: 'November 2025',
     totalSpent: 0
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const userId = '14869243'; // Default user ID
+  const userId = '1417094886'; // Real production user ID
 
   useEffect(() => {
     loadData();
@@ -31,14 +30,19 @@ function App() {
       setLoading(true);
       setError(null);
       
-      // Fetch transactions and summary in parallel
+      // Fetch REAL production transactions and summary from November 2025
       const [txns, summary] = await Promise.all([
-        fetchTransactions(userId, 50, 0),
-        fetchSpendingSummary(userId)
+        fetchProdTransactions(userId, 500, 0),
+        fetchProdSpendingSummary(userId)
       ]);
       
       setTransactions(txns);
-      setBalance(calculateBalance(txns));
+      
+      // Calculate balance from transactions
+      const totalReceived = summary.totalReceived || 0;
+      const totalSpent = summary.currentMonthSpending || 0;
+      setBalance(Math.round(totalReceived - totalSpent));
+      
       setMonthlyStats({
         month: summary.month,
         totalSpent: summary.currentMonthSpending
@@ -90,9 +94,6 @@ function App() {
         {/* Recommended Section */}
         <RecommendedSection />
 
-        {/* Talk to Your Spends Section */}
-        <ChatSection onClick={() => setIsChatOpen(true)} />
-
         {/* Payment History Title */}
         <motion.div 
           initial={{ opacity: 0 }}
@@ -104,7 +105,7 @@ function App() {
         </motion.div>
 
         {/* Search Bar */}
-        <SearchBar />
+        <SearchBar onChatClick={() => setIsChatOpen(true)} />
 
         {/* Loading State */}
         {loading && (

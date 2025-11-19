@@ -9,26 +9,52 @@ const transformTransaction = (backendTxn) => {
   const participant = backendTxn.participants?.find(p => p.name && p.name !== 'User') || backendTxn.participants?.[1];
   const merchant = participant?.name || 'Merchant';
   
-  // Map category to frontend format
+  // Map category to frontend format (includes emoji versions)
   const categoryMap = {
-    'Shopping': { name: 'Shopping', color: 'bg-purple-100 text-purple-700', icon: 'shopping-bag' },
+    // Emoji versions (most common)
+    '🛒 Groceries': { name: 'Groceries', color: 'bg-cyan-100 text-cyan-700', icon: 'store' },
+    '💵 Transfers': { name: 'Transfers', color: 'bg-green-100 text-green-700', icon: 'user' },
+    '💵 Money Received': { name: 'Money Received', color: 'bg-emerald-100 text-emerald-700', icon: 'user' },
+    '🥘 Food': { name: 'Food', color: 'bg-orange-100 text-orange-700', icon: 'utensils' },
+    '🛍 Shopping': { name: 'Shopping', color: 'bg-purple-100 text-purple-700', icon: 'store' },
+    '✈️ Travel': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    '💰 Automatic Payment': { name: 'Automatic Payment', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    '💵 Self-Transfer': { name: 'Self-Transfer', color: 'bg-purple-100 text-purple-700', icon: 'user' },
+    '🚖 Taxi': { name: 'Taxi', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    '🏦 Financial': { name: 'Financial', color: 'bg-green-100 text-green-700', icon: 'store' },
+    '🏦 Services': { name: 'Services', color: 'bg-blue-100 text-blue-700', icon: 'store' },
+    '🔄 Miscellaneous': { name: 'Miscellaneous', color: 'bg-pink-100 text-pink-700', icon: 'store' },
+    
+    // Non-emoji versions (fallback)
+    'Shopping': { name: 'Shopping', color: 'bg-purple-100 text-purple-700', icon: 'store' },
     'Money Transfer': { name: 'Money Transfer', color: 'bg-green-100 text-green-700', icon: 'user' },
+    'Money Received': { name: 'Money Received', color: 'bg-emerald-100 text-emerald-700', icon: 'user' },
     'Groceries': { name: 'Groceries', color: 'bg-cyan-100 text-cyan-700', icon: 'store' },
     'Food': { name: 'Food', color: 'bg-orange-100 text-orange-700', icon: 'utensils' },
     'Transport': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
-    'Bills & Recharges': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
-    'Entertainment': { name: 'Entertainment', color: 'bg-pink-100 text-pink-700', icon: 'film' },
-    'Healthcare': { name: 'Healthcare', color: 'bg-red-100 text-red-700', icon: 'heart' },
-    'Education': { name: 'Education', color: 'bg-yellow-100 text-yellow-700', icon: 'book' },
     'Travel': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
-    'Investment': { name: 'Investment', color: 'bg-emerald-100 text-emerald-700', icon: 'trending-up' },
-    'Recharge': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' }
+    'Bills & Recharges': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    'Recharge': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    'Entertainment': { name: 'Entertainment', color: 'bg-pink-100 text-pink-700', icon: 'smartphone' },
+    'Healthcare': { name: 'Healthcare', color: 'bg-red-100 text-red-700', icon: 'store' },
+    'Education': { name: 'Education', color: 'bg-yellow-100 text-yellow-700', icon: 'store' },
+    'Investment': { name: 'Investment', color: 'bg-emerald-100 text-emerald-700', icon: 'store' },
+    'Miscellaneous': { name: 'Miscellaneous', color: 'bg-pink-100 text-pink-700', icon: 'store' },
+    'Transfers': { name: 'Transfers', color: 'bg-green-100 text-green-700', icon: 'user' },
+    'test tag D': { name: 'Recharge', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    'testing tag A': { name: 'Testing', color: 'bg-yellow-100 text-yellow-700', icon: 'smartphone' },
+    'Goa Trip': { name: 'Travel', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    'Automatic Payment': { name: 'Automatic Payment', color: 'bg-indigo-100 text-indigo-700', icon: 'smartphone' },
+    'Taxi': { name: 'Taxi', color: 'bg-blue-100 text-blue-700', icon: 'car' },
+    'Financial': { name: 'Financial', color: 'bg-green-100 text-green-700', icon: 'store' },
+    'Self-Transfer': { name: 'Self-Transfer', color: 'bg-purple-100 text-purple-700', icon: 'user' },
+    'Services': { name: 'Services', color: 'bg-blue-100 text-blue-700', icon: 'store' }
   };
 
   const categoryInfo = categoryMap[category] || { 
     name: category, 
-    color: 'bg-gray-100 text-gray-700', 
-    icon: 'circle' 
+    color: 'bg-blue-100 text-blue-700', 
+    icon: 'store' 
   };
 
   // Convert amount from paisa to rupees
@@ -77,6 +103,27 @@ export const fetchTransactions = async (userId = '14869243', limit = 50, offset 
 };
 
 /**
+ * Fetch REAL production transactions from Elasticsearch (November 2025)
+ */
+export const fetchProdTransactions = async (userId = '1417094886', limit = 500, offset = 0) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/prod-transactions?user_id=${userId}&limit=${limit}&offset=${offset}`
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return data.map(transformTransaction);
+  } catch (error) {
+    console.error('Error fetching production transactions:', error);
+    throw error;
+  }
+};
+
+/**
  * Fetch spending summary from backend
  */
 export const fetchSpendingSummary = async (userId = '14869243') => {
@@ -97,6 +144,32 @@ export const fetchSpendingSummary = async (userId = '14869243') => {
     };
   } catch (error) {
     console.error('Error fetching spending summary:', error);
+    throw error;
+  }
+};
+
+/**
+ * Fetch REAL production spending summary (November 2025)
+ */
+export const fetchProdSpendingSummary = async (userId = '1417094886') => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/api/prod-transactions/summary?user_id=${userId}`
+    );
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const data = await response.json();
+    return {
+      currentMonthSpending: data.current_month_spending || 0,
+      totalSpending: data.total_spending || 0,
+      totalReceived: data.total_received || 0,
+      month: data.month || 'November 2025'
+    };
+  } catch (error) {
+    console.error('Error fetching production spending summary:', error);
     throw error;
   }
 };

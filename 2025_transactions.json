@@ -1,0 +1,4569 @@
+{
+  "entityId": "1417094886",
+  "period": "September - November 2025",
+  "total_transactions": 217,
+  "transactions": [
+    {
+      "txnId": "PTMc004bf1c9aa64323acbed43c2edd483c",
+      "amount": 1000,
+      "txnIndicator": 1,
+      "txnDate": 1763453007938,
+      "status": 2,
+      "tags": {
+        "tag": "Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "atharva sharma minor"
+      },
+      "participants": [
+        {
+          "name": "ATHARVA SHARMA MINOR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26231266733",
+      "amount": 3300,
+      "txnIndicator": 2,
+      "txnDate": 1763446149000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of airtel mobile 8800560215"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Airtel Mobile 8800560215",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "ESBZE2511170PBW0U7ZTSKZSWGXOUWWRGXI",
+      "amount": 23000,
+      "txnIndicator": 2,
+      "txnDate": 1763366930019,
+      "status": 2,
+      "tags": {
+        "tag": "Food"
+      },
+      "searchFields": {
+        "searchOtherName": "hungerbox"
+      },
+      "participants": [
+        {
+          "name": "Hungerbox",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMABACCD164CD9472489A951499F821214",
+      "amount": 10000,
+      "txnIndicator": 1,
+      "txnDate": 1763366916542,
+      "status": 2,
+      "tags": {
+        "tag": "Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6c6f24255b2342e995f5536e2e98f15f",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1763296707228,
+      "status": 2,
+      "tags": {
+        "tag": "Food"
+      },
+      "searchFields": {
+        "searchOtherName": "ashmita thapa"
+      },
+      "participants": [
+        {
+          "name": "Ashmita Thapa",
+          "bankData": {
+            "bankName": "ICICI Bank Rupay Credit Card"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2c082940c0e844b2b397be62b5c4ed0f",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1763285807262,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM28052aa9aadb498f93c6417860289494",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1763057226671,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM35b09bb84c2249058d312b899b657e47",
+      "amount": 2500,
+      "txnIndicator": 2,
+      "txnDate": 1762961941483,
+      "status": 2,
+      "tags": {
+        "tag": "Food"
+      },
+      "searchFields": {
+        "searchOtherName": "nilamani"
+      },
+      "participants": [
+        {
+          "name": "Nilamani",
+          "bankData": {
+            "bankName": "ICICI Bank Rupay Credit Card"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM69A86616EE614FA8AC05D4CD5D4D1719",
+      "amount": 7000,
+      "txnIndicator": 1,
+      "txnDate": 1762941314546,
+      "status": 2,
+      "tags": {
+        "tag": "Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "PRAKHAR SAXENA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6d7f325373884aacb27d04e34e3275ed",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1762676406107,
+      "status": 2,
+      "tags": {
+        "tag": "Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "marfat"
+      },
+      "participants": [
+        {
+          "name": "Marfat",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMdaf703305b5f4e4d9d84bd8e2f269949",
+      "amount": 1500000,
+      "txnIndicator": 2,
+      "txnDate": 1762585395067,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "Cheena Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMef80433543a54b7daf7542ab27dc7363",
+      "amount": 1500,
+      "txnIndicator": 2,
+      "txnDate": 1762522261473,
+      "status": 2,
+      "tags": {
+        "tag": "Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash tea shop"
+      },
+      "participants": [
+        {
+          "name": "Vikash Tea Shop",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "AIR1Rck27dsJkz0fUXT4079623851QPAY02",
+      "amount": 3870,
+      "txnIndicator": 2,
+      "txnDate": 1762494775800,
+      "status": 2,
+      "tags": {
+        "tag": "Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "uber india systems private limited"
+      },
+      "participants": [
+        {
+          "name": "UBER INDIA SYSTEMS PRIVATE LIMITED",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM60f7847da2de427bbb2a29d2f404f835",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1762494599938,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "md sahmad alam"
+      },
+      "participants": [
+        {
+          "name": "Md Sahmad Alam",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "ESBZE2511060OSQAFCDBCRJSRPPTNABZOIC",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1762422238600,
+      "status": 2,
+      "tags": {
+        "tag": "Food"
+      },
+      "searchFields": {
+        "searchOtherName": "hungerbox"
+      },
+      "participants": [
+        {
+          "name": "HUNGERBOX",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "HDF40CA9A3A55E040649E2D2CAE7583ED56",
+      "amount": 139930,
+      "txnIndicator": 2,
+      "txnDate": 1762362466402,
+      "status": 2,
+      "tags": {
+        "tag": "Goa Trip"
+      },
+      "searchFields": {
+        "searchOtherName": "abhibus"
+      },
+      "participants": [
+        {
+          "name": "ABHIBUS",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26177600764",
+      "amount": 1900,
+      "txnIndicator": 2,
+      "txnDate": 1762345899000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of jio mobile 7827662636"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Jio Mobile 7827662636",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa51ef1ac93224fe5bdd9f2db79680b3d",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1762345098605,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "Prakhar Saxena",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM8B90AF88FA5C41708EF75E313634FC03",
+      "amount": 9000,
+      "txnIndicator": 1,
+      "txnDate": 1762336762326,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "PRAKHAR SAXENA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "YCD6de37d9c65544dba9e90bf4323ae5c0c",
+      "amount": 4000000,
+      "txnIndicator": 1,
+      "txnDate": 1762274152834,
+      "status": 2,
+      "tags": {
+        "tag": "Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "daksh gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM86596c66fedd493885d629242438100b",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1762257287750,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "Abhishek Kumar",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM9f726afaa2184a81a0e6e4c4682246a7",
+      "amount": 5400,
+      "txnIndicator": 2,
+      "txnDate": 1762151386906,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "ashish kumar so manoj kumar"
+      },
+      "participants": [
+        {
+          "name": "ASHISH KUMAR SO MANOJ KUMAR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMb3218f252d0c4ac7910da47b8dddbea1",
+      "amount": 20000,
+      "txnIndicator": 2,
+      "txnDate": 1762147318167,
+      "status": 2,
+      "tags": {
+        "tag": "Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "delhi metro rail cor"
+      },
+      "participants": [
+        {
+          "name": "Delhi Metro Rail Cor",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM263ebc4032bb46889249ca2e057ffcb6",
+      "amount": 19300,
+      "txnIndicator": 2,
+      "txnDate": 1762097310871,
+      "status": 2,
+      "tags": {
+        "tag": "Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMc414539c0365411a930277df8d705d9c",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1762097049869,
+      "status": 2,
+      "tags": {
+        "tag": "Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "roshan lal malhotra"
+      },
+      "participants": [
+        {
+          "name": "Roshan Lal Malhotra",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM507d389c27d54b54a5e07a9813fe4ba4",
+      "amount": 3600,
+      "txnIndicator": 2,
+      "txnDate": 1762083650226,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "govind kanaujiya"
+      },
+      "participants": [
+        {
+          "name": "GOVIND KANAUJIYA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM04fb336fd9364367bbea636220b0ef87",
+      "amount": 26000,
+      "txnIndicator": 2,
+      "txnDate": 1762073569096,
+      "status": 2,
+      "tags": {
+        "tag": "Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "the chainise hut vaishali"
+      },
+      "participants": [
+        {
+          "name": "The chainise Hut vaishali",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM056dfd44f53847e49b666cca5d5ec40e",
+      "amount": 100000,
+      "txnIndicator": 2,
+      "txnDate": 1762071089430,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd54a98bcc7ae4c85b0330729810f481a",
+      "amount": 80900,
+      "txnIndicator": 2,
+      "txnDate": 1762009940668,
+      "status": 2,
+      "tags": {
+        "tag": "Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "blinkit"
+      },
+      "participants": [
+        {
+          "name": "Blinkit",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM0f31dda4cadd4b02b09d2c24aa296843",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1762009342217,
+      "status": 2,
+      "tags": {
+        "tag": "Money Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "sheetal m gandigawad"
+      },
+      "participants": [
+        {
+          "name": "Sheetal M Gandigawad",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMab62e2ecd5aa4efebc86873160459b41",
+      "amount": 20000,
+      "txnIndicator": 2,
+      "txnDate": 1761982564326,
+      "status": 2,
+      "tags": {
+        "tag": "Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "ikrar ahamed"
+      },
+      "participants": [
+        {
+          "name": "IKRAR AHAMED",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM5e5e464bdc6d406f8ef4151bd2c1c032",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1761850980587,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "Prakhar Saxena",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd9556160cab24d1ea71723b27f96455c",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1761838288843,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "Garg store",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMfc1e425c8ddc43489118ac0e18f9a421",
+      "amount": 4300,
+      "txnIndicator": 2,
+      "txnDate": 1761811717882,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "baijnath mahto"
+      },
+      "participants": [
+        {
+          "name": "Baijnath Mahto",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "HDF42042B7BCAD2664DE0634FCEE10A1726",
+      "amount": 19900,
+      "txnIndicator": 2,
+      "txnDate": 1761792143425,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb0 Automatic Payment"
+      },
+      "searchFields": {
+        "searchOtherName": "netflix"
+      },
+      "participants": [
+        {
+          "name": "NETFLIX",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM043B61C91B4E4BFF8A941F193819F516",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1761761051310,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "mr prakhar  saxena"
+      },
+      "participants": [
+        {
+          "name": "Mr PRAKHAR  SAXENA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM95526e5415cd4394a059e54adc0b5c86",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1761664207287,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash tea shop"
+      },
+      "participants": [
+        {
+          "name": "Vikash Tea Shop",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM40ca9b93f1bb4088ade8a14fc68ffe28",
+      "amount": 6000,
+      "txnIndicator": 2,
+      "txnDate": 1761647464909,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "Prakhar Saxena",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa91c4dafc46b43b7b8a8e5c0551c89ad",
+      "amount": 5200,
+      "txnIndicator": 2,
+      "txnDate": 1761639479172,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "kiran"
+      },
+      "participants": [
+        {
+          "name": "KIRAN",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMae0e59bb44b44e0280c5b4cad126b815",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1761634816224,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "neha gupta"
+      },
+      "participants": [
+        {
+          "name": "Neha Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMaf100bed55c84081a66b355e747f9026",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1761633717086,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Self-Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "daksh gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa44fbdca69e84e8eb21acc0e1552c71c",
+      "amount": 50000,
+      "txnIndicator": 1,
+      "txnDate": 1761633584212,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "CHEENA GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2ed8d617bd8a49cda606b6996570d2f4",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1761544596361,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMad131e0324504917be95df173fb2c3d0",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1761544346028,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM45610cf6ae1b4e47bbd766e41213a9c0",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1761544185550,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26136319406",
+      "amount": 2200,
+      "txnIndicator": 2,
+      "txnDate": 1761494234000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of airtel mobile 9596340729"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Airtel Mobile 9596340729",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd940e60bc1134b24afcc1ee6c943bb65",
+      "amount": 85000,
+      "txnIndicator": 2,
+      "txnDate": 1761484163228,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "jirmal singh s o sh dilbir singh"
+      },
+      "participants": [
+        {
+          "name": "JIRMAL SINGH S O SH DILBIR SINGH",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6858827f66764e77af18c5406f19c3b0",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1761480175444,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "department of floriculture"
+      },
+      "participants": [
+        {
+          "name": "Department Of Floriculture",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM341c98f183e24c679f57d0acf1f3bcea",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1761478637062,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "varun kumar"
+      },
+      "participants": [
+        {
+          "name": "VARUN KUMAR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM3b6e95ac32a841d087acc00f3101435e",
+      "amount": 21000,
+      "txnIndicator": 2,
+      "txnDate": 1761458922819,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "vivhor sharma"
+      },
+      "participants": [
+        {
+          "name": "Vivhor Sharma",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM1d4fe9a84c114e56a734ea1a077a5e8d",
+      "amount": 17500,
+      "txnIndicator": 2,
+      "txnDate": 1761458241606,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "pankaj sharma"
+      },
+      "participants": [
+        {
+          "name": "PANKAJ SHARMA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM3a926b17e6e8481ca447edd7d0c0caf4",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1761407003103,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe6 Services"
+      },
+      "searchFields": {
+        "searchOtherName": "ankit katoch"
+      },
+      "participants": [
+        {
+          "name": "Ankit Katoch",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6f052cdcc9b34820a8fca63affb620f1",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1761401403540,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "jammu vending and food services pvt ltd"
+      },
+      "participants": [
+        {
+          "name": "JAMMU VENDING AND FOOD SERVICES PVT LTD",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd59ab68c545c44e39302ed075378e0dd",
+      "amount": 35000,
+      "txnIndicator": 2,
+      "txnDate": 1761365918046,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe6 Services"
+      },
+      "searchFields": {
+        "searchOtherName": "ankush sharma"
+      },
+      "participants": [
+        {
+          "name": "Ankush Sharma",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM87917782806c4d79892aeb9bc8b3cfc6",
+      "amount": 200000,
+      "txnIndicator": 2,
+      "txnDate": 1761358498260,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "mr rattan sharma"
+      },
+      "participants": [
+        {
+          "name": "Mr Rattan Sharma",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26129065816",
+      "amount": 4900,
+      "txnIndicator": 2,
+      "txnDate": 1761349223000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of airtel mobile 8800560215"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Airtel Mobile 8800560215",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMcd8aedd8baa94417829f8f0a597d5028",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1761300115546,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "chanpreet singh"
+      },
+      "participants": [
+        {
+          "name": "Chanpreet Singh",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "ESBZE2510240O5J90QPNUPLDIQSIERBDNOD",
+      "amount": 7000,
+      "txnIndicator": 2,
+      "txnDate": 1761295116574,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "hungerbox"
+      },
+      "participants": [
+        {
+          "name": "Hungerbox",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2cbffdc09af845d88314dcad977175ea",
+      "amount": 50000,
+      "txnIndicator": 2,
+      "txnDate": 1761204707836,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM0a7d34a3585b4486a1725b714e5978be",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1761122885990,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "arvind yadav"
+      },
+      "participants": [
+        {
+          "name": "Arvind Yadav",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM68ec3e6287e74377b3e79a0cfaf4ee6a",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1761061104041,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "rajesh"
+      },
+      "participants": [
+        {
+          "name": "RAJESH",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMc28316551a7f4407833e0f5a70ffd0ae",
+      "amount": 18300,
+      "txnIndicator": 2,
+      "txnDate": 1761060542933,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM8d5b6faa22ef45499683a128089d210a",
+      "amount": 5800,
+      "txnIndicator": 2,
+      "txnDate": 1761047092759,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "uber india systems private limited"
+      },
+      "participants": [
+        {
+          "name": "Uber India Systems Private Limited",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM59869f9a7d3641d5b176447642200521",
+      "amount": 5300,
+      "txnIndicator": 2,
+      "txnDate": 1761023926676,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "jay prakash"
+      },
+      "participants": [
+        {
+          "name": "Jay Prakash",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "RP3KenJUzG2PX1FvMLDScpSea0",
+      "amount": 226800,
+      "txnIndicator": 2,
+      "txnDate": 1761016160038,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "uber india systems private limited"
+      },
+      "participants": [
+        {
+          "name": "Uber India Systems Private Limited",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM5d615346de83443e92635b6be8d57a88",
+      "amount": 675000,
+      "txnIndicator": 2,
+      "txnDate": 1760891869503,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "raina s faishon boutique"
+      },
+      "participants": [
+        {
+          "name": "Raina S Faishon Boutique",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM826172a356044808bdc7ad948a8c8843",
+      "amount": 6000,
+      "txnIndicator": 2,
+      "txnDate": 1760891142337,
+      "status": 2,
+      "tags": {
+        "createdDate": 1761113740164,
+        "tagType": 1,
+        "tag": "ndrjsjnelakebbHqjqishsbsbsuh3h"
+      },
+      "searchFields": {
+        "searchOtherName": "the kool hut"
+      },
+      "participants": [
+        {
+          "name": "The KOOL HUT",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM07cbcdfcf3d34c34b4e37f0c5b377582",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1760880619300,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb0 Automatic Payment"
+      },
+      "searchFields": {
+        "searchOtherName": "sharechat"
+      },
+      "participants": [
+        {
+          "name": "Sharechat",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM604d337cbf4447168fff5bf785fb433b",
+      "amount": 28000,
+      "txnIndicator": 2,
+      "txnDate": 1760876462077,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "shagun sweets indrapuram 2"
+      },
+      "participants": [
+        {
+          "name": "SHAGUN SWEETS INDRAPURAM 2",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe9cdc43aa807488394561dde010453ff",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1760875377881,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "GARG STORE",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM9765095631a5461993bbf0e841285381",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1760874685375,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "ashmita thapa"
+      },
+      "participants": [
+        {
+          "name": "ASHMITA THAPA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM558a77b8ceea499981cf6e171d95ceba",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1760862946519,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "mrbrown kaushambi  kaushambi"
+      },
+      "participants": [
+        {
+          "name": "MrBrown Kaushambi  Kaushambi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26106460306",
+      "amount": 30080,
+      "txnIndicator": 2,
+      "txnDate": 1760858155000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of jio mobile 7827662636"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Jio Mobile 7827662636",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM42712a6b5d9545eab317ce927b8bd84c",
+      "amount": 80000,
+      "txnIndicator": 2,
+      "txnDate": 1760838198286,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Self-Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "daksh gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6f7bcaeff29a467ea57a3434bbc6e00b",
+      "amount": 8000,
+      "txnIndicator": 2,
+      "txnDate": 1760802222590,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "santosh kumar"
+      },
+      "participants": [
+        {
+          "name": "Santosh Kumar",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa76ed1dee0c34a069eecd3dd5966c3d6",
+      "amount": 500000,
+      "txnIndicator": 2,
+      "txnDate": 1760797186546,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "Cheena Gupta",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM16c2f1697ef7481abed18a9d3737b413",
+      "amount": 6761000,
+      "txnIndicator": 2,
+      "txnDate": 1760795468854,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "manohar lal sarraf and sons jewel p ltd"
+      },
+      "participants": [
+        {
+          "name": "Manohar Lal Sarraf And Sons Jewel P Ltd",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PYTM51016806062966852649XXXXXXXXXXX",
+      "amount": 52440,
+      "txnIndicator": 2,
+      "txnDate": 1760632466766,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "devyani"
+      },
+      "participants": [
+        {
+          "name": "Devyani",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMb094da25bb97492f92cf1cc3b520ef80",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1760628735019,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe6 Financial"
+      },
+      "searchFields": {
+        "searchOtherName": "zerodha broking ltd"
+      },
+      "participants": [
+        {
+          "name": "ZERODHA BROKING LTD",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "NPLABA28F12D96143EEA158AB647243FF62",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1760624032441,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb0 Automatic Payment"
+      },
+      "searchFields": {
+        "searchOtherName": "story tv"
+      },
+      "participants": [
+        {
+          "name": "Story Tv",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "26095177142",
+      "amount": 1900,
+      "txnIndicator": 2,
+      "txnDate": 1760617689000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of jio mobile 7827662636"
+      },
+      "participants": [
+        {
+          "name": "Recharge of Jio Mobile 7827662636",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2b6610e663284d28a243ec7be7c13917",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1760616530424,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash kumar"
+      },
+      "participants": [
+        {
+          "name": "VIKASH KUMAR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM86e337c89abd480cb35d7d4fb6d0e803",
+      "amount": 8500,
+      "txnIndicator": 2,
+      "txnDate": 1760608240902,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "Abhishek Kumar",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM93c2604533364a29958eca0e8d0b0e79",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1760600530395,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe6 Financial"
+      },
+      "searchFields": {
+        "searchOtherName": "brokentusk technologies private limited"
+      },
+      "participants": [
+        {
+          "name": "Brokentusk Technologies Private Limited",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM38cc96fea9d24ae885651eda05ee663c",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1760526475942,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Self-Transfer"
+      },
+      "searchFields": {
+        "searchOtherName": "daksh gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM42765f7c556c496d9924c3df82a3e04e",
+      "amount": 18445,
+      "txnIndicator": 2,
+      "txnDate": 1760462186713,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "11968apollo pharmacy"
+      },
+      "participants": [
+        {
+          "name": "11968APOLLO PHARMACY",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "AIR1RTOTXNQxOsbmSKT1925483670QPAY02",
+      "amount": 3870,
+      "txnIndicator": 2,
+      "txnDate": 1760453796588,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "uber india systems private limited"
+      },
+      "participants": [
+        {
+          "name": "UBER INDIA SYSTEMS PRIVATE LIMITED",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd0daec6b4d9f4205961d01fcf28c840e",
+      "amount": 52100,
+      "txnIndicator": 2,
+      "txnDate": 1760356985596,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "GARG STORE",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2a975ed9b87f4ee682f6c1131dd39182",
+      "amount": 13800,
+      "txnIndicator": 2,
+      "txnDate": 1760356541302,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd474b644ed114ab5b078d3139541e8a9",
+      "amount": 82500,
+      "txnIndicator": 2,
+      "txnDate": 1760194092931,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "vishal kumar so indra prakash"
+      },
+      "participants": [
+        {
+          "name": "Vishal Kumar So Indra Prakash",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMed44e3b78df544e48b4226f4f85cb7ee",
+      "amount": 120800,
+      "txnIndicator": 2,
+      "txnDate": 1760173985148,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "blinkit"
+      },
+      "participants": [
+        {
+          "name": "Blinkit",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMbedf7d90c44d4643bc9137f8a1a339c1",
+      "amount": 45000,
+      "txnIndicator": 2,
+      "txnDate": 1760167865167,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "ikrar ahamed"
+      },
+      "participants": [
+        {
+          "name": "IKRAR AHAMED",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMc6347162cd06489c8b419f62e03fe238",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1760097727789,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash kumar"
+      },
+      "participants": [
+        {
+          "name": "VIKASH KUMAR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMb69f98211bcf4647a9856de03d8ad794",
+      "amount": 12000,
+      "txnIndicator": 2,
+      "txnDate": 1760029259563,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "best one bake"
+      },
+      "participants": [
+        {
+          "name": "BEST one BAKE",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd499407e506a451385ce335279501b29",
+      "amount": 14000,
+      "txnIndicator": 2,
+      "txnDate": 1760028691857,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "amar bakery"
+      },
+      "participants": [
+        {
+          "name": "AMAR BAKERY",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM42d2826fe26b4e5288cd85c061dcc840",
+      "amount": 40000,
+      "txnIndicator": 2,
+      "txnDate": 1760028401856,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mahtab"
+      },
+      "participants": [
+        {
+          "name": "Mahtab",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa861e7ebf48f42a8a04f24d61dea83d3",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1760025748412,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "lokendra singh"
+      },
+      "participants": [
+        {
+          "name": "Lokendra Singh",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM829654e0c50a4a0f81bd0eac178b707e",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1759982575898,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "md sahmad alam"
+      },
+      "participants": [
+        {
+          "name": "Md Sahmad Alam",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM97c204794b0a4920aba1cfe1109d37af",
+      "amount": 20000,
+      "txnIndicator": 2,
+      "txnDate": 1759849069793,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "delhi metro rail cor"
+      },
+      "participants": [
+        {
+          "name": "Delhi Metro Rail Cor",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM952a6a324d13462686e97fde4caf0412",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1759847977945,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "Prakhar Saxena",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMf82d7a641df74b60b3f531b806c8bd02",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1759843768391,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7dc801c0ef614036a8d421de6d7ad9d7",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1759765591983,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "Abhishek Kumar",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd1e7f11036124fc09035f2325b69fd08",
+      "amount": 1000000,
+      "txnIndicator": 1,
+      "txnDate": 1759756227325,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "CHEENA GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM11A4265443C9439B9A4ED49851EFEB31",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759754854081,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "sudhakar mishra"
+      },
+      "participants": [
+        {
+          "name": "SUDHAKAR MISHRA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM706db48c7a874772b08e15dbab571cb0",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1759731079861,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "aman kumar mahto"
+      },
+      "participants": [
+        {
+          "name": "Aman Kumar Mahto",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6ba038ec4e8446fb96df02e0b966b50d",
+      "amount": 9300,
+      "txnIndicator": 2,
+      "txnDate": 1759674180730,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg_store_"
+      },
+      "participants": [
+        {
+          "name": "GARG_STORE_",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM22833d6251434c72b928e5b40b1ac1eb",
+      "amount": 250000,
+      "txnIndicator": 2,
+      "txnDate": 1759673672073,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "premveer"
+      },
+      "participants": [
+        {
+          "name": "PREMVEER",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM4c6c582260c3488687dbcb6f44e2dd69",
+      "amount": 6600,
+      "txnIndicator": 2,
+      "txnDate": 1759671625576,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "govind kanaujiya"
+      },
+      "participants": [
+        {
+          "name": "GOVIND KANAUJIYA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM106925fbca3546c7ab1b61c3659fe836",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1759670873652,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "Cheena Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM9ed7efb96b5f4ceeb88ec2f363f3e6bd",
+      "amount": 7700,
+      "txnIndicator": 2,
+      "txnDate": 1759588968711,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "Mother Dairy Booth 872 B",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM0d05c24765174597850a37e5eb080e6b",
+      "amount": 13800,
+      "txnIndicator": 2,
+      "txnDate": 1759588534433,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2b3fbe2d29fc4688a2d8ee3aad3f1d5c",
+      "amount": 11700,
+      "txnIndicator": 2,
+      "txnDate": 1759557187714,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMb6416fe2b9524f7a905a1923c39d271c",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1759545571396,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "hetha organics llp"
+      },
+      "participants": [
+        {
+          "name": "Hetha Organics Llp",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM33A5B3C499464F828B66E56B5A355F3B",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759519947520,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd1c0dfac1aff4507872c2d5122ccde66",
+      "amount": 13800,
+      "txnIndicator": 2,
+      "txnDate": 1759417430978,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "Yashoda Dairy Fal And Sabji Mandi",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM534120d5213a4179b999a105f0e4849e",
+      "amount": 50000,
+      "txnIndicator": 2,
+      "txnDate": 1759388926259,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "Hansika Gupta",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "RNB0230385274211633488B527423197558",
+      "amount": 23242,
+      "txnIndicator": 1,
+      "txnDate": 1759333595451,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "razorpay"
+      },
+      "participants": [
+        {
+          "name": "Razorpay",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMab5d704e8238419c8af6c13c8c2e8fdf",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1759330519330,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "patiram"
+      },
+      "participants": [
+        {
+          "name": "Patiram",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6FEA0A54D6B34C3B90EE09A66C5CCFC3",
+      "amount": 10000,
+      "txnIndicator": 1,
+      "txnDate": 1759311065299,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "PRAKHAR SAXENA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa0190a124fa54315b397cf8ce20aa249",
+      "amount": 9000,
+      "txnIndicator": 2,
+      "txnDate": 1759311062247,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "nasim ahmad"
+      },
+      "participants": [
+        {
+          "name": "Nasim Ahmad",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMB24D59F82F224E0392D45A5704C3A7AD",
+      "amount": 3000,
+      "txnIndicator": 1,
+      "txnDate": 1759311060431,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2DB54E86F6694405B642EAC63C61C7A2",
+      "amount": 4000,
+      "txnIndicator": 1,
+      "txnDate": 1759310781587,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM33cf4fc1b1114dcaa83a58394c5b50fe",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1759310594862,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "rishabh verma so virendra verm"
+      },
+      "participants": [
+        {
+          "name": "RISHABH VERMA SO VIRENDRA VERM",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6F9120D90BF347EFA4397A87F7048652",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759319144339,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM38C1BF147AD041EC9B10F13C64440D02",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759319060966,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM6FEA0A54D6B34C3B90EE09A66C5CCFC3",
+      "amount": 10000,
+      "txnIndicator": 1,
+      "txnDate": 1759311065299,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A",
+        "tagType": 3,
+        "createdDate": 1759311066635
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "PRAKHAR SAXENA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa0190a124fa54315b397cf8ce20aa249",
+      "amount": 9000,
+      "txnIndicator": 2,
+      "txnDate": 1759311062247,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "nasim ahmad"
+      },
+      "participants": [
+        {
+          "name": "Nasim Ahmad",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMcf7a3199d34447b79d7c20260142b3b6",
+      "amount": 500,
+      "txnIndicator": 1,
+      "txnDate": 1759295649565,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "nishant wadhawan"
+      },
+      "participants": [
+        {
+          "name": "NISHANT WADHAWAN",
+          "bankData": {
+            "bankName": "HDFC Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "HDF3FF592F9E51FA060E06350CEE10AD480",
+      "amount": 19900,
+      "txnIndicator": 2,
+      "txnDate": 1759302594038,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb0 Automatic Payment"
+      },
+      "searchFields": {
+        "searchOtherName": "netflix"
+      },
+      "participants": [
+        {
+          "name": "NETFLIX",
+          "bankData": {
+            "bankName": "HDFC Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe777dcb193b04ccebd69026509ab5ddc",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1759300252125,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\ude96 Taxi"
+      },
+      "searchFields": {
+        "searchOtherName": "chandrabhan singh"
+      },
+      "participants": [
+        {
+          "name": "Chandrabhan Singh",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM1cd9eceb570a4e5fb4fb901f2973b047",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1759234664503,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM79605ebe663e4f8a897ade666a2c9793",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1759234346778,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM38e391591249474a937aae188fd6100d",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1759207828220,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "hetha organics llp"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMfefcc94fb10045abb65913352f0048c6",
+      "amount": 27100,
+      "txnIndicator": 2,
+      "txnDate": 1759201474915,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "blinkit"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "HDF3FF64BE0DEAB63A0E0634FCEE10AE789",
+      "amount": 19900,
+      "txnIndicator": 2,
+      "txnDate": 1759197647732,
+      "status": 1,
+      "tags": {},
+      "searchFields": {
+        "searchOtherName": "netflix"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe7eacd8badef4f17be35c56f3cd13eb6",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1759150188268,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM1ae47b3fc60c4a778e09c0a64322311a",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1759128346875,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "cheena gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM17591282461170318691932858723000",
+      "amount": 200,
+      "txnIndicator": 1,
+      "txnDate": 1759128250385,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Self-Transfer"
+      },
+      "searchFields": {
+        "searchRemarks": "upilite registration"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7622422cf4444c04a6d09ef84adb822c",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759081949906,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "naveen gupta"
+      },
+      "participants": [
+        {
+          "name": "NAVEEN GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM603334fc80cc4d2f84797909e2d3ab45",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1759081907066,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "naveen gupta"
+      },
+      "participants": [
+        {
+          "name": "NAVEEN GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMef08f6324d794778a1b43138e19776a0",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1759067592654,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "ramaniranjan so ramsuchit"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7eb48ce23925429bbf768111d60966f6",
+      "amount": 35000,
+      "txnIndicator": 2,
+      "txnDate": 1759067290397,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "sai communication"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM43a9191f18c54ebfa2277de3b6531779",
+      "amount": 99000,
+      "txnIndicator": 2,
+      "txnDate": 1759066571620,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "sr communications"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMaf1de861e4744cba8d5c66d16ead62e7",
+      "amount": 6900,
+      "txnIndicator": 2,
+      "txnDate": 1759066059048,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM05dbbf7e0ddc4f3393b5b0d079d3c94d",
+      "amount": 7000,
+      "txnIndicator": 2,
+      "txnDate": 1759065476625,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "angad kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMf48e98ad30764dd6bb46322d5af4135c",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1759061952828,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "pramod kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM497fa300d7b14fd69f8363e9c7f7c670",
+      "amount": 72500,
+      "txnIndicator": 2,
+      "txnDate": 1759042769285,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM50927805199337573385202509270658",
+      "amount": 38618,
+      "txnIndicator": 2,
+      "txnDate": 1758979717133,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "magicpin"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM81aae1ff77d74df3bde2d14adcd307a1",
+      "amount": 21000,
+      "txnIndicator": 2,
+      "txnDate": 1758961215672,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM93fde3ef52984934b209e2dd82cd147f",
+      "amount": 21000,
+      "txnIndicator": 2,
+      "txnDate": 1758961179360,
+      "status": 1,
+      "tags": {},
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMddc7ddd5afba4522bc1141483cf2eba8",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1758955382341,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "ikrar ahamed"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM4d100d5523f1405cae57c2d7813d6b06",
+      "amount": 29300,
+      "txnIndicator": 2,
+      "txnDate": 1758898797979,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "sachin"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMfced389448ca4db79864ce47355c5c7c",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1758878640462,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM87e030198f5d487fb75199b8642fc019",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1758878272814,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM8D88A30FCB444C809CDB5A994821FD7F",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1758874212547,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Money Received"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek  kumar"
+      },
+      "participants": [
+        {
+          "name": "ABHISHEK  KUMAR",
+          "bankData": {
+            "bankName": "State Bank Of India"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM5A0E20144851438E87857690A2B73FA2",
+      "amount": 100,
+      "txnIndicator": 1,
+      "txnDate": 1758870992967,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "PRAKHAR SAXENA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa69a6a64ef154e5599dd67736980ada0",
+      "amount": 1300,
+      "txnIndicator": 2,
+      "txnDate": 1758869913102,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "ram sundar yadav"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "25983679827",
+      "amount": 30080,
+      "txnIndicator": 2,
+      "txnDate": 1758862519000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of jio mobile 9540359115"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2666588fca8b4bfe94e59da87bcaaa44",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1758826036759,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "sumit kumar tack"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMdcacc1ac50614634b0f66e637d8f8b2e",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1758813850917,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa5d2598815ea46899588cbb291f8bb4a",
+      "amount": 30000,
+      "txnIndicator": 2,
+      "txnDate": 1758728409543,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM16c302095bb94748aa199dfc69d28154",
+      "amount": 13800,
+      "txnIndicator": 2,
+      "txnDate": 1758643258546,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM38ce8498117843f4b09df375df0ccc30",
+      "amount": 2000,
+      "txnIndicator": 2,
+      "txnDate": 1758638607419,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "vikash kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM94ba6317ca5d4974a18f1f3b9454e247",
+      "amount": 100300,
+      "txnIndicator": 2,
+      "txnDate": 1758473603348,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "ibps billdesk"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMc0ede067ecca4075b5eb9da1e035ae6f",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1758465756843,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "ms sushila devi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM0a6bf41ea1d141119f29f288e58378db",
+      "amount": 68500,
+      "txnIndicator": 2,
+      "txnDate": 1758465508614,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM3c098b46c2ff4e809afd8537ee42b1c5",
+      "amount": 6900,
+      "txnIndicator": 2,
+      "txnDate": 1758461015878,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe9e6c037b26d488a962a893b88a3521b",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1758460680683,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "neha gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM72a4044d3f924580b9854bbd397577fe",
+      "amount": 11000,
+      "txnIndicator": 2,
+      "txnDate": 1758458610227,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "ramesh adhikari chinese hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM68014eca09f64b2c8babafb9c092391f",
+      "amount": 8400,
+      "txnIndicator": 2,
+      "txnDate": 1758455753341,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "govind kanaujiya"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMbca64544a6434455b683e60844eb76ef",
+      "amount": 36000,
+      "txnIndicator": 2,
+      "txnDate": 1758426572299,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "sujeet singh"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM45dd9c865fff4351ac89ee4892448242",
+      "amount": 13000,
+      "txnIndicator": 2,
+      "txnDate": 1758377101286,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "rakesh kirana shop"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM83c09931d7454e178f3f5a5f2fede6b2",
+      "amount": 1000000,
+      "txnIndicator": 2,
+      "txnDate": 1758374876695,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "hansika gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMdc47e23802ad4900a38d5f3d1d3821c8",
+      "amount": 11400,
+      "txnIndicator": 2,
+      "txnDate": 1758374672444,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe311c9b42ea94a9fa7a1ebc6e9c5598b",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1758374403495,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udd04 Miscellaneous"
+      },
+      "searchFields": {
+        "searchOtherName": "pradeep"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMb2e0e027279649e390a10a3c3d0d1227",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1758374037075,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM4e56ac66dc1c43e5ba5b6e5ab9fe5570",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1758373154658,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "the kool hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMba191065a6e54b14ac068e076a587f88",
+      "amount": 9500,
+      "txnIndicator": 2,
+      "txnDate": 1758291653536,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM090249268957411fa15816865afe85b6",
+      "amount": 18500,
+      "txnIndicator": 2,
+      "txnDate": 1758291541644,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe5 Medical"
+      },
+      "searchFields": {
+        "searchOtherName": "sanjivani chemist"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM06b0d6165e094145bc86e954b8984236",
+      "amount": 13000,
+      "txnIndicator": 2,
+      "txnDate": 1758290930491,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "the kool hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM089c501f63624a2db99a6c22c3525974",
+      "amount": 5500,
+      "txnIndicator": 2,
+      "txnDate": 1758290814814,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "garg store"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7680a095ae9e4730afe022fc4ad908ff",
+      "amount": 17300,
+      "txnIndicator": 2,
+      "txnDate": 1758290495841,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "RP3YiDbcDgnqqmk8jGKZ6IzWa0",
+      "amount": 181200,
+      "txnIndicator": 2,
+      "txnDate": 1758165251270,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "uber india systems private limited"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM949c768df4b346f98f42587578fd7f29",
+      "amount": 110000,
+      "txnIndicator": 2,
+      "txnDate": 1758091551301,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe5 Medical"
+      },
+      "searchFields": {
+        "searchOtherName": "chandra laxmi pharamacy"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM4c824b5b6ae14cda9fdf25aff2ea8eaf",
+      "amount": 35000,
+      "txnIndicator": 2,
+      "txnDate": 1758090313956,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83c\udfe5 Medical"
+      },
+      "searchFields": {
+        "searchOtherName": "chandra laxmi hospital pvt ltd"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7978bc8527de4fb994854607865212bf",
+      "amount": 1000,
+      "txnIndicator": 2,
+      "txnDate": 1757946365993,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "hariom kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM943e4e8da1014835be117da069a9e6e6",
+      "amount": 4300,
+      "txnIndicator": 2,
+      "txnDate": 1757921188651,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mr sujeet chauhan"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe62145ab12e649109c5953a35d3abad7",
+      "amount": 5400,
+      "txnIndicator": 2,
+      "txnDate": 1757855991683,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "mother dairy booth 872 b"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM2501c479dc7d4ef0ab33207c9f83c69e",
+      "amount": 6000,
+      "txnIndicator": 2,
+      "txnDate": 1757854178616,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "ramesh adhikari chinese hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM60e1947edbcc4f438631e853b45891c1",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1757853661780,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "the kool hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMe086963009f74166b9b44724cf2061ac",
+      "amount": 17300,
+      "txnIndicator": 2,
+      "txnDate": 1757852619765,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM7314da5ec8614933be9962e9c90eaf5b",
+      "amount": 25000,
+      "txnIndicator": 2,
+      "txnDate": 1757832431698,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udecd Shopping"
+      },
+      "searchFields": {
+        "searchOtherName": "ikrar ahamed"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM8724bdfb19fa4cc8b9e660860749d90e",
+      "amount": 2500,
+      "txnIndicator": 2,
+      "txnDate": 1757687330211,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "sanskar rathi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMf42232aedbb44d89b6716a6b5ea8d1f4",
+      "amount": 5400,
+      "txnIndicator": 2,
+      "txnDate": 1757679388551,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "govind kanaujiya"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMea58da4b142849b6857d35758b21ddc0",
+      "amount": 6000,
+      "txnIndicator": 2,
+      "txnDate": 1757672725930,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "abhishek kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM9fe3000d13d74550b53ca2548fe10af4",
+      "amount": 17300,
+      "txnIndicator": 2,
+      "txnDate": 1757602687956,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda dairy fal and sabji mandi"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMca35b2a4fe1c4542b085a4a57ca1b9eb",
+      "amount": 170700,
+      "txnIndicator": 2,
+      "txnDate": 1757525133639,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "gaurav kumar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PYTM50910806152215358489XXXXXXXXXXX",
+      "amount": 18300,
+      "txnIndicator": 2,
+      "txnDate": 1757523275322,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "blinkit"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMf3f517153d1140a79312b64e5c04056d",
+      "amount": 14900,
+      "txnIndicator": 2,
+      "txnDate": 1757518020069,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda paneer bhandar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "25899465322",
+      "amount": 4300,
+      "txnIndicator": 2,
+      "txnDate": 1757514177000,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\uddfe Bill Payments"
+      },
+      "searchFields": {
+        "searchOtherName": "purchase of delhi metro qr tickets"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM70f5911b3649491c8bd91f989fcac2e0",
+      "amount": 5400,
+      "txnIndicator": 2,
+      "txnDate": 1757491845033,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "tejveer"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMefb3d06f719c4e36bf0e3d091ad705cc",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1757480407546,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "hetha organics llp"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa0b75834a18f4a019164abd02bce5fc3",
+      "amount": 15000,
+      "txnIndicator": 2,
+      "txnDate": 1757300880568,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "hetha organics llp"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMd2c05f85a74a454dbaafaaf810c14b8e",
+      "amount": 13800,
+      "txnIndicator": 2,
+      "txnDate": 1757080756832,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "yashoda paneer bhandar"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMa58cac29e1474e6396ca23838a0993ae",
+      "amount": 12000,
+      "txnIndicator": 2,
+      "txnDate": 1757080026933,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\uded2 Groceries"
+      },
+      "searchFields": {
+        "searchOtherName": "the kool hut"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM62606121d64d47c28ba9d2182cf8530a",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1757015905409,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "saurabh tamboli"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ],
+      "isHiddenTxn": true
+    },
+    {
+      "txnId": "PTMbe9ddc3c0719426db2a753b117049e76",
+      "amount": 20000,
+      "txnIndicator": 2,
+      "txnDate": 1756997768452,
+      "status": 2,
+      "tags": {
+        "tag": "\u2708\ufe0f Travel"
+      },
+      "searchFields": {
+        "searchOtherName": "delhi metro rail cor"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMc215b054cdbb4d398034c4088f2c94c6",
+      "amount": 4000,
+      "txnIndicator": 2,
+      "txnDate": 1756977091913,
+      "status": 2,
+      "tags": {
+        "tag": "testing tag A"
+      },
+      "searchFields": {
+        "searchOtherName": "prakhar saxena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM0410da87dbb1432f867e2634996a7d86",
+      "amount": 7200,
+      "txnIndicator": 2,
+      "txnDate": 1756909844472,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "govind kanaujiya"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "25860429666",
+      "amount": 30080,
+      "txnIndicator": 2,
+      "txnDate": 1756868779000,
+      "status": 2,
+      "tags": {
+        "tag": "test tag D"
+      },
+      "searchFields": {
+        "searchOtherName": "recharge of jio mobile 7827654484"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTM620b846e768e41eda80b238666fa76c0",
+      "amount": 5000,
+      "txnIndicator": 2,
+      "txnDate": 1756802793055,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83e\udd58 Food"
+      },
+      "searchFields": {
+        "searchOtherName": "dazzledine"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMbbae765696eb4ee993c2b61e8c51b1fd",
+      "amount": 600,
+      "txnIndicator": 2,
+      "txnDate": 1756796977492,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcda Education"
+      },
+      "searchFields": {
+        "searchOtherName": "dtu xerox shop"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ]
+    },
+    {
+      "txnId": "PTMbf7c97b66a984f1fa460a507a9141679",
+      "amount": 14900,
+      "txnIndicator": 2,
+      "txnDate": 1756754543514,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mahesh meena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "ICICI Bank"
+          }
+        }
+      ],
+      "isHiddenTxn": true
+    },
+    {
+      "txnId": "PTMecadfdc627cd4a23967e7ffa6d307b65",
+      "amount": 6900,
+      "txnIndicator": 2,
+      "txnDate": 1756753521523,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mahesh meena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ],
+      "isHiddenTxn": true
+    },
+    {
+      "txnId": "PTM2dde10b6d23f43dd9d96217932f87dcf",
+      "amount": 10000,
+      "txnIndicator": 2,
+      "txnDate": 1756753279412,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mahesh meena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ],
+      "isHiddenTxn": true
+    },
+    {
+      "txnId": "PTM413105b708454e42b74bc3f91d6bfdef",
+      "amount": 3000,
+      "txnIndicator": 2,
+      "txnDate": 1756753155838,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "mahesh meena"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ],
+      "isHiddenTxn": true
+    },
+    {
+      "txnId": "PTM9cd1c32d1667420facbcc04f337cbda2",
+      "amount": 100,
+      "txnIndicator": 2,
+      "txnDate": 1756736018162,
+      "status": 2,
+      "tags": {
+        "tag": "\ud83d\udcb5 Transfers"
+      },
+      "searchFields": {
+        "searchOtherName": "naveen gupta"
+      },
+      "participants": [
+        {
+          "name": "DAKSH GUPTA",
+          "bankData": {
+            "bankName": "Punjab National Bank"
+          }
+        }
+      ]
+    }
+  ]
+}

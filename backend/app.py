@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
-from .api import transactions, analytics, chatbot, investment
+from .api import transactions, analytics, chatbot, investment, prod_transactions
 
 # Load environment variables from .env file
 load_dotenv()
@@ -26,6 +26,7 @@ app.include_router(transactions.router)
 app.include_router(analytics.router)
 app.include_router(chatbot.router)
 app.include_router(investment.router)
+app.include_router(prod_transactions.router)
 
 
 @app.get("/")

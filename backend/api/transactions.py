@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from typing import List, Optional
-from ..models.transaction import Transaction
-from ..services.data_generator import generate_user_transactions
+from ..models.transaction import Transaction, Tags, Participant, Location, UpiData, BankData, MobileData
+from ..services.json_data_service import get_json_data_service
 
 router = APIRouter(prefix="/api/transactions", tags=["transactions"])
 
@@ -15,16 +15,83 @@ _transactions_cache = {}
 
 
 def get_or_generate_transactions(user_id: str, force_regenerate: bool = False) -> List[Transaction]:
-    """Get transactions for a user, generating if not exists or if force_regenerate is True"""
-    if force_regenerate or user_id not in _transactions_cache:
-        # Generate transactions for the user
-        transactions = generate_user_transactions(
-            user_id=user_id,
-            months_back=3,
-            transactions_per_month=25
-        )
-        _transactions_cache[user_id] = transactions
-    return _transactions_cache[user_id]
+    """Get transactions for a user from JSON files (no random generation)"""
+    # Always use cache if available and not forcing regeneration
+    if not force_regenerate and user_id in _transactions_cache:
+        return _transactions_cache[user_id]
+    
+    # Load transactions from JSON data service
+    json_service = get_json_data_service()
+    transactions_data = json_service.get_all_transactions(user_id=user_id)
+    
+    # Convert JSON data to Transaction model objects
+    transactions = []
+    for txn_data in transactions_data:
+        try:
+            # Convert participants with proper defaults
+            participants = []
+            for p in txn_data.get('participants', []):
+                try:
+                    # Handle nested objects
+                    upi_data = None
+                    if p.get('upiData'):
+                        upi_data = UpiData(**p['upiData']) if isinstance(p['upiData'], dict) else p['upiData']
+                    
+                    bank_data = None
+                    if p.get('bankData'):
+                        bank_data = BankData(**p['bankData']) if isinstance(p['bankData'], dict) else p['bankData']
+                    
+                    mobile_data = None
+                    if p.get('mobileData'):
+                        mobile_data = MobileData(**p['mobileData']) if isinstance(p['mobileData'], dict) else p['mobileData']
+                    
+                    participant = Participant(
+                        entityId=p.get('entityId'),
+                        entityType=p.get('entityType'),
+                        name=p.get('name'),
+                        amount=p.get('amount', txn_data.get('amount', 0)),  # Use transaction amount as default
+                        status=p.get('status', txn_data.get('status', 2)),  # Use transaction status as default
+                        txnIndicator=p.get('txnIndicator', txn_data.get('txnIndicator', 2)),  # Use transaction indicator as default
+                        paymentSystem=p.get('paymentSystem'),
+                        txnDate=p.get('txnDate'),
+                        updatedDate=p.get('updatedDate'),
+                        upiData=upi_data,
+                        bankData=bank_data,
+                        mobileData=mobile_data
+                    )
+                    participants.append(participant)
+                except Exception as pe:
+                    print(f"⚠️ Error converting participant in transaction {txn_data.get('txnId', 'unknown')}: {pe}")
+                    continue
+            
+            # Ensure all required fields are present with defaults
+            txn_date = txn_data.get('txnDate', 0)
+            transaction = Transaction(
+                entityId=txn_data.get('entityId', user_id),
+                entityType=txn_data.get('entityType', 1),
+                showInListing=txn_data.get('showInListing', True),
+                isVisible=txn_data.get('isVisible', True),
+                amount=txn_data.get('amount', 0),
+                txnType=txn_data.get('txnType', 1),
+                txnIndicator=txn_data.get('txnIndicator', 2),
+                status=txn_data.get('status', 2),
+                txnId=txn_data.get('txnId', ''),
+                tags=Tags(tag=txn_data.get('tags', {}).get('tag', 'Other')),
+                docCreatedDate=txn_data.get('docCreatedDate', txn_date),
+                docUpdatedDate=txn_data.get('docUpdatedDate', txn_data.get('updatedDate', txn_date)),
+                txnDate=txn_date,
+                updatedDate=txn_data.get('updatedDate', txn_date),
+                location=Location(**txn_data.get('location', {})) if txn_data.get('location') else None,
+                participants=participants
+            )
+            transactions.append(transaction)
+        except Exception as e:
+            print(f"⚠️ Error converting transaction {txn_data.get('txnId', 'unknown')}: {e}")
+            continue
+    
+    print(f"✅ Loaded {len(transactions)} transactions from JSON for user: {user_id}")
+    _transactions_cache[user_id] = transactions
+    return transactions
 
 
 @router.get("", response_model=List[dict])
@@ -63,26 +130,19 @@ async def get_user_transactions(
 
 @router.post("/regenerate")
 async def regenerate_transactions(
-    user_id: str = "14869243",
-    months_back: Optional[int] = 3,
-    transactions_per_month: Optional[int] = 25
+    user_id: str = "14869243"
 ):
-    """Explicitly regenerate transactions for a user (clears cache and generates new data)"""
+    """Reload transactions from JSON file (clears cache and reloads)"""
     try:
         # Force regeneration by clearing cache entry
         if user_id in _transactions_cache:
             del _transactions_cache[user_id]
         
-        # Generate new transactions
-        transactions = generate_user_transactions(
-            user_id=user_id,
-            months_back=months_back,
-            transactions_per_month=transactions_per_month
-        )
-        _transactions_cache[user_id] = transactions
+        # Reload from JSON
+        transactions = get_or_generate_transactions(user_id, force_regenerate=True)
         
         return {
-            "message": f"Transactions regenerated for user {user_id}",
+            "message": f"Transactions reloaded from JSON for user {user_id}",
             "count": len(transactions),
             "user_id": user_id
         }

@@ -8,6 +8,7 @@ import MonthOverMonthChart from './MonthOverMonthChart';
 import SpendingDonutChart from './SpendingDonutChart';
 import TransactionList from './TransactionList';
 import GoldPriceChart from './GoldPriceChart';
+import Nifty50Chart from './Nifty50Chart';
 import { renderMarkdown } from '../../utils/markdown';
 
 const ChatMessage = ({ message }) => {
@@ -138,6 +139,13 @@ const ChatMessage = ({ message }) => {
           </div>
         )}
 
+        {/* Render Nifty 50 chart if flag is present */}
+        {isBot && message.showNifty50Chart && (
+          <div className="mt-3" style={{ overflow: 'visible' }}>
+            <Nifty50Chart />
+          </div>
+        )}
+
         {/* Render server-sent visualization if present */}
         {hasServerVisualization && (
           <div className="mt-3 bg-white rounded-xl p-4 shadow-md border border-gray-200" style={{ overflow: 'visible' }}>
@@ -178,16 +186,7 @@ const ChatMessage = ({ message }) => {
                 );
               }
               
-              // Gold price chart
-              if (message.visualization.chart_type === 'line' && message.visualization.type === 'gold_price' && message.visualization.data) {
-                return (
-                  <GoldPriceChart
-                    data={message.visualization.data}
-                    currentPrice={message.visualization.current_price}
-                    returns={message.visualization.returns_2_years}
-                  />
-                );
-              }
+              // Note: Nifty 50 and Gold price charts are handled separately via flags using frontend JSON data
               
               return (
                 <div className="text-sm text-gray-500 p-2">

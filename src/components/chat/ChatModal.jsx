@@ -8,6 +8,7 @@ import SpendingDonutChart from './SpendingDonutChart';
 import { sendChatQuery } from '../../services/api';
 import { loadCurrentMonthSpending } from '../../utils/monthlyDataLoader';
 import { detectGoldIntent, getGoldContextMessage } from '../../utils/goldKeywordDetector';
+import { detectNifty50Intent, getNifty50ContextMessage } from '../../utils/nifty50KeywordDetector';
 
 const suggestedQuestions = [
   "How much did I spend on food?",
@@ -157,19 +158,41 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         }
       }
       
-      // 🔍 Check for gold/investment intent first
-      if (detectGoldIntent(queryText)) {
-        console.log('🪙 Gold intent detected!');
+      // 🔍 Check for Nifty 50 / Paytm Money intent FIRST (more specific)
+      if (detectNifty50Intent(queryText)) {
+        console.log('📈 Nifty 50 intent detected!');
         
         // Generate contextual message based on user's query
-        const contextMessage = getGoldContextMessage(queryText);
+        const contextData = getNifty50ContextMessage(queryText);
         
         const botMessage = {
           id: Date.now() + 1,
           sender: 'bot',
-          text: contextMessage,
+          text: contextData.message,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          showGoldChart: true // Flag to render gold chart
+          showNifty50Chart: contextData.showChart, // Only show chart if not asking for steps
+          showSteps: contextData.showSteps
+        };
+        
+        setMessages(prev => [...prev, botMessage]);
+        setIsLoading(false);
+        return; // Don't call backend API for Nifty 50 queries
+      }
+
+      // 🔍 Check for gold intent (only if Nifty 50 not detected)
+      if (detectGoldIntent(queryText)) {
+        console.log('🪙 Gold intent detected!');
+        
+        // Generate contextual message based on user's query
+        const contextData = getGoldContextMessage(queryText);
+        
+        const botMessage = {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: contextData.message,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          showGoldChart: contextData.showChart, // Only show chart if not asking for steps
+          showSteps: contextData.showSteps
         };
         
         setMessages(prev => [...prev, botMessage]);

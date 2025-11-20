@@ -217,6 +217,7 @@ def generate_user_transactions(
 ) -> List[Transaction]:
     """Generate transactions for a user across multiple months"""
     # Seed random generator with user_id hash to ensure consistent data for same user
+    print("generating transactions for user:", user_id)
     random.seed(hash(user_id) % (2**32))
     
     transactions = []

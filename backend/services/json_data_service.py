@@ -54,6 +54,38 @@ class JSONDataService:
                 self._merchant_data = {"months": {}}
         return self._merchant_data
     
+    def _load_all_transactions(self) -> Dict:
+        """Load all transactions from 2025_transactions.json"""
+        if self._all_transactions is None:
+            try:
+                with open(self.all_transactions_path, 'r', encoding='utf-8') as f:
+                    self._all_transactions = json.load(f)
+                print(f"✅ Loaded all transactions data")
+            except Exception as e:
+                print(f"❌ Error loading all transactions: {e}")
+                self._all_transactions = {"transactions": [], "entityId": None}
+        return self._all_transactions
+    
+    def get_all_transactions(self, user_id: Optional[str] = None) -> List[Dict]:
+        """
+        Get all transactions from JSON file
+        
+        Args:
+            user_id: Optional user ID to filter transactions
+            
+        Returns:
+            List of transaction dictionaries
+        """
+        data = self._load_all_transactions()
+        transactions = data.get('transactions', [])
+        
+        # Filter by user_id if provided
+        if user_id and data.get('entityId') != user_id:
+            # If the file's entityId doesn't match, return empty list
+            return []
+        
+        return transactions
+    
     def get_month_summary(self, month: str = "november") -> Dict[str, Any]:
         """
         Get spending summary for a specific month
@@ -136,14 +168,30 @@ class JSONDataService:
         """
         query_lower = query.lower()
         
-        # Month detection
+        # Month detection - check for relative time queries first
         month = None
-        if "november" in query_lower or "nov" in query_lower:
-            month = "november"
-        elif "october" in query_lower or "oct" in query_lower:
-            month = "october"
-        elif "september" in query_lower or "sep" in query_lower:
-            month = "september"
+        
+        # Relative time queries (based on available data: September, October, November 2025)
+        # Current month = November (latest available)
+        # Last month = October
+        # Two months ago = September
+        if any(phrase in query_lower for phrase in ["current month", "this month", "for this month", "in this month"]):
+            month = "november"  # Current month is November (latest available data)
+        elif any(phrase in query_lower for phrase in ["last month", "previous month", "past month", "in last month", "for last month"]):
+            month = "october"  # Last month is October
+        elif any(phrase in query_lower for phrase in ["two months ago", "2 months ago", "second last month"]):
+            month = "september"  # Two months ago is September
+        elif "three months ago" in query_lower or "3 months ago" in query_lower:
+            month = "september"  # Three months ago is also September (earliest available)
+        
+        # Explicit month name detection (only if relative query not found)
+        if month is None:
+            if "november" in query_lower or "nov" in query_lower:
+                month = "november"
+            elif "october" in query_lower or "oct" in query_lower:
+                month = "october"
+            elif "september" in query_lower or "sep" in query_lower:
+                month = "september"
         
         # Intent detection
         intent = "general"
@@ -156,6 +204,10 @@ class JSONDataService:
             intent = "merchant_analysis"
         elif any(word in query_lower for word in ["received", "income", "credit", "mila", "मिला"]):
             intent = "received_summary"
+        
+        # Default to November if no month specified and intent is spending/received summary
+        if month is None and intent in ["spending_summary", "received_summary"]:
+            month = "november"
         
         return {
             "intent": intent,

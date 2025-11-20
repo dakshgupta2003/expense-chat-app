@@ -76,9 +76,23 @@ class MerchantDataService:
         return None
     
     def extract_month(self, query: str) -> Optional[str]:
-        """Extract month from query"""
+        """Extract month from query, including relative time queries"""
         query_lower = query.lower()
         
+        # Relative time queries (based on available data: September, October, November 2025)
+        # Current month = November (latest available)
+        # Last month = October
+        # Two months ago = September
+        if any(phrase in query_lower for phrase in ["current month", "this month", "for this month", "in this month"]):
+            return "november"  # Current month is November (latest available data)
+        elif any(phrase in query_lower for phrase in ["last month", "previous month", "past month", "in last month", "for last month"]):
+            return "october"  # Last month is October
+        elif any(phrase in query_lower for phrase in ["two months ago", "2 months ago", "second last month"]):
+            return "september"  # Two months ago is September
+        elif "three months ago" in query_lower or "3 months ago" in query_lower:
+            return "september"  # Three months ago is also September (earliest available)
+        
+        # Explicit month name detection (only if relative query not found)
         month_map = {
             'january': 'january', 'jan': 'january',
             'february': 'february', 'feb': 'february',

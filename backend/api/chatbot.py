@@ -15,13 +15,13 @@ _merchant_query_context = {}  # Track if user was asking about merchants
 
 class ChatQuery(BaseModel):
     query: str
-    user_id: Optional[str] = "14869243"
+    user_id: Optional[str] = "1417094886"
     conversation_id: Optional[str] = None  # Optional conversation ID for context tracking
 
 
 class VoiceQuery(BaseModel):
     audio_data: Optional[str] = None  # Base64 encoded audio or text from speech-to-text
-    user_id: Optional[str] = "14869243"
+    user_id: Optional[str] = "1417094886"
 
 
 class SpeechTextRequest(BaseModel):
@@ -75,6 +75,7 @@ async def enhance_speech_text(request: SpeechTextRequest):
 async def process_query(query: ChatQuery):
     """Process a text query from the chatbot"""
     try:
+        print("query.query received:", query.query)
         transactions = get_or_generate_transactions(query.user_id)
         
         # Get previous context for this user
@@ -173,7 +174,7 @@ async def process_voice_query(query: VoiceQuery):
 
 
 @router.get("/insights")
-async def get_insights(user_id: str = "14869243"):
+async def get_insights(user_id: str = "1417094886"):
     """Get quick insights for the user"""
     try:
         transactions = get_or_generate_transactions(user_id)

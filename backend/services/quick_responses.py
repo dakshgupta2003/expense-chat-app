@@ -40,9 +40,16 @@ def get_quick_response(query: str) -> str:
     """Get predefined response for quick questions"""
     query_lower = query.lower()
     
-    if "paytm gold" in query_lower and "sip" in query_lower:
+    # Check for "how to invest" queries
+    how_to_keywords = ["how can i", "how do i", "how to", "steps to", "way to", "process to", "guide to"]
+    is_how_to_query = any(keyword in query_lower for keyword in how_to_keywords)
+    
+    # Paytm Gold investment steps
+    if "paytm gold" in query_lower and (is_how_to_query or "invest" in query_lower or "sip" in query_lower):
         return get_paytm_gold_sip_response()
-    elif "paytm money" in query_lower and ("daily sip" in query_lower or "sip" in query_lower):
+    
+    # Paytm Money investment steps
+    if "paytm money" in query_lower and (is_how_to_query or "invest" in query_lower or "sip" in query_lower):
         return get_paytm_money_daily_sip_response()
     
     return None

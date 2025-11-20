@@ -12,9 +12,6 @@ const GOLD_KEYWORDS = [
   'jewellery',
   'jewelry',
   'jewel',
-  'investment',
-  'invest',
-  'returns',
   'gold price',
   'gold rate',
   'gold trend',
@@ -23,6 +20,8 @@ const GOLD_KEYWORDS = [
   'gold performance',
   'gold roi',
   'gold investment',
+  'invest in gold',
+  'gold returns',
   'precious metal',
   'commodity',
   'bullion'
@@ -45,7 +44,7 @@ export const detectGoldIntent = (message) => {
     lowerMessage.includes(keyword)
   );
   
-  // Additional pattern matching for investment queries
+  // Additional pattern matching for gold-specific queries (must include "gold")
   const investmentPatterns = [
     /how (is|are) gold/i,
     /gold (doing|performing|trending)/i,
@@ -55,7 +54,8 @@ export const detectGoldIntent = (message) => {
     /gold.*chart/i,
     /(gold|jewellery|jewelry).*return/i,
     /invest.*gold/i,
-    /gold.*investment/i
+    /gold.*investment/i,
+    /gold.*invest/i
   ];
   
   const hasPattern = investmentPatterns.some(pattern => 
@@ -101,31 +101,80 @@ export const getGoldIntentConfidence = (message) => {
 };
 
 /**
+ * Check if query is asking "how to invest" (steps) vs performance/trend (chart)
+ * @param {string} query - User's query text
+ * @returns {boolean} True if asking for steps/how to invest
+ */
+export const isHowToInvestQuery = (query) => {
+  if (!query) return false;
+  const queryLower = query.toLowerCase();
+  
+  const howToKeywords = [
+    'how can i',
+    'how do i',
+    'how to',
+    'steps to',
+    'way to',
+    'process to',
+    'guide to',
+    'कैसे',
+    'steps',
+    'process',
+    'guide'
+  ];
+  
+  return howToKeywords.some(keyword => queryLower.includes(keyword));
+};
+
+/**
  * Generate a contextual message for gold-related queries
  * @param {string} userMessage - User's original message
- * @returns {string} Contextual response text
+ * @returns {Object} {message: string, showChart: boolean, showSteps: boolean}
  */
 export const getGoldContextMessage = (userMessage) => {
   const lowerMessage = userMessage.toLowerCase();
+  const isHowTo = isHowToInvestQuery(userMessage);
   
-  if (lowerMessage.includes('price') || lowerMessage.includes('rate')) {
-    return "Here's the current Gold price trend for 2025:";
+  // If asking "how to invest", return steps (no chart)
+  if (isHowTo && (lowerMessage.includes('invest') || lowerMessage.includes('paytm gold') || lowerMessage.includes('gold'))) {
+    return {
+      message: "**Steps to Start a Paytm Gold SIP**\n\n**1. Access the Gold Section:**\n- Open the Paytm App on your smartphone.\n- In the search bar, type \"Gold\" or look for the \"Gold & Silver\" icon, usually found under the 'Invest & Pay' or 'Recharge & Pay Bills' sections.\n- Tap on the \"Buy Gold\" option to enter the Gold section (powered by MMTC-PAMP).\n\n**2. Set Up the SIP:**\n- Look for the \"Start a SIP\" or \"Gold Savings Plan\" option. This option is usually located prominently near the Buy/Sell buttons.\n- **Enter Investment Amount:** Decide on the fixed amount of money you want to invest (e.g., ₹100, ₹500, or ₹2,000). This amount will be converted into digital gold at the prevailing rate on the scheduled date.\n- **Choose Frequency:** Select how often you want the SIP payment to occur:\n  • Daily\n  • Weekly\n  • Monthly (This is the most common choice)\n- **Select Date:** If you choose a monthly SIP, you will be asked to select the specific date of the month (e.g., the 5th, 10th, or 25th) when the money should be automatically deducted.",
+      showChart: false,
+      showSteps: true
+    };
   }
   
-  if (lowerMessage.includes('investment') || lowerMessage.includes('invest')) {
-    return "📊 Here's how Gold has been performing as an investment in 2025:";
+  // For performance/trend queries, show chart
+  if (lowerMessage.includes('price') || lowerMessage.includes('rate')) {
+    return {
+      message: "Here's the current Gold price trend for 2025:",
+      showChart: true,
+      showSteps: false
+    };
   }
   
   if (lowerMessage.includes('return') || lowerMessage.includes('profit')) {
-    return "💰 Check out the gold price returns and trends for 2025:";
+    return {
+      message: "💰 Check out the gold price returns and trends for 2025:",
+      showChart: true,
+      showSteps: false
+    };
   }
   
   if (lowerMessage.includes('trend') || lowerMessage.includes('chart')) {
-    return "📈 Here's the Gold price trend for the year 2025:";
+    return {
+      message: "📈 Here's the Gold price trend for the year 2025:",
+      showChart: true,
+      showSteps: false
+    };
   }
   
-  // Default message
-  return "Here's the latest Gold price information:";
+  // Default: show chart for general queries
+  return {
+    message: "📊 Here's how Gold has been performing as an investment in 2025:",
+    showChart: true,
+    showSteps: false
+  };
 };
 
 export default {

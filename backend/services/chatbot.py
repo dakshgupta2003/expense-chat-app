@@ -370,19 +370,7 @@ def detect_query_type_and_extract_viz_data(query: str, transactions: List[Transa
             "chart_type": "donut"
         }
     
-    # Check for gold/investment queries - return gold price chart
-    gold_keywords = ["gold", "paytm gold", "invest in gold"]
-    if any(keyword in query_lower for keyword in gold_keywords):
-        from ..services.gold_price import get_paytm_gold_investment_info
-        gold_data = get_paytm_gold_investment_info()
-        return {
-            "type": "gold_price",
-            "data": gold_data["price_history"],
-            "current_price": gold_data["current_price_per_gram"],
-            "returns_2_years": gold_data["returns_2_years"],
-            "chart_type": "line"
-        }
-    
+    # Note: Nifty 50 and Gold charts are handled by frontend using local JSON data, not backend visualization
     return None
 
 
@@ -411,6 +399,7 @@ def process_chatbot_query(
     json_service = get_json_data_service()
     intent_data = json_service.detect_query_intent(query)
     
+    # Process monthly summary queries (month defaults to November if not specified)
     if intent_data["intent"] in ["spending_summary", "received_summary"] and (intent_data["month"] or intent_data["wants_all_months"]):
         print(f"📊 Monthly summary query detected: {query}")
         print(f"   Intent: {intent_data['intent']}, Month: {intent_data['month']}, All months: {intent_data['wants_all_months']}")
@@ -628,15 +617,7 @@ Always mention both products when giving investment advice.""".format(
         # Detect if visualization is needed (use previous context for follow-up queries)
         viz_data = detect_query_type_and_extract_viz_data(query, transactions, previous_context)
         
-        # If investment query and no visualization yet, add gold price chart
-        if bool(investment_context) and not viz_data and gold_data:
-            viz_data = {
-                "type": "gold_price",
-                "data": gold_data["price_history"],
-                "current_price": gold_data["current_price_per_gram"],
-                "returns_2_years": gold_data["returns_2_years"],
-                "chart_type": "line"
-            }
+        # Note: Nifty 50 and Gold charts are handled by frontend using local JSON data, not backend visualization
         
         result = {
             "response": answer,

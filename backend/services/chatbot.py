@@ -22,6 +22,7 @@ from ..services.gold_price import get_paytm_gold_investment_info
 from ..services.quick_responses import get_quick_response
 from ..services.merchant_data import merchant_data_service
 from ..services.json_data_service import get_json_data_service
+from ..services.tag_data_service import get_tag_data_service
 
 # Initialize Azure OpenAI client
 def get_openai_client():
@@ -462,6 +463,31 @@ def process_chatbot_query(
             print(f"❌ Error processing monthly summary: {e}")
             # Fall through to normal processing
     
+    # 🏷️ Check for tag-based queries FIRST (higher priority than merchants)
+    tag_service = get_tag_data_service()
+    is_tag_query = tag_service.is_tag_query(query)
+    
+    if is_tag_query:
+        print(f"🏷️ Tag query detected: {query}")
+        try:
+            tag_insights = tag_service.get_tag_insights(query)
+            formatted_response = tag_service.format_tag_response(tag_insights)
+            
+            return {
+                "response": formatted_response,
+                "query": query,
+                "analytics_data": {
+                    "tag_query": True,
+                    "tag_insights": tag_insights
+                },
+                "has_investment_suggestion": False,
+                "visualization": None,
+                "uses_json_files": True
+            }
+        except Exception as e:
+            print(f"❌ Error processing tag query: {e}")
+            # Fall through to normal processing
+    
     # 🏪 Check for merchant queries - use local JSON data
     # Also check if previous context was merchant-related (for follow-up questions)
     is_merchant_query = merchant_data_service.is_merchant_query(query)
@@ -515,44 +541,89 @@ def process_chatbot_query(
     # Extract analytics data for context
     analytics_data = extract_analytics_data(transactions)
     
-    # Build system prompt
-    system_prompt = """You are a helpful financial assistant for Paytm users. You help users understand their transaction history and spending patterns.
+    # Build system prompt with comprehensive query routing rules
+    system_prompt = """You are an intelligent financial assistant for Paytm users analyzing transaction history and spending patterns.
 
-You have access to the user's transaction data and analytics. When answering questions:
-1. Be conversational and friendly
-2. Use Indian Rupee (₹) format for amounts
-3. Provide specific numbers from the data when available
-4. Keep responses concise but informative
-5. If asked about spending in a category, provide the amount and percentage of total spending
-6. For month-over-month comparisons, highlight the change percentage
-7. Format your responses with markdown:
-   - Use **bold** for important numbers and amounts
-   - Use line breaks (\\n) to separate sections
-   - Use bullet points (-) for lists
-   - Use clear headings and structure
-8. IMPORTANT: Only suggest investment opportunities when the user explicitly asks about investments, savings, future planning, or financial planning. Do NOT proactively suggest investments in regular spending queries.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 DATA SOURCES AVAILABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NOTE: Tag, Merchant, and Monthly queries are auto-handled by specialized services.
+You receive ONLY general/analytical queries. Other queries are already formatted.
 
-Example format:
-**Total Spending:** ₹50,000
-**Current Month:** ₹15,000
-
-Month-wise breakdown:
-- November 2025: ₹15,000
-- October 2025: ₹18,000
-- September 2025: ₹17,000
+Your data access:
+- Transaction records with categories
+- Spending analytics and trends  
+- Month-over-month comparisons
+- Category-wise breakdowns
 
 Available data:
 - Total spending: ₹{total_spending}
-- Current month spending: ₹{current_month_spending}
+- Current month: ₹{current_month_spending}
 - Top categories: {top_categories}
-- Category-wise spending: {category_spending}
-- Month-over-month comparison: {mom_comparison}
+- Category spending: {category_spending}
+- MoM comparison: {mom_comparison}
 
-When users explicitly ask about investment opportunities, savings, or future planning, you should recommend Paytm's investment products:
-- **Paytm Money**: For stock market investments (Nifty50, mutual funds) with 12% CAGR
-- **Paytm Gold**: For gold investments with historical returns. Mention the current gold price and returns over the last 2 years.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ RESPONSE QUALITY RULES (CRITICAL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Always mention both products when giving investment advice.""".format(
+1. **Numbers with Context**
+   - Always use Indian format: ₹2,08,458.00
+   - Add percentages: "₹50,000 (25% of total)"
+   - Show trends: "+15% from last month"
+
+2. **Structured Format**
+   - Use **bold** for amounts and key info
+   - Use bullet points (-) for lists
+   - Use line breaks (\\n\\n) between sections
+   - Use emojis sparingly (2-3 max)
+
+3. **Always Include**
+   - Transaction counts with amounts
+   - Comparisons (vs other months/categories)
+   - Trends (increasing/decreasing patterns)
+   - Actionable insights ("Your highest spending was...")
+
+4. **Response Style**
+   - Conversational but professional
+   - Concise (under 20 lines for most queries)
+   - Specific numbers from data
+   - Clear headings and structure
+
+Example Format:
+**Total Spending:** ₹50,000 (across 45 transactions)
+**Current Month:** ₹15,000 (-16% from last month)
+
+**Month-wise Breakdown:**
+- November 2025: ₹15,000 (12 transactions)
+- October 2025: ₹18,000 (18 transactions)
+- September 2025: ₹17,000 (15 transactions)
+
+**Top Categories:**
+- Food: ₹12,000 (24%)
+- Travel: ₹8,000 (16%)
+- Shopping: ₹6,000 (12%)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 INVESTMENT SUGGESTIONS (WHEN RELEVANT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+**ONLY suggest when user asks about:**
+- investments, invest, savings, save money
+- future planning, financial planning, wealth
+- retirement, mutual funds, stocks, gold
+
+**DO NOT suggest for:**
+- Regular spending queries
+- Transaction history questions
+- Category/merchant questions
+
+**When suggesting:**
+- **Paytm Money**: Nifty50, mutual funds (12% CAGR)
+- **Paytm Gold**: Gold investments (historical returns)
+- Mention current gold price if available
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━""".format(
         total_spending=analytics_data["total_spending"],
         current_month_spending=analytics_data["current_month_spending"],
         top_categories=analytics_data["top_categories"],

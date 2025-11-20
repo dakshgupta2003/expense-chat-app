@@ -21,7 +21,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     {
       id: 1,
       sender: 'bot',
-      text: 'Hello! 👋 I\'m Aura.AI, your AI financial assistant. I can help you understand your spending patterns for November 2025. Ask me anything about your expenses!',
+      text: 'Hello! 👋 I\'m Aura.AI, your AI financial assistant. I can help you understand your spending patterns. Use the month selector above to view different months. Ask me anything about your expenses!',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -32,6 +32,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [categoryReceived, setCategoryReceived] = useState({});
   const [totalReceived, setTotalReceived] = useState(0);
   const [chartLoading, setChartLoading] = useState(true);
+  const [selectedMonth, setSelectedMonth] = useState('november_2025'); // Default to current month
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -42,12 +43,12 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     scrollToBottom();
   }, [messages]);
 
-  // Fetch category spending when modal opens
+  // Fetch category spending when modal opens or month changes
   useEffect(() => {
-    if (isOpen && messages.length === 1) {
+    if (isOpen) {
       loadCategorySpending();
     }
-  }, [isOpen]);
+  }, [isOpen, selectedMonth]);
 
   // Listen for SIP instruction events from QuickQuestions
   useEffect(() => {
@@ -78,13 +79,14 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const loadCategorySpending = async () => {
     try {
       setChartLoading(true);
-      // Load data from local JSON file (November 2025 data)
-      const data = loadCurrentMonthSpending();
+      // Load data from local JSON file for selected month
+      const { loadMonthSpending } = await import('../../utils/monthlyDataLoader');
+      const data = loadMonthSpending(selectedMonth);
       setCategorySpending(data.categorySpending);
       setTotalSpending(data.totalSpending);
       setCategoryReceived(data.categoryReceived);
       setTotalReceived(data.totalReceived);
-      console.log('Loaded spending data from JSON:', data);
+      console.log(`Loaded spending data for ${selectedMonth}:`, data);
     } catch (error) {
       console.error('Error loading category spending:', error);
     } finally {
@@ -274,19 +276,52 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
             {/* Messages Area */}
             <div className="flex-1 overflow-y-auto p-4 scrollbar-hide" style={{ overflowX: 'visible' }}>
               <div className="max-w-2xl mx-auto" style={{ position: 'relative', overflow: 'visible' }}>
-                {messages.map((message) => (
-                  <ChatMessage key={message.id} message={message} />
-                ))}
-                
-                {/* Donut Chart - Show only when first message and no user messages yet */}
-                {messages.length === 1 && !isLoading && (
+                {/* Donut Chart - Always visible at top */}
+                {!isLoading && (
                   <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
-                    className="mt-6 bg-gray-50 rounded-2xl p-4"
+                    className="mb-6 bg-gray-50 rounded-2xl p-4"
                     style={{ overflow: 'visible', position: 'relative' }}
                   >
+                    {/* Month Selector - Top Right */}
+                    <div className="flex justify-between items-center mb-4">
+                      <h3 className="text-sm font-semibold text-gray-700">Spending Overview</h3>
+                      <div className="flex items-center gap-1 bg-white rounded-lg p-1 shadow-sm border border-gray-200">
+                        <button
+                          onClick={() => setSelectedMonth('november_2025')}
+                          className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                            selectedMonth === 'november_2025'
+                              ? 'bg-blue-500 text-white shadow-md'
+                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                          }`}
+                        >
+                          Nov
+                        </button>
+                        <button
+                          onClick={() => setSelectedMonth('october_2025')}
+                          className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                            selectedMonth === 'october_2025'
+                              ? 'bg-blue-500 text-white shadow-md'
+                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                          }`}
+                        >
+                          Oct
+                        </button>
+                        <button
+                          onClick={() => setSelectedMonth('september_2025')}
+                          className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                            selectedMonth === 'september_2025'
+                              ? 'bg-blue-500 text-white shadow-md'
+                              : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                          }`}
+                        >
+                          Sep
+                        </button>
+                      </div>
+                    </div>
+                    
                     {chartLoading ? (
                       <div className="flex items-center justify-center py-12">
                         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
@@ -302,6 +337,10 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                     )}
                   </motion.div>
                 )}
+                
+                {messages.map((message) => (
+                  <ChatMessage key={message.id} message={message} />
+                ))}
                 
                 {/* Loading indicator */}
                 {isLoading && (

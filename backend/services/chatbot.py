@@ -21,6 +21,7 @@ from ..services.investment import (
 from ..services.gold_price import get_paytm_gold_investment_info
 from ..services.quick_responses import get_quick_response
 from ..services.merchant_data import merchant_data_service
+from ..services.json_data_service import get_json_data_service
 
 # Initialize Azure OpenAI client
 def get_openai_client():
@@ -405,6 +406,72 @@ def process_chatbot_query(
             "visualization": None,
             "is_quick_response": True
         }
+    
+    # 📊 Check for monthly summary queries - use JSON files instead of Elasticsearch
+    json_service = get_json_data_service()
+    intent_data = json_service.detect_query_intent(query)
+    
+    if intent_data["intent"] in ["spending_summary", "received_summary"] and (intent_data["month"] or intent_data["wants_all_months"]):
+        print(f"📊 Monthly summary query detected: {query}")
+        print(f"   Intent: {intent_data['intent']}, Month: {intent_data['month']}, All months: {intent_data['wants_all_months']}")
+        
+        try:
+            if intent_data["wants_all_months"]:
+                # Get summary for all months
+                summary_data = json_service.get_all_months_summary()
+                response_text = "**Monthly Spending Summary**\n\n"
+                response_text += f"**Total months available:** {summary_data['total_months']}\n\n"
+                response_text += "**Month-wise Breakdown:**\n\n"
+                
+                for month_key, month_info in summary_data["months"].items():
+                    response_text += f"**{month_info['month']}:** ₹{month_info['total_spent']:,.2f}\n"
+                
+            else:
+                # Get specific month summary
+                month_data = json_service.get_month_summary(intent_data["month"])
+                
+                if "error" in month_data:
+                    response_text = f"{month_data['error']}\n\nAvailable months: {', '.join(month_data['available_months'])}"
+                else:
+                    response_text = f"**{month_data['month']} Spending Summary**\n\n"
+                    response_text += f"**Total Spending in {month_data['month']}:** ₹{month_data['total_spent']:,.2f}\n\n"
+                    
+                    # Add category breakdown
+                    response_text += f"**#### Month-wise Breakdown:**\n\n"
+                    for month_key, data in json_service.get_all_months_summary()["months"].items():
+                        if data["month"].startswith(month_data["month"].split()[0]):
+                            continue
+                        response_text += f"**{data['month']}:** ₹{data['total_spent']:,.2f}\n"
+                    
+                    response_text += f"\n**#### Category-wise Breakdown for {month_data['month']}:**\n\n"
+                    
+                    # Sort categories by amount
+                    categories = sorted(
+                        month_data["spending_by_category"].items(),
+                        key=lambda x: x[1].get("amount", 0),
+                        reverse=True
+                    )
+                    
+                    for category, details in categories:
+                        amount = details.get("amount", 0)
+                        percentage = details.get("percentage", 0)
+                        response_text += f"**{category}:** ₹{amount:,.2f} ({percentage:.2f}%)\n"
+            
+            return {
+                "response": response_text,
+                "query": query,
+                "analytics_data": {
+                    "data_source": "monthly_expense_analysis.json",
+                    "intent": intent_data["intent"],
+                    "month": intent_data["month"]
+                },
+                "has_investment_suggestion": False,
+                "visualization": None,
+                "uses_json_files": True
+            }
+        except Exception as e:
+            print(f"❌ Error processing monthly summary: {e}")
+            # Fall through to normal processing
     
     # 🏪 Check for merchant queries - use local JSON data
     # Also check if previous context was merchant-related (for follow-up questions)

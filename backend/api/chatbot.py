@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from typing import Optional
 from ..services.chatbot import process_chatbot_query, get_quick_insights
 from ..api.transactions import get_or_generate_transactions
+from ..services.speech_enhancement import get_speech_enhancer
 
 router = APIRouter(prefix="/api/chatbot", tags=["chatbot"])
 
@@ -21,6 +22,53 @@ class ChatQuery(BaseModel):
 class VoiceQuery(BaseModel):
     audio_data: Optional[str] = None  # Base64 encoded audio or text from speech-to-text
     user_id: Optional[str] = "14869243"
+
+
+class SpeechTextRequest(BaseModel):
+    text: str
+    language: str = "hi-IN"  # Default to Hindi
+    source: str = "web_speech_api"  # Source of transcription
+
+
+@router.post("/enhance-speech")
+async def enhance_speech_text(request: SpeechTextRequest):
+    """
+    Enhance raw speech-to-text output for better LLM comprehension
+    
+    Takes conversational speech input and refines it to clear, concise queries.
+    Removes filler words, fixes grammar, and translates Hindi/Hinglish to English.
+    
+    Args:
+        request: SpeechTextRequest with raw text, language, and source
+        
+    Returns:
+        Enhanced text ready for LLM processing
+    """
+    try:
+        enhancer = get_speech_enhancer()
+        result = enhancer.enhance_text(request.text, request.language)
+        
+        return {
+            "success": True,
+            "original": result["original_text"],
+            "enhanced": result["enhanced_text"],
+            "language_detected": result["language"],
+            "transformation_applied": result["transformation_applied"],
+            "confidence": result["confidence"],
+            "source": request.source
+        }
+    except Exception as e:
+        print(f"❌ Speech enhancement error: {e}")
+        # Return original text if enhancement fails
+        return {
+            "success": False,
+            "original": request.text,
+            "enhanced": request.text,
+            "language_detected": "unknown",
+            "transformation_applied": False,
+            "confidence": 0.0,
+            "error": str(e)
+        }
 
 
 @router.post("/query")

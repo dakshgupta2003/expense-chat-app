@@ -2,6 +2,7 @@ import mcpClient from './mcpClient.js';
 import azureOpenAIService from './azureOpenAIService.js';
 import config from '../config/env.js';
 import { QUERY_EXAMPLES } from '../config/queryExamples.js';
+import merchantDataService from './merchantDataService.js';
 
 class ChatService {
   constructor() {
@@ -36,6 +37,45 @@ class ChatService {
             processingSteps: 1,
           },
         };
+      }
+
+      // 🏪 MERCHANT QUERY: Check if query is about merchant transactions
+      if (merchantDataService.isMerchantQuery(userMessage)) {
+        console.log('🏪 Merchant query detected - using local JSON data');
+        
+        try {
+          // Analyze query and get relevant merchant data
+          const merchantAnalysis = await merchantDataService.analyzeQuery(userMessage);
+          console.log('✅ Merchant data retrieved:', merchantAnalysis.type);
+          console.log('   Data points:', Array.isArray(merchantAnalysis.data) ? merchantAnalysis.data.length : 'N/A');
+          
+          // Format response using Azure OpenAI
+          console.log('🤖 Formatting merchant data with Azure OpenAI...');
+          const formattedResponse = await azureOpenAIService.formatMerchantData(
+            userMessage,
+            merchantAnalysis
+          );
+          
+          return {
+            success: true,
+            message: formattedResponse,
+            data: {
+              type: merchantAnalysis.type,
+              context: merchantAnalysis.context,
+              rawData: merchantAnalysis.data
+            },
+            metadata: {
+              intent: 'merchant_query',
+              dataSource: 'local_json',
+              skippedElasticsearch: true,
+              processingSteps: 2,
+            },
+          };
+        } catch (error) {
+          console.error('❌ Error processing merchant query:', error);
+          // Fall through to normal Elasticsearch flow if merchant data fails
+          console.log('⚠️  Falling back to Elasticsearch query');
+        }
       }
 
       // 📊 DATA QUERY: Proceed with full Elasticsearch workflow

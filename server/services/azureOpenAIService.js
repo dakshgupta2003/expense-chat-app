@@ -462,6 +462,128 @@ IMPORTANT: Format your response according to these display instructions.
       return queryExamples[0];
     }
   }
+
+  /**
+   * Format merchant transaction data using AI
+   */
+  async formatMerchantData(userQuery, merchantAnalysis) {
+    if (!this.isReady()) {
+      throw new Error('Azure OpenAI is not initialized');
+    }
+
+    try {
+      console.log('🤖 Azure OpenAI: Formatting merchant data...');
+      
+      const { type, data, context } = merchantAnalysis;
+      
+      // Build system prompt based on query type
+      let systemPrompt = `You are an intelligent financial assistant analyzing merchant transaction data.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 YOUR TASK: ANALYZE & FORMAT MERCHANT TRANSACTION DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Query Type: ${type}
+${context.month ? `Month Filter: ${context.month}` : 'Time Period: All available data'}
+${context.merchant ? `Merchant: ${context.merchant}` : ''}
+${context.amount ? `Amount Filter: ${context.filter} ₹${context.amount}` : ''}
+
+FORMATTING GUIDELINES:
+
+1. **Currency**: All amounts are ALREADY in rupees (not paisa)
+   - Display as: ₹1,234.56
+   - Use Indian number format with commas
+   - Always show 2 decimal places
+
+2. **Transaction Details**:
+   - Show merchant name, amount, date, transaction ID
+   - Sort by amount (highest first) for summaries
+   - Sort by date (most recent first) for transaction lists
+   - Include transaction count
+
+3. **Summaries**:
+   - Calculate totals, averages, percentages
+   - Highlight top merchants
+   - Show spending patterns
+   - Provide insights and observations
+
+4. **Response Style**:
+   - Be conversational but professional
+   - Use markdown for structure (bold, lists, headings)
+   - Use emojis sparingly (2-3 max)
+   - Keep response concise (under 20 lines for most queries)
+   - Provide actionable insights
+
+5. **Special Cases**:
+   - If no data found: Suggest alternatives
+   - If single merchant: Show all transactions + total
+   - If top merchants: Show ranked list with percentages
+   - If amount filter: Group and summarize results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━`;
+
+      // Prepare data summary
+      let dataContext = '';
+      
+      if (type === 'merchant_transactions' && data) {
+        dataContext = `Merchant: ${data.merchant}
+Total Amount: ₹${data.total_amount.toFixed(2)}
+Transaction Count: ${data.transaction_count}
+
+Transactions:
+${data.transactions.slice(0, 20).map((txn, idx) => 
+  `${idx + 1}. ₹${txn.amount_paid_inr.toFixed(2)} - ${txn.transaction_date} (${txn.month})`
+).join('\n')}`;
+      } else if (type === 'top_merchants' && Array.isArray(data)) {
+        const total = data.reduce((sum, m) => sum + m.total_amount_inr, 0);
+        dataContext = `Top ${data.length} Merchants:
+${data.map((m, idx) => {
+  const percentage = ((m.total_amount_inr / total) * 100).toFixed(2);
+  return `${idx + 1}. ${m.merchant_name} - ₹${m.total_amount_inr.toFixed(2)} (${percentage}%) - ${m.total_transactions} transactions`;
+}).join('\n')}
+
+Total Spending: ₹${total.toFixed(2)}`;
+      } else if (Array.isArray(data)) {
+        const total = data.reduce((sum, txn) => sum + txn.amount_paid_inr, 0);
+        dataContext = `Found ${data.length} transactions
+Total Amount: ₹${total.toFixed(2)}
+
+Recent Transactions (showing first 20):
+${data.slice(0, 20).map((txn, idx) => 
+  `${idx + 1}. ${txn.merchant_name} - ₹${txn.amount_paid_inr.toFixed(2)} - ${txn.transaction_date}`
+).join('\n')}`;
+      }
+
+      const response = await this.client.chat.completions.create({
+        model: this.deployment,
+        messages: [
+          {
+            role: 'system',
+            content: systemPrompt
+          },
+          {
+            role: 'user',
+            content: `User Query: "${userQuery}"
+
+Merchant Data:
+${dataContext}
+
+Analyze this data and provide a beautiful, insightful response to the user's query.`
+          }
+        ],
+        temperature: 0.7,
+        max_tokens: 1000,
+      });
+
+      const formattedText = response.choices[0].message.content.trim();
+      console.log('✅ Merchant data formatted successfully');
+      
+      return formattedText;
+    } catch (error) {
+      console.error('❌ Error formatting merchant data:', error.message);
+      throw error;
+    }
+  }
 }
 
 // Create singleton instance

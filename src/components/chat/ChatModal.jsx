@@ -21,7 +21,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     {
       id: 1,
       sender: 'bot',
-      text: 'Hello! 👋 I can help you understand your spending patterns for November 2025. Ask me anything about your expenses!',
+      text: 'Hello! 👋 I\'m Aura.AI, your AI financial assistant. I can help you understand your spending patterns for November 2025. Ask me anything about your expenses!',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ]);
@@ -93,24 +93,74 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   };
 
   const handleSendMessage = async (text) => {
-    // Add user message
+    // Check if this is a speech input (marked by ChatInput)
+    const isSpeechInput = text.startsWith('[SPEECH:');
+    let language = 'hi-IN';
+    let displayText = text;
+    let queryText = text;
+    
+    // Extract language and clean text if it's speech input
+    if (isSpeechInput) {
+      const match = text.match(/\[SPEECH:(.*?)\] (.*)/);
+      if (match) {
+        language = match[1];
+        displayText = match[2];
+        queryText = match[2];
+      }
+    }
+    
+    // Add user message (show cleaned text, not the [SPEECH:] marker)
     const userMessage = {
       id: Date.now(),
       sender: 'user',
-      text,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      text: displayText,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      isSpeechInput: isSpeechInput
     };
     
     setMessages(prev => [...prev, userMessage]);
     setIsLoading(true);
 
     try {
+      // 🎙️ Enhance speech text before processing
+      if (isSpeechInput) {
+        console.log('🎙️ Speech input detected, enhancing...');
+        console.log('   Original:', queryText);
+        console.log('   Language:', language);
+        
+        try {
+          const enhanceResponse = await fetch('http://localhost:8081/api/chatbot/enhance-speech', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              text: queryText,
+              language: language,
+              source: 'web_speech_api'
+            })
+          });
+          
+          const enhanceData = await enhanceResponse.json();
+          
+          if (enhanceData.success) {
+            queryText = enhanceData.enhanced;
+            console.log('✅ Speech enhanced:', queryText);
+            console.log('   Language detected:', enhanceData.language_detected);
+            console.log('   Transformation applied:', enhanceData.transformation_applied);
+          } else {
+            console.warn('⚠️ Speech enhancement failed, using original text');
+          }
+        } catch (enhanceError) {
+          console.error('❌ Speech enhancement API error:', enhanceError);
+          console.log('⚠️ Proceeding with original text');
+        }
+      }
+      
       // 🔍 Check for gold/investment intent first
-      if (detectGoldIntent(text)) {
+      if (detectGoldIntent(queryText)) {
         console.log('🪙 Gold intent detected!');
         
         // Generate contextual message based on user's query
-        const contextMessage = getGoldContextMessage(text);
+        const contextMessage = getGoldContextMessage(queryText);
         
         const botMessage = {
           id: Date.now() + 1,
@@ -125,8 +175,8 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         return; // Don't call backend API for gold queries
       }
 
-      // Call backend API (Python FastAPI + Azure OpenAI)
-      const response = await sendChatQuery(text, userId);
+      // Call backend API (Python FastAPI + Azure OpenAI) with enhanced query
+      const response = await sendChatQuery(queryText, userId);
       
       // Debug logging
       console.log('Chatbot response:', response);
@@ -135,7 +185,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
       // Format quick response with "Answer" label
       let responseText = response.text || response;
       if (response.is_quick_response) {
-        responseText = `**Answer**\n\n**Q: ${text}**\n\n${responseText}`;
+        responseText = `**Answer**\n\n**Q: ${displayText}**\n\n${responseText}`;
       }
       
       const botMessage = {
@@ -188,23 +238,37 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-x-0 bottom-0 top-20 bg-white rounded-t-3xl shadow-2xl z-50 flex flex-col max-w-2xl mx-auto"
           >
-            {/* Header */}
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-4 rounded-t-3xl flex items-center justify-between">
+            {/* Header - Aura.AI Branded */}
+            <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm animate-pulse">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold">Chat with Your Expenses</h2>
-                  <p className="text-xs text-blue-100">AI-powered insights</p>
+                  <h2 className="text-lg font-bold flex items-center gap-2">
+                    Aura.AI
+                    <span className="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">AI</span>
+                  </h2>
+                  <p className="text-xs text-blue-100">Your AI Financial Assistant</p>
                 </div>
               </div>
-              <button
-                onClick={onClose}
-                className="w-8 h-8 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
-              >
-                <X className="w-6 h-6" />
-              </button>
+              
+              <div className="flex items-center gap-4">
+                {/* Paytm Loves AI Logo - Balanced Size */}
+                <img 
+                  src="/paytm-ai-logo.png" 
+                  alt="Paytm ❤️ AI" 
+                  className="w-auto"
+                  style={{ height: '50px' }}
+                />
+                
+                <button
+                  onClick={onClose}
+                  className="w-8 h-8 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
             </div>
 
             {/* Messages Area */}
@@ -291,3 +355,4 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
 };
 
 export default ChatModal;
+

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowLeft, MoreVertical } from 'lucide-react';
+import { ArrowLeft, MoreVertical, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 import BankCards from './components/home/BankCards';
 import RecommendedSection from './components/home/RecommendedSection';
@@ -11,7 +11,7 @@ import { fetchProdTransactions, fetchProdSpendingSummary } from './services/api'
 function App() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [transactions, setTransactions] = useState([]);
-  const [balance, setBalance] = useState(0);
+  const [balance, setBalance] = useState(2169);
   const [monthlyStats, setMonthlyStats] = useState({
     month: 'November 2025',
     totalSpent: 0
@@ -38,10 +38,8 @@ function App() {
       
       setTransactions(txns);
       
-      // Calculate balance from transactions
-      const totalReceived = summary.totalReceived || 0;
-      const totalSpent = summary.currentMonthSpending || 0;
-      setBalance(Math.round(totalReceived - totalSpent));
+      // Hardcoded balance (positive value)
+      setBalance(2169);
       
       setMonthlyStats({
         month: summary.month,
@@ -52,7 +50,7 @@ function App() {
       setError('Failed to load transactions. Please try again.');
       // Fallback to empty state
       setTransactions([]);
-      setBalance(0);
+      setBalance(2169);
     } finally {
       setLoading(false);
     }
@@ -94,18 +92,61 @@ function App() {
         {/* Recommended Section */}
         <RecommendedSection />
 
-        {/* Payment History Title */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="px-4 pt-6 pb-2"
-        >
-          <h2 className="text-base font-bold text-gray-900">Payment History</h2>
-        </motion.div>
+        {/* Sticky Payment History Section */}
+        <div className="sticky top-0 z-20 bg-white shadow-sm">
+          {/* Payment History Title with Chatbot */}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="px-4 pt-6 pb-2 flex items-center justify-between"
+          >
+            <h2 className="text-base font-bold text-gray-900">Payment History</h2>
+            
+            {/* Aura.AI Chatbot - Branded */}
+            <button 
+              onClick={() => setIsChatOpen(true)}
+              className="group flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-full transition-all shadow-lg hover:shadow-xl relative overflow-hidden"
+              aria-label="Chat with Aura.AI"
+              title="Chat with Aura.AI - Your AI Financial Assistant"
+            >
+              {/* Pulsing animation overlay */}
+              <span className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>
+              
+              {/* Animated pulse ring */}
+              <span className="absolute inset-0 rounded-full animate-ping opacity-20 bg-purple-400"></span>
+              
+              <MessageCircle className="w-4 h-4 text-white relative z-10" />
+              <span className="text-white font-semibold text-sm relative z-10">Aura.AI</span>
+              
+              {/* AI Badge */}
+              <span className="bg-white/20 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full relative z-10">AI</span>
+            </button>
+          </motion.div>
 
-        {/* Search Bar */}
-        <SearchBar onChatClick={() => setIsChatOpen(true)} />
+          {/* Search Bar */}
+          <SearchBar />
+
+          {/* Monthly Stats - No gap */}
+          {!loading && !error && (
+            <div className="border-t border-gray-100 flex items-center justify-between px-4 py-3 cursor-pointer">
+              <h2 className="text-base font-bold text-gray-900">
+                {monthlyStats.month}
+              </h2>
+              <div className="flex items-center gap-2 text-gray-600">
+                <div className="text-right">
+                  <p className="text-[10px] text-gray-500">Total Spent</p>
+                  <p className="text-sm font-bold text-gray-900">
+                    ₹{monthlyStats.totalSpent.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </p>
+                </div>
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Loading State */}
         {loading && (
@@ -131,8 +172,7 @@ function App() {
         {/* Transaction List */}
         {!loading && !error && (
           <TransactionList 
-            transactions={transactions} 
-            monthlyStats={monthlyStats}
+            transactions={transactions}
           />
         )}
 

@@ -46,18 +46,6 @@ const bankCards = [
     textColor: 'text-white',
   },
   {
-    id: 5,
-    name: 'Paytm Wallet',
-    IconComponent: Wallet,
-    subtitle: 'Digital payments & cashback',
-    buttonText: 'Open Wallet',
-    balance: '₹1,245',
-    showBalance: true,
-    bgColor: 'bg-indigo-600',
-    textColor: 'text-white',
-    addMoney: true,
-  },
-  {
     id: 6,
     name: 'SBI Bank',
     accountNo: 'A/c No - 7890',

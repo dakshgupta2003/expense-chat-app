@@ -56,6 +56,15 @@ function App() {
     }
   };
 
+  // Handle month change when scrolling through transactions
+  const handleMonthChange = (monthData) => {
+    console.log('App.jsx: Month changed to:', monthData.month, monthData.totalSpent);
+    setMonthlyStats({
+      month: monthData.month,
+      totalSpent: monthData.totalSpent
+    });
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 flex justify-center">
       {/* Main App Container */}
@@ -173,6 +182,7 @@ function App() {
         {!loading && !error && (
           <TransactionList 
             transactions={transactions}
+            onMonthChange={handleMonthChange}
           />
         )}
 

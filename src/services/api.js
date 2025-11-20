@@ -77,7 +77,11 @@ const transformTransaction = (backendTxn) => {
       logo: participant?.bankData?.bankName?.includes('ICICI') 
         ? '/banks/icici_bank_logo.jpg' 
         : '/banks/pnb_bank_logo.png'
-    }
+    },
+    // Keep raw fields for grouping and filtering
+    txnDate: backendTxn.txnDate,
+    txnIndicator: backendTxn.txnIndicator,
+    rawAmount: backendTxn.amount
   };
 };
 

@@ -49,34 +49,72 @@ export const parseSpendingData = (text) => {
     visualizationType,  // 🆕 Include detected visualization type
   };
 
-  // Extract transaction count
-  const countMatch = text.match(/(\d+)\s+transactions?/i);
+  // Extract transaction count - specifically look for "Total Transactions:" first
+  // Handle markdown formatting (**, *), whitespace, and unicode spaces
+  const totalTransactionsRegex = /Total[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+Transactions:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*\*{0,2}[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*(\d+)/i;
+  
+  const countMatch = text.match(totalTransactionsRegex) ||                    // "Total Transactions:** 17" or "Total Transactions: 17"
+                     text.match(/(\d+)[\s\u00A0]+total\s+transactions/i) ||  // "17 total transactions"
+                     text.match(/Total:[\s\u00A0]*\*{0,2}[\s\u00A0]*(\d+)\s+transactions?/i);  // "Total:** 17 transaction(s)"
+  
   if (countMatch) {
     data.summary.transactionCount = parseInt(countMatch[1]);
+    console.log('✅ 📊 Extracted transaction count:', data.summary.transactionCount, 'from:', countMatch[0]);
+  } else {
+    console.error('❌ Could not extract transaction count!');
+    console.log('🔍 Searching for "Total Transactions" in text...');
+    const searchResult = text.search(/Total.*?Transactions.*?(\d+)/i);
+    console.log('Search index:', searchResult);
+    if (searchResult >= 0) {
+      console.log('Found at position:', searchResult);
+      console.log('Text around match:', text.substring(searchResult, searchResult + 50));
+    }
   }
 
   // Extract date range - handle "between X and Y" format
   const dateRangeMatch1 = text.match(/between\s+(\d+[a-z]*\s+[A-Za-z]+\s+\d+)\s+and\s+(\d+[a-z]*\s+[A-Za-z]+\s+\d+)/i);
   const dateRangeMatch2 = text.match(/from\s+([A-Za-z]+\s+\d+[a-z]*)\s+to\s+([A-Za-z]+\s+\d+[a-z]*,?\s*\d*)/i);
   
+  // 🆕 Extract month from heading like "November Merchant Transactions" or "November 2025"
+  // Be more specific - look at beginning of text only (first 200 chars) to avoid matching "Mobile" etc
+  const headingText = text.substring(0, 200);
+  const monthYearMatch = headingText.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})\b/i) ||
+                         headingText.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/i);
+  
   if (dateRangeMatch1) {
     data.summary.dateRange = {
       start: dateRangeMatch1[1],
       end: dateRangeMatch1[2],
     };
+    console.log('📅 Extracted date range (format 1):', data.summary.dateRange);
   } else if (dateRangeMatch2) {
     data.summary.dateRange = {
       start: dateRangeMatch2[1],
       end: dateRangeMatch2[2],
     };
+    console.log('📅 Extracted date range (format 2):', data.summary.dateRange);
+  } else if (monthYearMatch) {
+    // Use month/year as period
+    const monthName = monthYearMatch[1];
+    const year = monthYearMatch[2] || new Date().getFullYear().toString();
+    data.summary.dateRange = {
+      start: `${monthName} ${year}`,
+      end: `${monthName} ${year}`,
+    };
+    console.log('📅 Extracted month/year:', data.summary.dateRange, 'from heading');
+  } else {
+    console.warn('⚠️ Could not extract date range or period from text');
   }
 
-  // 🆕 Extract merchant-based data: "1. **Merchant Name** - ₹X,XXX (XX%)"
+  // 🆕 Extract merchant-based data: "1. **Merchant Name** - ₹X,XXX (XX%)" OR "1. Merchant Name - ₹X.XX - Date"
   const merchantRegex = /\d+\.\s*\*\*([^*]+)\*\*\s*[-–]\s*₹([\d,]+)\s*(?:\((\d+(?:\.\d+)?)%\))?/gi;
+  const plainMerchantRegex = /^\d+\.\s+([^-₹\n]+?)\s*[-–]\s*₹([\d,]+(?:\.\d+)?)\s*[-–]/gim;  // Plain text format: "1. Name - ₹X - Date"
+  
   let merchantMatch;
   const colors = ['#ef4444', '#f97316', '#eab308', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#06b6d4', '#84cc16'];
   let colorIndex = 0;
   
+  // First try bold format
   while ((merchantMatch = merchantRegex.exec(text)) !== null) {
     const merchantName = merchantMatch[1].trim();
     const amount = parseInt(merchantMatch[2].replace(/,/g, ''));
@@ -99,6 +137,35 @@ export const parseSpendingData = (text) => {
     });
     
     colorIndex++;
+  }
+  
+  // If no bold format found, try plain text format: "1. Merchant Name - ₹X.XX on Date"
+  if (data.merchants.length === 0) {
+    while ((merchantMatch = plainMerchantRegex.exec(text)) !== null) {
+      const merchantName = merchantMatch[1].trim();
+      const amount = parseFloat(merchantMatch[2].replace(/,/g, ''));
+      
+      data.merchants.push({
+        name: merchantName,
+        amount,
+        percentage: null,
+        formattedAmount: `₹${merchantMatch[2]}`,
+        color: colors[colorIndex % colors.length],
+      });
+      
+      // Also add to categories for pie chart
+      data.categories.push({
+        name: merchantName,
+        amount,
+        percentage: 0,
+        color: colors[colorIndex % colors.length],
+      });
+      
+      colorIndex++;
+    }
+    console.log('🏪 Extracted merchants (plain format):', data.merchants.length, 'merchants');
+  } else {
+    console.log('🏪 Extracted merchants (bold format):', data.merchants.length, 'merchants');
   }
 
   // Extract numbered list transactions: "1. **₹X,XXX** - Date"
@@ -185,9 +252,10 @@ export const parseSpendingData = (text) => {
     }
   }
 
-  // 🆕 Extract total amount mentioned in text
-  const totalAmountRegex = /total(?:\s+spent)?[:\s]+₹([\d,]+)/gi;
-  const totalMatch = totalAmountRegex.exec(text);
+  // 🆕 Extract total amount mentioned in text - prioritize specific formats
+  const totalMatch = text.match(/Total\s+(?:Amount\s+)?Spent:\s*₹([\d,]+)/i) ||        // "Total Amount Spent: ₹3,842"
+                     text.match(/Total\s+Transactions:\s*\d+[^\n]*\s+₹([\d,]+)/i) ||  // After "Total Transactions: 17"
+                     text.match(/total(?:\s+spent)?[:\s]+₹([\d,]+)/i);                // Generic fallback
   if (totalMatch) {
     data.summary.totalAmount = parseInt(totalMatch[1].replace(/,/g, ''));
   }

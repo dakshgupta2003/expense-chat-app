@@ -51,11 +51,11 @@ async def get_prod_summary(user_id: str = "1417094886", month: str = "november")
         
         transactions = data.get('transactions', [])
         
-        # Define month boundaries (timestamps in milliseconds)
+        # Define month boundaries (timestamps in milliseconds) for 2025
         month_boundaries = {
-            "september": (1725129000000, 1727721000000),  # Sep 1 - Sep 30, 2025
-            "october": (1727721000000, 1730399400000),    # Oct 1 - Oct 31, 2025
-            "november": (1730399400000, 1732991400000)    # Nov 1 - Nov 30, 2025
+            "september": (1756665000000, 1759256999000),  # Sep 1 - Sep 30, 2025
+            "october": (1759257000000, 1761935399000),    # Oct 1 - Oct 31, 2025
+            "november": (1761935400000, 1764527399000)    # Nov 1 - Nov 30, 2025
         }
         
         month_names = {
@@ -133,11 +133,11 @@ async def get_prod_categories(user_id: str = "1417094886", month: str = "novembe
         
         transactions = data.get('transactions', [])
         
-        # Define month boundaries (timestamps in milliseconds)
+        # Define month boundaries (timestamps in milliseconds) for 2025
         month_boundaries = {
-            "september": (1725129000000, 1727721000000),
-            "october": (1727721000000, 1730399400000),
-            "november": (1730399400000, 1732991400000)
+            "september": (1756665000000, 1759256999000),
+            "october": (1759257000000, 1761935399000),
+            "november": (1761935400000, 1764527399000)
         }
         
         # Get month boundaries

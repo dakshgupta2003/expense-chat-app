@@ -149,12 +149,14 @@ export const fetchSpendingSummary = async (userId = '14869243') => {
 };
 
 /**
- * Fetch REAL production spending summary (November 2025)
+ * Fetch REAL production spending summary for a specific month
+ * @param {string} userId - User ID
+ * @param {string} month - Month name (september, october, november)
  */
-export const fetchProdSpendingSummary = async (userId = '1417094886') => {
+export const fetchProdSpendingSummary = async (userId = '1417094886', month = 'november') => {
   try {
     const response = await fetch(
-      `${API_BASE_URL}/api/prod-transactions/summary?user_id=${userId}`
+      `${API_BASE_URL}/api/prod-transactions/summary?user_id=${userId}&month=${month}`
     );
     
     if (!response.ok) {
@@ -164,6 +166,7 @@ export const fetchProdSpendingSummary = async (userId = '1417094886') => {
     const data = await response.json();
     return {
       currentMonthSpending: data.current_month_spending || 0,
+      currentMonthReceived: data.current_month_received || 0,
       totalSpending: data.total_spending || 0,
       totalReceived: data.total_received || 0,
       month: data.month || 'November 2025'

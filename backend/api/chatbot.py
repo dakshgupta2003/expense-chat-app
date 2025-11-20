@@ -1,9 +1,11 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from typing import Optional
+from datetime import datetime
 from ..services.chatbot import process_chatbot_query, get_quick_insights
 from ..api.transactions import get_or_generate_transactions
 from ..services.speech_enhancement import get_speech_enhancer
+from ..services.conversation_manager import get_conversation_manager
 
 router = APIRouter(prefix="/api/chatbot", tags=["chatbot"])
 
@@ -73,9 +75,23 @@ async def enhance_speech_text(request: SpeechTextRequest):
 
 @router.post("/query")
 async def process_query(query: ChatQuery):
-    """Process a text query from the chatbot"""
+    """Process a text query from the chatbot with conversation context"""
     try:
         print("query.query received:", query.query)
+        
+        # 🆕 STEP 1: Get or create conversation using OpenAI Conversations API
+        conversation_manager = get_conversation_manager()
+        user_id = query.user_id
+        
+        conversation_id = conversation_manager.get_or_create_conversation(
+            user_id=user_id,
+            metadata={
+                "source": "expense_chat_app",
+                "firstQuery": query.query[:100]  # Store first 100 chars of initial query
+            }
+        )
+        print(f"✅ Using conversation: {conversation_id} for user {user_id}")
+        
         transactions = get_or_generate_transactions(query.user_id)
         
         # Get previous context for this user
@@ -142,13 +158,86 @@ async def process_query(query: ChatQuery):
                 }
         
         # Track if this was a merchant query for context in next query
-        if result.get("is_merchant_query"):
+        is_merchant_query = result.get("is_merchant_query", False)
+        uses_json_files = result.get("uses_json_files", False)  # Track if using JSON files (monthly data)
+        
+        if is_merchant_query:
             _merchant_query_context[context_key] = True
         else:
             # Clear merchant context if it's not a merchant query
             _merchant_query_context[context_key] = False
         
-        return result
+        # 🆕 STEP 2: Send through conversation manager to maintain Azure context
+        # IMPORTANT: Skip conversation manager for queries that use pre-formatted JSON data
+        should_skip_regeneration = is_merchant_query or uses_json_files
+        
+        if not should_skip_regeneration:
+            # For non-merchant queries, use conversation context for natural follow-ups
+            try:
+                # Create a context-aware prompt that includes the transaction data
+                context_prompt = f"""User Query: {query.query}
+
+Transaction Analysis Result:
+{result.get('response', 'No data available')}
+
+Please provide a helpful response to the user's query based on this transaction data. 
+If this is a follow-up question referring to previous queries (like "what about October?" or "compare the two months"), 
+use the conversation history to understand the context and provide a relevant comparison."""
+
+                # Send message with conversation context
+                conversation_response = conversation_manager.send_message(
+                    user_id=user_id,
+                    user_message=context_prompt,
+                    instructions="""You are a helpful financial assistant for Paytm expense tracking. 
+Use the transaction data provided to answer the user's questions accurately. 
+If the user asks follow-up questions, refer to the previous conversation context.""",
+                    temperature=0.7,
+                    max_tokens=2000
+                )
+                
+                # Use the conversation-aware response if successful
+                if conversation_response and conversation_response.get('text'):
+                    print(f"✅ Generated response with conversation context (responseId: {conversation_response.get('responseId')})")
+                    result['response'] = conversation_response['text']
+                    result['conversationResponseId'] = conversation_response['responseId']
+                else:
+                    print("⚠️ Conversation response failed, using original response")
+                    
+            except Exception as conv_error:
+                print(f"⚠️ Conversation API error: {conv_error}")
+                print("⚠️ Continuing with original response (no conversation context)")
+        else:
+            # For merchant queries, manually store in conversation history without re-generating
+            print(f"🏪 Merchant query - using original formatted response (no re-generation)")
+            try:
+                # Manually add to conversation history with the actual merchant response
+                if user_id in conversation_manager._conversations:
+                    merchant_response = result.get('response', '')
+                    
+                    # Add this exchange to conversation history
+                    conversation_manager._conversations[user_id]["metadata"]["conversationHistory"].append({
+                        "messageId": f"merchant_{datetime.now().timestamp()}",
+                        "userMessage": query.query,
+                        "assistantMessage": merchant_response,
+                        "timestamp": datetime.now().isoformat()
+                    })
+                    
+                    # Update metadata
+                    conversation_manager._conversations[user_id]["lastActive"] = datetime.now().isoformat()
+                    conversation_manager._conversations[user_id]["metadata"]["messageCount"] += 1
+                    
+                    print(f"✅ Merchant response stored in conversation history (history length: {len(conversation_manager._conversations[user_id]['metadata']['conversationHistory'])})")
+            except Exception as e:
+                print(f"⚠️ Could not store merchant response in history: {e}")
+        
+        # 🆕 STEP 3: Add conversation metadata to response
+        response = {
+            **result,
+            "conversationId": conversation_id,
+            "conversationMetadata": conversation_manager.get_conversation_metadata(user_id)
+        }
+        
+        return response
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -182,6 +271,70 @@ async def get_insights(user_id: str = "1417094886"):
         return {
             "user_id": user_id,
             **insights
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/conversation/{user_id}")
+async def get_conversation_info(user_id: str):
+    """Get conversation metadata for a user"""
+    try:
+        conversation_manager = get_conversation_manager()
+        metadata = conversation_manager.get_conversation_metadata(user_id)
+        
+        if not metadata:
+            return {
+                "success": False,
+                "message": f"No active conversation found for user {user_id}"
+            }
+        
+        return {
+            "success": True,
+            "userId": user_id,
+            "conversation": metadata
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.delete("/conversation/{user_id}")
+async def clear_conversation(user_id: str):
+    """Clear conversation history for a user"""
+    try:
+        conversation_manager = get_conversation_manager()
+        success = conversation_manager.delete_conversation(user_id)
+        
+        if success:
+            # Also clear local context
+            if user_id in _conversation_context:
+                del _conversation_context[user_id]
+            if user_id in _merchant_query_context:
+                del _merchant_query_context[user_id]
+            
+            return {
+                "success": True,
+                "message": f"Conversation cleared for user {user_id}"
+            }
+        else:
+            return {
+                "success": False,
+                "message": f"No conversation found for user {user_id}"
+            }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.get("/conversation-stats")
+async def get_conversation_stats():
+    """Get overall conversation statistics"""
+    try:
+        conversation_manager = get_conversation_manager()
+        stats = conversation_manager.get_stats()
+        
+        return {
+            "success": True,
+            "stats": stats
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

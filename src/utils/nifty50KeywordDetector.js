@@ -8,31 +8,76 @@ export const detectNifty50Intent = (query) => {
   
   const queryLower = query.toLowerCase();
   
-  // Keywords that indicate Nifty 50 / Paytm Money interest
-  const nifty50Keywords = [
+  // STRICT: Specific Nifty 50 / Paytm Money keywords
+  const specificNiftyKeywords = [
     'paytm money',
-    'nifty',
     'nifty 50',
     'nifty50',
-    'nifty50',
-    'stocks',
-    'stock market',
-    'mutual fund',
-    'mutual funds',
-    'index fund',
-    'index funds',
-    'sip',
-    'invest in stocks',
-    'invest in market',
-    'stock investment',
-    'equity',
-    'equity fund',
+    'nifty',
     'sensex',
     'bse',
     'nse'
   ];
   
-  return nifty50Keywords.some(keyword => queryLower.includes(keyword));
+  // Check for specific Nifty keywords
+  const hasNiftyKeyword = specificNiftyKeywords.some(keyword => queryLower.includes(keyword));
+  if (hasNiftyKeyword) return true;
+  
+  // INVESTMENT CONTEXT REQUIRED: Only trigger if BOTH conditions are met:
+  // 1. Contains investment-related words
+  // 2. Contains stock/fund keywords
+  
+  const investmentIntentKeywords = [
+    'invest',
+    'investment',
+    'investing',
+    'portfolio',
+    'returns',
+    'growth',
+    'market performance',
+    'trade',
+    'trading'
+  ];
+  
+  const stockFundKeywords = [
+    'stock market',
+    'stocks',
+    'mutual fund',
+    'mutual funds',
+    'index fund',
+    'index funds',
+    'equity',
+    'equity fund',
+    'sip'
+  ];
+  
+  // Must have BOTH investment intent AND stock/fund keywords
+  const hasInvestmentIntent = investmentIntentKeywords.some(keyword => queryLower.includes(keyword));
+  const hasStockKeyword = stockFundKeywords.some(keyword => queryLower.includes(keyword));
+  
+  // ❌ Exclude expense/spending queries even if they contain keywords
+  const isExpenseQuery = [
+    'expense',
+    'expenses',
+    'spending',
+    'spent',
+    'spend',
+    'shopping',
+    'purchase',
+    'bought',
+    'transaction',
+    'payment',
+    'खर्च', // Hindi: expense
+    'खर्चे', // Hindi: expenses
+    'लेनदेन' // Hindi: transaction
+  ].some(keyword => queryLower.includes(keyword));
+  
+  if (isExpenseQuery) {
+    console.log('🚫 Expense query detected - NOT triggering Nifty 50');
+    return false;
+  }
+  
+  return hasInvestmentIntent && hasStockKeyword;
 };
 
 /**

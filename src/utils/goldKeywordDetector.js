@@ -39,6 +39,28 @@ export const detectGoldIntent = (message) => {
 
   const lowerMessage = message.toLowerCase().trim();
   
+  // ❌ Exclude expense/spending queries FIRST - even if they mention "gold"
+  const isExpenseQuery = [
+    'expense',
+    'expenses',
+    'spending',
+    'spent',
+    'spend',
+    'shopping',
+    'purchase',
+    'bought',
+    'transaction',
+    'payment',
+    'खर्च', // Hindi: expense
+    'खर्चे', // Hindi: expenses
+    'लेनदेन' // Hindi: transaction
+  ].some(keyword => lowerMessage.includes(keyword));
+  
+  if (isExpenseQuery) {
+    console.log('🚫 Expense query detected - NOT triggering Gold chart');
+    return false;
+  }
+  
   // Check for exact keyword matches
   const hasKeyword = GOLD_KEYWORDS.some(keyword => 
     lowerMessage.includes(keyword)
@@ -55,7 +77,8 @@ export const detectGoldIntent = (message) => {
     /(gold|jewellery|jewelry).*return/i,
     /invest.*gold/i,
     /gold.*investment/i,
-    /gold.*invest/i
+    /gold.*invest/i,
+    /paytm gold/i
   ];
   
   const hasPattern = investmentPatterns.some(pattern => 

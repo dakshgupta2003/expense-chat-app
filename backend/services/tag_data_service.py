@@ -207,6 +207,63 @@ class TagDataService:
             "available_tags": list(tags.keys())
         }
     
+    def get_tag_chart_data(self, query: str) -> Optional[Dict[str, Any]]:
+        """
+        Get chart-ready data for tag spending visualization over 3 months
+        
+        Returns chart data in format ready for frontend line chart:
+        {
+            "type": "tag_spending_chart",
+            "tag_name": "🥘 Food",
+            "months": ["September", "October", "November"],
+            "spent": [644.18, 1055.40, 385.00],
+            "received": [0.00, 0.00, 0.00],
+            "currency": "INR",
+            "period": "September - November 2025",
+            "hasReceived": false
+        }
+        """
+        data = self._load_tags_data()
+        tag_name = self.extract_tag_from_query(query)
+        
+        if not tag_name:
+            return None
+        
+        tags = data.get("tags", {})
+        if tag_name not in tags:
+            return None
+        
+        tag_info = tags[tag_name]
+        monthly_data = tag_info.get("monthlyBreakdown", {})
+        
+        # Sort months chronologically
+        month_order = ["2025-09", "2025-10", "2025-11"]
+        month_names = ["September", "October", "November"]
+        
+        spent_values = []
+        received_values = []
+        
+        for month_key in month_order:
+            month_data = monthly_data.get(month_key, {})
+            spent_values.append(round(month_data.get("spent", 0), 2))
+            received_values.append(round(month_data.get("received", 0), 2))
+        
+        # Check if tag has any received amounts
+        has_received = any(val > 0 for val in received_values)
+        
+        return {
+            "type": "tag_spending_chart",
+            "tag_name": tag_name,
+            "months": month_names,
+            "spent": spent_values,
+            "received": received_values,
+            "currency": "INR",
+            "period": "September - November 2025",
+            "hasReceived": has_received,
+            "totalSpent": sum(spent_values),
+            "totalReceived": sum(received_values)
+        }
+    
     def format_tag_response(self, insights: Dict[str, Any]) -> str:
         """
         Format tag insights into a readable response

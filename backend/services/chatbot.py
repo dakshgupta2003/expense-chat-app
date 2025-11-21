@@ -407,6 +407,9 @@ def process_chatbot_query(
             tag_insights = tag_service.get_tag_insights(query)
             formatted_response = tag_service.format_tag_response(tag_insights)
             
+            # Get chart data for visualization
+            chart_data = tag_service.get_tag_chart_data(query)
+            
             return {
                 "response": formatted_response,
                 "query": query,
@@ -415,7 +418,7 @@ def process_chatbot_query(
                     "tag_insights": tag_insights
                 },
                 "has_investment_suggestion": False,
-                "visualization": None,
+                "visualization": chart_data,  # Include chart data for frontend
                 "uses_json_files": True
             }
         except Exception as e:

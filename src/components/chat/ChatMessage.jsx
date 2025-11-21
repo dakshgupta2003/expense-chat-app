@@ -9,11 +9,13 @@ import SpendingDonutChart from './SpendingDonutChart';
 import TransactionList from './TransactionList';
 import GoldPriceChart from './GoldPriceChart';
 import Nifty50Chart from './Nifty50Chart';
+import TagSpendingChart from '../charts/TagSpendingChart';
 import { renderMarkdown } from '../../utils/markdown';
 
 const ChatMessage = ({ message }) => {
   const isBot = message.sender === 'bot';
   const [showCharts, setShowCharts] = useState(true);
+  const [showTagChart, setShowTagChart] = useState(false);
   
   // Parse spending data if this is a bot message (for local parsing)
   const spendingData = isBot ? parseSpendingData(message.text) : null;
@@ -27,6 +29,9 @@ const ChatMessage = ({ message }) => {
 
   // Check if we have server-sent visualization
   const hasServerVisualization = isBot && message.visualization;
+  
+  // Check if we have tag spending chart data
+  const hasTagChart = isBot && message.visualization?.type === 'tag_spending_chart';
 
   return (
     <div className={`flex gap-3 ${isBot ? 'justify-start' : 'justify-end'} mb-4`}>
@@ -70,6 +75,29 @@ const ChatMessage = ({ message }) => {
                 </div>
               )}
 
+              {/* Toggle button for tag spending chart (top-right) */}
+              {hasTagChart && (
+                <div className="flex items-center justify-between mb-3 px-4 pt-3">
+                  <h4 className="text-sm font-semibold text-gray-900">Tag Spending Analysis</h4>
+                  <button
+                    onClick={() => setShowTagChart(!showTagChart)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                  >
+                    {showTagChart ? (
+                      <>
+                        <FileText size={14} />
+                        <span>Show Text</span>
+                      </>
+                    ) : (
+                      <>
+                        <BarChart3 size={14} />
+                        <span>Show Chart</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
               {/* Charts view (local parsing) */}
               {hasCharts && showCharts && spendingData && !hasServerVisualization && (
                 <div className="px-4 pb-4">
@@ -98,7 +126,7 @@ const ChatMessage = ({ message }) => {
               )}
 
               {/* Text view (markdown formatted) */}
-              {(!hasCharts || !showCharts || hasServerVisualization) && (
+              {(!hasCharts || !showCharts || hasServerVisualization) && !showTagChart && (
                 <div className="px-4 py-3 rounded-2xl bg-gray-100 rounded-tl-none">
                   <div className="text-sm leading-relaxed whitespace-pre-wrap">
                     {renderMarkdown(message.text)}
@@ -106,6 +134,18 @@ const ChatMessage = ({ message }) => {
                   
                   {message.timestamp && (
                     <p className="text-xs mt-3 text-gray-500">
+                      {message.timestamp}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Tag spending chart view */}
+              {hasTagChart && showTagChart && (
+                <div className="px-4 pb-4">
+                  <TagSpendingChart data={message.visualization} />
+                  {message.timestamp && (
+                    <p className="text-xs mt-2 text-gray-500">
                       {message.timestamp}
                     </p>
                   )}
@@ -146,8 +186,8 @@ const ChatMessage = ({ message }) => {
           </div>
         )}
 
-        {/* Render server-sent visualization if present */}
-        {hasServerVisualization && (
+        {/* Render server-sent visualization if present (excluding tag charts which have their own toggle) */}
+        {hasServerVisualization && !hasTagChart && (
           <div className="mt-3 bg-white rounded-xl p-4 shadow-md border border-gray-200" style={{ overflow: 'visible' }}>
             {(() => {
               // Debug logging

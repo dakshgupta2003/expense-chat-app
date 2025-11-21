@@ -284,20 +284,20 @@ class TagDataService:
         Returns markdown-formatted string ready for LLM or direct use
         """
         if "error" in insights:
-            return f"❌ {insights['error']}\n\n**Available tags:** {', '.join(insights['available_tags'][:10])}..."
+            return f"❌ {insights['error']}\n\nAvailable tags: {', '.join(insights['available_tags'][:10])}..."
         
         if insights.get("type") == "top_tags_summary":
-            response = "**📊 Your Top Spending Tags:**\n\n"
+            response = "📊 Your Top Spending Tags:\n\n"
             
             for idx, tag_info in enumerate(insights["top_tags"], 1):
-                response += f"{idx}. **{tag_info['tag']}**\n"
+                response += f"{idx}. {tag_info['tag']}\n"
                 response += f"   - Spent: ₹{tag_info['spent']:,.2f}\n"
                 response += f"   - Received: ₹{tag_info['received']:,.2f}\n"
                 response += f"   - Net: ₹{tag_info['net']:,.2f}\n"
                 response += f"   - Transactions: {tag_info['transactions']}\n\n"
             
             overall = insights["overall_summary"]
-            response += f"\n**Overall Total:**\n"
+            response += f"\nOverall Total:\n"
             response += f"- Total Spent: ₹{overall.get('totalSpent', 0):,.2f}\n"
             response += f"- Total Received: ₹{overall.get('totalReceived', 0):,.2f}\n"
             response += f"- Transactions: {overall.get('totalTransactionCount', 0)}\n"
@@ -305,8 +305,8 @@ class TagDataService:
             return response
         
         # Specific tag insights
-        response = f"**{insights['tag']} Insights:**\n\n"
-        response += f"💰 **Summary:**\n"
+        response = f"{insights['tag']} Insights:\n\n"
+        response += f"💰 Summary:\n"
         response += f"- Total Spent: ₹{insights['total_spent']:,.2f}\n"
         response += f"- Total Received: ₹{insights['total_received']:,.2f}\n"
         response += f"- Net Amount: ₹{insights['net_amount']:,.2f}\n"
@@ -315,7 +315,7 @@ class TagDataService:
         
         # Monthly breakdown
         if insights.get("monthly_breakdown"):
-            response += "📅 **Monthly Breakdown:**\n"
+            response += "📅 Monthly Breakdown:\n"
             for month, data in sorted(insights["monthly_breakdown"].items()):
                 month_name = {
                     "2025-09": "September",
@@ -323,7 +323,7 @@ class TagDataService:
                     "2025-11": "November"
                 }.get(month, month)
                 
-                response += f"**{month_name}:** "
+                response += f"{month_name}: "
                 response += f"Spent ₹{data['spent']:,.2f}, "
                 response += f"Received ₹{data['received']:,.2f}, "
                 response += f"{data['transactionCount']} transactions\n"

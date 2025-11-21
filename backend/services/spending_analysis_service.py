@@ -201,50 +201,50 @@ class SpendingAnalysisService:
         total_spending_all = trends_data.get('total_spending_all_tags', 0)
         total_spending_by_month = trends_data.get('total_spending_by_month', {})
         
-        response = f"**📊 Your Spending Analysis (Sep - Nov 2025)**\n\n"
-        response += f"**Total Spending**: ₹{total_spending_all:,.2f}\n\n"
+        response = f"📊 Your Spending Analysis (Sep - Nov 2025)\n\n"
+        response += f"Total Spending: ₹{total_spending_all:,.2f}\n\n"
         
         # Month-wise breakdown (using actual total spending per month)
-        response += "**#### Month-wise Breakdown:**\n\n"
+        response += "Month-wise Breakdown:\n\n"
         
         for month in ["November", "October", "September"]:
             if month in total_spending_by_month:
-                response += f"**{month} 2025**: ₹{total_spending_by_month[month]:,.2f}\n"
+                response += f"{month} 2025: ₹{total_spending_by_month[month]:,.2f}\n"
         
         response += "\n"
         
         # Tag-wise breakdown (top 5 by slope)
-        response += "**#### Top 5 Fastest Growing Categories:**\n\n"
+        response += "Top 5 Fastest Growing Categories:\n\n"
         
         # Calculate total for top 5 tags
         top_5_total = sum(tag['total_spent'] for tag in tags[:5])
         
         for idx, tag in enumerate(tags[:5], 1):  # Top 5 tags by slope
             percentage = (tag['total_spent'] / top_5_total * 100) if top_5_total > 0 else 0
-            response += f"{idx}. **{tag['name']}**: ₹{tag['total_spent']:,.2f} ({percentage:.2f}%)\n"
+            response += f"{idx}. {tag['name']}: ₹{tag['total_spent']:,.2f} ({percentage:.2f}%)\n"
         
         response += "\n"
         
         # Trend Analysis
         if insights['increasing_tags']:
-            response += "**📈 Increasing Spending Trends:**\n"
+            response += "📈 Increasing Spending Trends:\n"
             for tag_name in insights['increasing_tags'][:3]:  # Top 3
                 tag = next((t for t in tags if t['name'] == tag_name), None)
                 if tag:
                     amounts = tag['amounts']
-                    response += f"• **{tag['name']}**: ₹{amounts[0]:,.0f} → ₹{amounts[1]:,.0f} → ₹{amounts[2]:,.0f}"
+                    response += f"• {tag['name']}: ₹{amounts[0]:,.0f} → ₹{amounts[1]:,.0f} → ₹{amounts[2]:,.0f}"
                     if tag['trend_percentage'] > 0:
                         response += f" (↑ {abs(tag['trend_percentage'])}%)"
                     response += "\n"
             response += "\n"
         
         if insights['decreasing_tags']:
-            response += "**📉 Decreasing Spending Trends:**\n"
+            response += "📉 Decreasing Spending Trends:\n"
             for tag_name in insights['decreasing_tags'][:3]:  # Top 3
                 tag = next((t for t in tags if t['name'] == tag_name), None)
                 if tag:
                     amounts = tag['amounts']
-                    response += f"• **{tag['name']}**: ₹{amounts[0]:,.0f} → ₹{amounts[1]:,.0f} → ₹{amounts[2]:,.0f}"
+                    response += f"• {tag['name']}: ₹{amounts[0]:,.0f} → ₹{amounts[1]:,.0f} → ₹{amounts[2]:,.0f}"
                     if tag['trend_percentage'] < 0:
                         response += f" (↓ {abs(tag['trend_percentage'])}%)"
                     response += "\n"
@@ -252,14 +252,14 @@ class SpendingAnalysisService:
         
         # Investment opportunity
         if investment_suggestion:
-            response += "**💰 Smart Investment Opportunity:**\n\n"
-            response += f"Based on your spending on **{investment_suggestion['high_spend_tag']}**:\n"
+            response += "💰 Smart Investment Opportunity:\n\n"
+            response += f"Based on your spending on {investment_suggestion['high_spend_tag']}:\n"
             response += f"• Monthly Average: ₹{investment_suggestion['monthly_average']:,.2f}\n"
             response += f"• Suggested Monthly Investment: ₹{investment_suggestion['suggested_reduction']:,.2f}\n"
             response += f"  - 💼 Paytm Money (Nifty 50): ₹{investment_suggestion['investment_split']['paytm_money']:,.2f}\n"
             response += f"  - 🥇 Paytm Gold: ₹{investment_suggestion['investment_split']['paytm_gold']:,.2f}\n\n"
-            response += f"**Annual Investment Potential**: ₹{investment_suggestion['annual_potential']:,.2f}\n\n"
-            response += "💡 **Tip**: Start small, stay consistent. Small optimizations in high-spend categories can build significant wealth over time!"
+            response += f"Annual Investment Potential: ₹{investment_suggestion['annual_potential']:,.2f}\n\n"
+            response += "💡 Tip: Start small, stay consistent. Small optimizations in high-spend categories can build significant wealth over time!"
         
         return response
 

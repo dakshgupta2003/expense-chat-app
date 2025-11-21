@@ -7,6 +7,8 @@ export const detectNifty50Intent = (query) => {
   if (!query) return false;
   
   const queryLower = query.toLowerCase();
+
+  console.log("query is : {}", query);
   
   // STRICT: Specific Nifty 50 / Paytm Money keywords
   const specificNiftyKeywords = [
@@ -18,9 +20,22 @@ export const detectNifty50Intent = (query) => {
     'bse',
     'nse'
   ];
+
+  console.log("specificNiftyKeywords : {}", specificNiftyKeywords);
   
-  // Check for specific Nifty keywords
-  const hasNiftyKeyword = specificNiftyKeywords.some(keyword => queryLower.includes(keyword));
+  // Check for specific Nifty keywords - MATCH WHOLE WORDS ONLY to avoid false positives
+  // e.g., "konse" should NOT match "nse", "invest" should NOT match "nifty"
+  const hasNiftyKeyword = specificNiftyKeywords.some(keyword => {
+    // For multi-word keywords like "paytm money", use simple includes
+    if (keyword.includes(' ')) {
+      return queryLower.includes(keyword);
+    }
+    // For single words, match whole words only using word boundaries
+    // \b ensures we match "nse" but not "konse", "bse" but not "abuse"
+    const wordBoundaryRegex = new RegExp(`\\b${keyword}\\b`, 'i');
+    return wordBoundaryRegex.test(queryLower);
+  });
+  console.log("hasNiftyKeyword : {}", hasNiftyKeyword);
   if (hasNiftyKeyword) return true;
   
   // INVESTMENT CONTEXT REQUIRED: Only trigger if BOTH conditions are met:
@@ -50,11 +65,12 @@ export const detectNifty50Intent = (query) => {
     'equity fund',
     'sip'
   ];
-  
+
+  console.log("investment intent keyword : {} and stockfund intent keyword : {}", investmentIntentKeywords, stockFundKeywords);
   // Must have BOTH investment intent AND stock/fund keywords
   const hasInvestmentIntent = investmentIntentKeywords.some(keyword => queryLower.includes(keyword));
   const hasStockKeyword = stockFundKeywords.some(keyword => queryLower.includes(keyword));
-  
+  console.log("hasInvestmentIntent : {} and hasStockKeyword : {}", hasInvestmentIntent, hasStockKeyword);
   // ❌ Exclude expense/spending queries even if they contain keywords
   const isExpenseQuery = [
     'expense',
@@ -67,9 +83,14 @@ export const detectNifty50Intent = (query) => {
     'bought',
     'transaction',
     'payment',
-    'खर्च', // Hindi: expense
-    'खर्चे', // Hindi: expenses
-    'लेनदेन' // Hindi: transaction
+    'खर्च',     // Hindi (Devanagari): expense
+    'खर्चे',    // Hindi (Devanagari): expenses
+    'लेनदेन',   // Hindi (Devanagari): transaction
+    'kharcha',  // Hindi (Roman): expense/spending
+    'kharche',  // Hindi (Roman): expenses
+    'kharch',   // Hindi (Roman): expense (alternate spelling)
+    'tag',      // Tag-based spending queries
+    'tags'      // Tag-based spending queries
   ].some(keyword => queryLower.includes(keyword));
   
   if (isExpenseQuery) {

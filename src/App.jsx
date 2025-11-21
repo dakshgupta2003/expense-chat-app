@@ -81,7 +81,7 @@ function App() {
             <div className="bg-white px-3 py-1.5 rounded-full flex items-center gap-1.5">
               <span className="text-yellow-500 text-sm">●</span>
               <span className="text-sm font-semibold text-gray-900">
-                ₹{balance.toLocaleString('en-IN')}
+                {balance.toLocaleString('en-IN')}
               </span>
             </div>
             <button className="p-1">
@@ -112,24 +112,80 @@ function App() {
           >
             <h2 className="text-base font-bold text-gray-900">Payment History</h2>
             
-            {/* Aura.AI Chatbot - Branded */}
+            {/* Spent Analyser Chatbot - Branded */}
             <button 
               onClick={() => setIsChatOpen(true)}
-              className="group flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 rounded-full transition-all shadow-lg hover:shadow-xl relative overflow-hidden"
-              aria-label="Chat with Aura.AI"
-              title="Chat with Aura.AI - Your AI Financial Assistant"
+              className="group flex items-center gap-1.5 px-2.5 py-2 bg-blue-50 hover:bg-blue-100 active:bg-blue-150 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] relative overflow-hidden border border-blue-100/50"
+              aria-label="Chat with Spent Analyser"
+              title="Chat with Spent Analyser - Your AI Financial Assistant"
             >
-              {/* Pulsing animation overlay */}
-              <span className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity"></span>
+              {/* Subtle hover effect */}
+              <span className="absolute inset-0 bg-gradient-to-r from-blue-100/0 via-blue-100/10 to-blue-100/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               
-              {/* Animated pulse ring */}
-              <span className="absolute inset-0 rounded-full animate-ping opacity-20 bg-purple-400"></span>
+              {/* AI Logo with gradient - No border, blinking stars */}
+              <svg 
+                width="20" 
+                height="20" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                xmlns="http://www.w3.org/2000/svg"
+                className="relative z-10 flex-shrink-0 drop-shadow-sm"
+              >
+                <defs>
+                  <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#22d3ee" />
+                    <stop offset="40%" stopColor="#3b82f6" />
+                    <stop offset="100%" stopColor="#8b5cf6" />
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+                    <feMerge>
+                      <feMergeNode in="coloredBlur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                {/* AI text - Larger and bolder */}
+                <text 
+                  x="12" 
+                  y="16.5" 
+                  fontSize="11" 
+                  fontWeight="800" 
+                  fill="url(#logoGradient)" 
+                  textAnchor="middle"
+                  fontFamily="system-ui, -apple-system, sans-serif"
+                  letterSpacing="-0.5"
+                >
+                  AI
+                </text>
+                {/* Blinking stars in top-right corner */}
+                <g transform="translate(15.5, 1.5)">
+                  <path 
+                    d="M2.5 2.5 L3 1 L3.5 2.5 L5 3 L3.5 3.5 L3 5 L2.5 3.5 L1 3 Z" 
+                    fill="url(#logoGradient)"
+                    filter="url(#glow)"
+                    style={{ animation: 'starBlink1 1.5s ease-in-out infinite' }}
+                  />
+                </g>
+                <g transform="translate(18, 3.5)">
+                  <path 
+                    d="M2 2 L2.25 1.25 L2.5 2 L3.25 2.25 L2.5 2.5 L2.25 3.25 L2 2.5 L1.25 2.25 Z" 
+                    fill="url(#logoGradient)"
+                    filter="url(#glow)"
+                    style={{ animation: 'starBlink2 1.5s ease-in-out infinite 0.5s' }}
+                  />
+                </g>
+                <g transform="translate(19.5, 0.5)">
+                  <path 
+                    d="M1.5 1.5 L1.75 1 L2 1.5 L2.5 1.75 L2 2 L1.75 2.5 L1.5 2 L1 1.75 Z" 
+                    fill="url(#logoGradient)"
+                    filter="url(#glow)"
+                    style={{ animation: 'starBlink3 1.5s ease-in-out infinite 1s' }}
+                  />
+                </g>
+              </svg>
               
-              <MessageCircle className="w-4 h-4 text-white relative z-10" />
-              <span className="text-white font-semibold text-sm relative z-10">Aura.AI</span>
-              
-              {/* AI Badge */}
-              <span className="bg-white/20 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full relative z-10">AI</span>
+              <span className="text-gray-800 font-semibold text-xs relative z-10 whitespace-nowrap tracking-tight">Spent Analyser</span>
             </button>
           </motion.div>
 

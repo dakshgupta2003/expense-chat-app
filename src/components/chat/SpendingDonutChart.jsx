@@ -50,6 +50,7 @@ const getDynamicFontSize = (formattedText) => {
 
 const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived, totalReceived }) => {
   const [viewMode, setViewMode] = useState('spent'); // 'spent' or 'received'
+  const [showAllTags, setShowAllTags] = useState(false); // Track if all tags should be shown
   
   // Determine which data to display based on viewMode
   const categoryData = viewMode === 'spent' ? categorySpending : categoryReceived;
@@ -99,7 +100,10 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
       {/* Toggle Button */}
       <div className="flex items-center gap-2 mb-1 bg-gray-100 rounded-full p-1">
         <button
-          onClick={() => setViewMode('spent')}
+          onClick={() => {
+            setViewMode('spent');
+            setShowAllTags(false); // Reset when switching modes
+          }}
           className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-all ${
             viewMode === 'spent'
               ? 'bg-red-500 text-white shadow-md'
@@ -110,7 +114,10 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
           Spent
         </button>
         <button
-          onClick={() => setViewMode('received')}
+          onClick={() => {
+            setViewMode('received');
+            setShowAllTags(false); // Reset when switching modes
+          }}
           className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-all ${
             viewMode === 'received'
               ? 'bg-green-500 text-white shadow-md'
@@ -169,7 +176,9 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
       {/* Legend - Compact 2-Column Design */}
       <div className="w-full max-w-2xl mt-0 px-2">
         <div className="grid grid-cols-2 gap-3">
-          {chartData.map((entry, index) => {
+          {(showAllTags ? chartData : chartData.slice(0, 4)).map((entry) => {
+            // Find the original index in chartData to maintain correct color
+            const originalIndex = chartData.findIndex(item => item.name === entry.name);
             const percentage = ((entry.value / totalAmount) * 100).toFixed(1);
             return (
               <div 
@@ -180,7 +189,7 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
                 <div className="flex items-center gap-2 mb-2">
                   <div
                     className="w-3 h-3 rounded-md flex-shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-200"
-                    style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                    style={{ backgroundColor: COLORS[originalIndex % COLORS.length] }}
                   />
                   <span className="text-xs font-semibold text-gray-800 truncate flex-1">
                     {entry.name}
@@ -202,7 +211,7 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
                   <div
                     className="h-full rounded-full transition-all duration-500 ease-out"
                     style={{
-                      backgroundColor: COLORS[index % COLORS.length],
+                      backgroundColor: COLORS[originalIndex % COLORS.length],
                       width: `${percentage}%`
                     }}
                   />
@@ -211,10 +220,33 @@ const SpendingDonutChart = ({ categorySpending, totalSpending, categoryReceived,
             );
           })}
         </div>
+        
+        {/* Show More Button - Only show if there are more than 4 tags */}
+        {chartData.length > 4 && !showAllTags && (
+          <div className="mt-3 flex justify-center">
+            <button
+              onClick={() => setShowAllTags(true)}
+              className="px-4 py-1.5 bg-blue-500 hover:bg-blue-600 text-white text-xs font-medium rounded-md shadow-sm hover:shadow transition-all duration-200 flex items-center gap-1.5"
+            >
+              Show More ({chartData.length - 4} more)
+            </button>
+          </div>
+        )}
+        
+        {/* Show Less Button - Only show when all tags are displayed */}
+        {showAllTags && chartData.length > 4 && (
+          <div className="mt-3 flex justify-center">
+            <button
+              onClick={() => setShowAllTags(false)}
+              className="px-4 py-1.5 bg-gray-500 hover:bg-gray-600 text-white text-xs font-medium rounded-md shadow-sm hover:shadow transition-all duration-200 flex items-center gap-1.5"
+            >
+              Show Less
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 };
 
 export default SpendingDonutChart;
-

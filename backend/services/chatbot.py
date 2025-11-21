@@ -23,6 +23,7 @@ from ..services.quick_responses import get_quick_response
 from ..services.merchant_data import merchant_data_service
 from ..services.json_data_service import get_json_data_service
 from ..services.tag_data_service import get_tag_data_service
+from ..services.spending_analysis_service import get_spending_analysis_service
 
 # Initialize Azure OpenAI client
 def get_openai_client():
@@ -475,8 +476,65 @@ def process_chatbot_query(
             print(f"❌ Error processing merchant query: {e}")
             # Fall through to normal processing if merchant query fails
     
+    # 📊 Check for spending analysis query (multi-tag trend analysis)
+    spending_analysis_keywords = [
+        "analyze my spending", "analyze spending", "spending analysis",
+        "analyze my expenses", "expense analysis", "spending trends",
+        "trend analysis", "analyse my spending", "spendings",
+        "kharche ka analysis", "kharch ka breakdown", "spending breakdown", "expense breakdown"
+    ]
+    is_spending_analysis = any(kw in query.lower() for kw in spending_analysis_keywords)
+    
+    if is_spending_analysis:
+        print("📊 Spending analysis query detected")
+        try:
+            analysis_service = get_spending_analysis_service()
+            
+            # Get multi-tag trends
+            trends_data = analysis_service.get_multi_tag_trends()
+            
+            # DEBUG: Check what we're getting
+            print(f"🔍 DEBUG - trends_data keys: {trends_data.keys()}")
+            print(f"🔍 DEBUG - total_spending_all_tags: {trends_data.get('total_spending_all_tags', 'NOT FOUND')}")
+            print(f"🔍 DEBUG - total_spending_by_month: {trends_data.get('total_spending_by_month', 'NOT FOUND')}")
+            
+            # Generate investment suggestions
+            investment_suggestion = analysis_service.generate_investment_suggestions(trends_data)
+            
+            # Format the response
+            response_text = analysis_service.format_spending_analysis_response(
+                trends_data, 
+                investment_suggestion
+            )
+            
+            visualization_data = {
+                "type": "multi_tag_trend_chart",
+                "tags": trends_data["tags"],
+                "insights": trends_data["insights"],
+                "investment_suggestion": investment_suggestion,
+                "total_spending_all_tags": trends_data.get("total_spending_all_tags"),
+                "total_spending_by_month": trends_data.get("total_spending_by_month")
+            }
+            
+            print(f"🔍 DEBUG - Sending visualization_data: {visualization_data.keys()}")
+            
+            return {
+                "response": response_text,
+                "query": query,
+                "visualization": visualization_data,
+                "uses_json_files": True,
+                "analytics_data": {
+                    "spending_analysis": True
+                }
+            }
+        except Exception as e:
+            print(f"❌ Error processing spending analysis query: {e}")
+            import traceback
+            traceback.print_exc()
+            # Fall through to normal processing
+    
     # 📊 Check for monthly summary queries - use JSON files instead of Elasticsearch
-    # This is checked AFTER specific queries (tags, merchants) as a fallback for generic spending queries
+    # This is checked AFTER specific queries (tags, merchants, spending analysis) as a fallback for generic spending queries
     json_service = get_json_data_service()
     intent_data = json_service.detect_query_intent(query)
     

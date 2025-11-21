@@ -263,18 +263,76 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-x-0 bottom-0 top-20 bg-white rounded-t-3xl shadow-2xl z-50 flex flex-col max-w-2xl mx-auto"
           >
-            {/* Header - Aura.AI Branded */}
-            <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm animate-pulse">
-                  <Sparkles className="w-6 h-6" />
+            <div className="bg-blue-50 text-gray-800 px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
+              <div className="flex items-center gap-1">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0">
+                  <svg 
+                    width="28" 
+                    height="28" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="drop-shadow-sm"
+                  >
+                    <defs>
+                      <linearGradient id="modalLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stopColor="#22d3ee" />
+                        <stop offset="40%" stopColor="#3b82f6" />
+                        <stop offset="100%" stopColor="#8b5cf6" />
+                      </linearGradient>
+                      <filter id="modalGlow">
+                        <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+                        <feMerge>
+                          <feMergeNode in="coloredBlur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    {/* AI text - Larger and bolder */}
+                    <text 
+                      x="12" 
+                      y="16.5" 
+                      fontSize="13" 
+                      fontWeight="800" 
+                      fill="url(#modalLogoGradient)" 
+                      textAnchor="middle"
+                      fontFamily="system-ui, -apple-system, sans-serif"
+                      letterSpacing="-0.5"
+                    >
+                      AI
+                    </text>
+                    {/* Blinking stars in top-right corner */}
+                    <g transform="translate(15.5, 1.5)">
+                      <path 
+                        d="M2.5 2.5 L3 1 L3.5 2.5 L5 3 L3.5 3.5 L3 5 L2.5 3.5 L1 3 Z" 
+                        fill="url(#modalLogoGradient)"
+                        filter="url(#modalGlow)"
+                        style={{ animation: 'starBlink1 1.5s ease-in-out infinite' }}
+                      />
+                    </g>
+                    <g transform="translate(18, 3.5)">
+                      <path 
+                        d="M2 2 L2.25 1.25 L2.5 2 L3.25 2.25 L2.5 2.5 L2.25 3.25 L2 2.5 L1.25 2.25 Z" 
+                        fill="url(#modalLogoGradient)"
+                        filter="url(#modalGlow)"
+                        style={{ animation: 'starBlink2 1.5s ease-in-out infinite 0.5s' }}
+                      />
+                    </g>
+                    <g transform="translate(19.5, 0.5)">
+                      <path 
+                        d="M1.5 1.5 L1.75 1 L2 1.5 L2.5 1.75 L2 2 L1.75 2.5 L1.5 2 L1 1.75 Z" 
+                        fill="url(#modalLogoGradient)"
+                        filter="url(#modalGlow)"
+                        style={{ animation: 'starBlink3 1.5s ease-in-out infinite 1s' }}
+                      />
+                    </g>
+                  </svg>
                 </div>
-                <div>
-                  <h2 className="text-lg font-bold flex items-center gap-2">
+                <div className="text-left">
+                  <h2 className="text-lg font-bold">
                     Aura.AI
-                    <span className="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">AI</span>
                   </h2>
-                  <p className="text-xs text-blue-100">Your AI Financial Assistant</p>
+                  <p className="text-xs text-gray-600">Your Spent Analyser</p>
                 </div>
               </div>
               
@@ -289,9 +347,9 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                 
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 hover:bg-white/20 rounded-full flex items-center justify-center transition-colors"
+                  className="w-8 h-8 hover:bg-gray-300 rounded-full flex items-center justify-center transition-colors"
                 >
-                  <X className="w-6 h-6" />
+                  <X className="w-6 h-6 text-gray-800" />
                 </button>
               </div>
             </div>
@@ -400,11 +458,14 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
               </div>
             </div>
 
-            {/* Quick Questions - Only show when gold chart is visible in recent messages */}
+            {/* Quick Questions - Only show when gold chart or spending analysis chart is visible in recent messages */}
             {(() => {
-              // Check if any of the last 3 messages has a gold chart
+              // Check if any of the last 3 messages has a gold chart or spending analysis chart
               const recentMessages = messages.slice(-3);
-              return recentMessages.some(msg => msg.showGoldChart);
+              return recentMessages.some(msg => 
+                msg.showGoldChart || 
+                (msg.visualization && msg.visualization.type === 'multi_tag_trend_chart')
+              );
             })() && <QuickQuestions onQuestionClick={handleSendMessage} />}
             
             {/* Input Area */}

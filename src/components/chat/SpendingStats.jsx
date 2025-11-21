@@ -8,6 +8,23 @@ const SpendingStats = ({ summary, categories }) => {
     ? categories.reduce((max, cat) => cat.amount > max.amount ? cat : max, categories[0])
     : null;
 
+  // Format period display - if start and end are the same, show once; otherwise show range
+  const getPeriodDisplay = () => {
+    if (!summary.dateRange) return '-';
+    
+    const { start, end } = summary.dateRange;
+    
+    // If start and end are identical, just show once
+    if (start === end) {
+      return start;
+    }
+    
+    // Otherwise show range (take first word from each)
+    const startMonth = start.split(' ')[0];
+    const endMonth = end.split(' ')[0];
+    return `${startMonth} - ${endMonth}`;
+  };
+
   const stats = [
     {
       icon: Wallet,
@@ -30,7 +47,7 @@ const SpendingStats = ({ summary, categories }) => {
     {
       icon: Calendar,
       label: 'Period',
-      value: summary.dateRange ? summary.dateRange.start.split(' ')[0] + ' - ' + summary.dateRange.end.split(' ')[0] : '-',
+      value: getPeriodDisplay(),
       color: 'bg-orange-50 text-orange-600',
     },
   ];

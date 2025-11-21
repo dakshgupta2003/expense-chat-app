@@ -62,7 +62,7 @@ const ChatInput = ({ onSendMessage, disabled = false }) => {
           className="text-xs text-gray-600 hover:text-gray-800 font-medium px-2 py-1 rounded-md hover:bg-gray-100 transition-colors"
           disabled={disabled || listening}
         >
-          🌐 {language === 'hi-IN' ? '🇮🇳 हिंदी' : '🇬🇧 English'}
+          🌐 {language === 'hi-IN' ? 'हिंदी' : 'English'}
         </button>
         
         {listening && (

@@ -10,12 +10,14 @@ import TransactionList from './TransactionList';
 import GoldPriceChart from './GoldPriceChart';
 import Nifty50Chart from './Nifty50Chart';
 import TagSpendingChart from '../charts/TagSpendingChart';
+import MultiTagTrendChart from '../charts/MultiTagTrendChart';
 import { renderMarkdown } from '../../utils/markdown';
 
 const ChatMessage = ({ message }) => {
   const isBot = message.sender === 'bot';
   const [showCharts, setShowCharts] = useState(true);
   const [showTagChart, setShowTagChart] = useState(false);
+  const [showSpendingAnalysisChart, setShowSpendingAnalysisChart] = useState(false);
   
   // Parse spending data if this is a bot message (for local parsing)
   const spendingData = isBot ? parseSpendingData(message.text) : null;
@@ -32,6 +34,9 @@ const ChatMessage = ({ message }) => {
   
   // Check if we have tag spending chart data
   const hasTagChart = isBot && message.visualization?.type === 'tag_spending_chart';
+  
+  // Check if we have multi-tag spending analysis chart data
+  const hasMultiTagChart = isBot && message.visualization?.type === 'multi_tag_trend_chart';
 
   return (
     <div className={`flex gap-3 ${isBot ? 'justify-start' : 'justify-end'} mb-4`}>
@@ -81,9 +86,32 @@ const ChatMessage = ({ message }) => {
                   <h4 className="text-sm font-semibold text-gray-900">Tag Spending Analysis</h4>
                   <button
                     onClick={() => setShowTagChart(!showTagChart)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors shadow-sm"
                   >
                     {showTagChart ? (
+                      <>
+                        <FileText size={14} />
+                        <span>Show Text</span>
+                      </>
+                    ) : (
+                      <>
+                        <BarChart3 size={14} />
+                        <span>Show Chart</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              {/* Toggle button for multi-tag spending analysis (top-right) */}
+              {hasMultiTagChart && (
+                <div className="flex items-center justify-between mb-3 px-4 pt-3">
+                  <h4 className="text-sm font-semibold text-gray-900">Spending Analysis</h4>
+                  <button
+                    onClick={() => setShowSpendingAnalysisChart(!showSpendingAnalysisChart)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-gray-700 hover:bg-gray-50 transition-colors shadow-sm"
+                  >
+                    {showSpendingAnalysisChart ? (
                       <>
                         <FileText size={14} />
                         <span>Show Text</span>
@@ -126,7 +154,7 @@ const ChatMessage = ({ message }) => {
               )}
 
               {/* Text view (markdown formatted) */}
-              {(!hasCharts || !showCharts || hasServerVisualization) && !showTagChart && (
+              {(!hasCharts || !showCharts || hasServerVisualization) && !showTagChart && !hasMultiTagChart && (
                 <div className="px-4 py-3 rounded-2xl bg-gray-100 rounded-tl-none">
                   <div className="text-sm leading-relaxed whitespace-pre-wrap">
                     {renderMarkdown(message.text)}
@@ -144,6 +172,32 @@ const ChatMessage = ({ message }) => {
               {hasTagChart && showTagChart && (
                 <div className="px-4 pb-4">
                   <TagSpendingChart data={message.visualization} />
+                  {message.timestamp && (
+                    <p className="text-xs mt-2 text-gray-500">
+                      {message.timestamp}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Multi-tag spending analysis: Text view (default) */}
+              {hasMultiTagChart && !showSpendingAnalysisChart && (
+                <div className="px-4 py-3 rounded-2xl bg-gray-100 rounded-tl-none">
+                  <div className="text-sm leading-relaxed whitespace-pre-wrap">
+                    {renderMarkdown(message.text)}
+                  </div>
+                  {message.timestamp && (
+                    <p className="text-xs mt-3 text-gray-500">
+                      {message.timestamp}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Multi-tag spending analysis: Chart view */}
+              {hasMultiTagChart && showSpendingAnalysisChart && (
+                <div className="px-4 pb-4">
+                  <MultiTagTrendChart data={message.visualization} />
                   {message.timestamp && (
                     <p className="text-xs mt-2 text-gray-500">
                       {message.timestamp}
@@ -186,8 +240,8 @@ const ChatMessage = ({ message }) => {
           </div>
         )}
 
-        {/* Render server-sent visualization if present (excluding tag charts which have their own toggle) */}
-        {hasServerVisualization && !hasTagChart && (
+        {/* Render server-sent visualization if present (excluding tag charts and multi-tag charts which have their own toggle) */}
+        {hasServerVisualization && !hasTagChart && !hasMultiTagChart && (
           <div className="mt-3 bg-white rounded-xl p-4 shadow-md border border-gray-200" style={{ overflow: 'visible' }}>
             {(() => {
               // Debug logging

@@ -253,27 +253,41 @@ export const parseSpendingData = (text) => {
   }
 
   // 🆕 Extract total amount mentioned in text - prioritize specific formats
-  const totalMatch = text.match(/Total\s+(?:Amount\s+)?Spent:\s*₹([\d,]+)/i) ||        // "Total Amount Spent: ₹3,842"
-                     text.match(/Total\s+Transactions:\s*\d+[^\n]*\s+₹([\d,]+)/i) ||  // After "Total Transactions: 17"
-                     text.match(/total(?:\s+spent)?[:\s]+₹([\d,]+)/i);                // Generic fallback
+  // Try multiple patterns with flexible spacing (including unicode spaces) and optional markdown asterisks
+  const totalMatch = text.match(/Total[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+(?:Amount[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+)?Spent:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*\*{0,2}[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*₹([\d,]+(?:\.\d+)?)/i) ||        // "Total Amount Spent: ₹1,05,077.13" or "Total Amount Spent: ** ₹1,05,077.13" or "Total Amount Spent: **₹1,05,077.13**"
+                     text.match(/Total[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+Spending:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*\*{0,2}[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*₹([\d,]+(?:\.\d+)?)/i) ||  // "Total Spending: ₹..." with optional asterisks
+                     text.match(/Total[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+Transactions:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*\d+[^\n]*\*{0,2}[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*₹([\d,]+(?:\.\d+)?)/i) ||  // After "Total Transactions: 129 ₹..." with optional asterisks
+                     text.match(/total(?:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]+spent)?:[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*\*{0,2}[\s\u00A0\u1680\u2000-\u200B\u202F\u205F\u3000\uFEFF]*₹([\d,]+(?:\.\d+)?)/i);                // Generic fallback with optional asterisks
+  
+  let explicitTotal = 0;
   if (totalMatch) {
-    data.summary.totalAmount = parseInt(totalMatch[1].replace(/,/g, ''));
+    // Remove commas and parse as float to handle decimals
+    explicitTotal = parseFloat(totalMatch[1].replace(/,/g, ''));
+    data.summary.totalAmount = explicitTotal;
+    console.log('✅ 💰 Extracted explicit total amount:', explicitTotal, 'from:', totalMatch[0]);
   }
 
-  // Calculate total and percentages if not already set
+  // Calculate total from categories (merchants or categories)
   const totalExtracted = data.categories.reduce((sum, cat) => sum + cat.amount, 0);
   
   if (totalExtracted > 0) {
-    // Only recalculate percentages if not already set by merchant parsing
+    // Recalculate percentages based on the EXPLICIT total if available, otherwise use sum
+    const baseTotal = explicitTotal > 0 ? explicitTotal : totalExtracted;
+    
     data.categories.forEach(cat => {
       if (!cat.percentage || cat.percentage === 0) {
-        cat.percentage = parseFloat(((cat.amount / totalExtracted) * 100).toFixed(1));
+        cat.percentage = parseFloat(((cat.amount / baseTotal) * 100).toFixed(1));
       }
     });
     
-    // Set total if not already set
+    // ⚠️ IMPORTANT: Only use sum as fallback if NO explicit total was found
+    // This prevents summing only the displayed merchants (e.g., first 20) instead of using the actual total
     if (data.summary.totalAmount === 0) {
       data.summary.totalAmount = totalExtracted;
+      console.log('⚠️ 💰 No explicit total found, using sum of categories:', totalExtracted);
+    } else if (explicitTotal > totalExtracted) {
+      // Explicit total is larger than displayed categories - this is expected for merchant lists
+      console.log(`ℹ️ 💰 Using explicit total (₹${explicitTotal}) instead of sum of ${data.categories.length} displayed items (₹${totalExtracted})`);
     }
   }
 

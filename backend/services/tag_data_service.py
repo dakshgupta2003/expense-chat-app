@@ -38,8 +38,21 @@ class TagDataService:
         Returns True if query mentions:
         - Keywords: tag, category, spent on, received on
         - Specific tag names (Food, Travel, Shopping, etc.)
+        
+        Returns False if query is about merchants (to avoid conflict)
         """
         query_lower = query.lower()
+        
+        # ❌ EXCLUSION: If query is about merchants, NOT a tag query
+        merchant_exclusion_keywords = [
+            "merchant", "merchants",  # English
+            "dukaan", "dukaandar",  # Hindi: shop, shopkeeper
+            "vyapari", "seller", "vendor"  # Hindi: trader/merchant
+        ]
+        
+        # If merchant keyword found, this is NOT a tag query
+        if any(keyword in query_lower for keyword in merchant_exclusion_keywords):
+            return False
         
         # Tag keywords (English + Hindi)
         tag_keywords = [

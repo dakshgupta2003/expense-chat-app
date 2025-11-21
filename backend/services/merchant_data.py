@@ -43,16 +43,20 @@ class MerchantDataService:
         return self.data
     
     def is_merchant_query(self, query: str) -> bool:
-        """Detect if query is merchant-related"""
+        """Detect if query is merchant-related (English + Hindi)"""
         query_lower = query.lower()
         
-        # Merchant-specific keywords
+        # Merchant-specific keywords (English + Hindi)
         merchant_keywords = [
-            'merchant', 'store', 'shop', 'vendor', 'seller',
+            # English
+            'merchant', 'merchants', 'store', 'shop', 'vendor', 'seller',
             'uber', 'blinkit', 'zomato', 'swiggy', 'hungerbox',
             'metro', 'recharge', 'airtel', 'jio',
             'bought from', 'paid to', 'spent at', 'purchased from',
-            'transaction with', 'payment to', 'garg', 'abhibus'
+            'transaction with', 'payment to', 'garg', 'abhibus',
+            # Hindi (Roman script)
+            'dukaan', 'dukaandar',  # shop, shopkeeper
+            'vyapari'  # trader/merchant
         ]
         
         return any(keyword in query_lower for keyword in merchant_keywords)

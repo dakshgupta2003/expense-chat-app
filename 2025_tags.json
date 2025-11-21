@@ -4,611 +4,611 @@
   "tags": {
     "💵 Money Received": {
       "summary": {
-        "totalSpent": 0,
-        "totalReceived": 5118342,
+        "totalSpent": 0.0,
+        "totalReceived": 51183.42,
         "transactionCount": 20,
-        "avgTransactionAmount": 255917.1,
-        "netAmount": 5118342
+        "avgTransactionAmount": 2559.17,
+        "netAmount": 51183.42
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 300,
+          "spent": 0.0,
+          "received": 3.0,
           "transactionCount": 3,
-          "avgAmount": 100
+          "avgAmount": 1.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 1097042,
+          "spent": 0.0,
+          "received": 10970.42,
           "transactionCount": 14,
-          "avgAmount": 78360.14
+          "avgAmount": 783.6
         },
         "2025-11": {
-          "spent": 0,
-          "received": 4021000,
+          "spent": 0.0,
+          "received": 40210.0,
           "transactionCount": 3,
-          "avgAmount": 1340333.33
+          "avgAmount": 13403.33
         }
       }
     },
     "test tag D": {
       "summary": {
-        "totalSpent": 104440,
-        "totalReceived": 0,
+        "totalSpent": 1044.4,
+        "totalReceived": 0.0,
         "transactionCount": 8,
-        "avgTransactionAmount": 13055,
-        "netAmount": -104440
+        "avgTransactionAmount": 130.55,
+        "netAmount": -1044.4
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 60160,
-          "received": 0,
+          "spent": 601.6,
+          "received": 0.0,
           "transactionCount": 2,
-          "avgAmount": 30080
+          "avgAmount": 300.8
         },
         "2025-10": {
-          "spent": 39080,
-          "received": 0,
+          "spent": 390.8,
+          "received": 0.0,
           "transactionCount": 4,
-          "avgAmount": 9770
+          "avgAmount": 97.7
         },
         "2025-11": {
-          "spent": 5200,
-          "received": 0,
+          "spent": 52.0,
+          "received": 0.0,
           "transactionCount": 2,
-          "avgAmount": 2600
+          "avgAmount": 26.0
         }
       }
     },
     "🥘 Food": {
       "summary": {
-        "totalSpent": 208458,
-        "totalReceived": 0,
+        "totalSpent": 2084.58,
+        "totalReceived": 0.0,
         "transactionCount": 16,
-        "avgTransactionAmount": 13028.63,
-        "netAmount": -208458
+        "avgTransactionAmount": 130.29,
+        "netAmount": -2084.58
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 64418,
-          "received": 0,
+          "spent": 644.18,
+          "received": 0.0,
           "transactionCount": 5,
-          "avgAmount": 12883.6
+          "avgAmount": 128.84
         },
         "2025-10": {
-          "spent": 105540,
-          "received": 0,
+          "spent": 1055.4,
+          "received": 0.0,
           "transactionCount": 7,
-          "avgAmount": 15077.14
+          "avgAmount": 150.77
         },
         "2025-11": {
-          "spent": 38500,
-          "received": 0,
+          "spent": 385.0,
+          "received": 0.0,
           "transactionCount": 4,
-          "avgAmount": 9625
+          "avgAmount": 96.25
         }
       }
     },
     "💵 Money Transfer": {
       "summary": {
-        "totalSpent": 1615300,
-        "totalReceived": 0,
+        "totalSpent": 16153.0,
+        "totalReceived": 0.0,
         "transactionCount": 8,
-        "avgTransactionAmount": 201912.5,
-        "netAmount": -1615300
+        "avgTransactionAmount": 2019.12,
+        "netAmount": -16153.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-11": {
-          "spent": 1615300,
-          "received": 0,
+          "spent": 16153.0,
+          "received": 0.0,
           "transactionCount": 8,
-          "avgAmount": 201912.5
+          "avgAmount": 2019.12
         }
       }
     },
     "🛍 Shopping": {
       "summary": {
-        "totalSpent": 8011300,
-        "totalReceived": 7000,
+        "totalSpent": 80113.0,
+        "totalReceived": 70.0,
         "transactionCount": 14,
-        "avgTransactionAmount": 572950,
-        "netAmount": -8004300
+        "avgTransactionAmount": 5729.5,
+        "netAmount": -80043.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 207300,
-          "received": 0,
+          "spent": 2073.0,
+          "received": 0.0,
           "transactionCount": 6,
-          "avgAmount": 34550
+          "avgAmount": 345.5
         },
         "2025-10": {
-          "spent": 7778000,
-          "received": 0,
+          "spent": 77780.0,
+          "received": 0.0,
           "transactionCount": 5,
-          "avgAmount": 1555600
+          "avgAmount": 15556.0
         },
         "2025-11": {
-          "spent": 26000,
-          "received": 7000,
+          "spent": 260.0,
+          "received": 70.0,
           "transactionCount": 3,
-          "avgAmount": 11000
+          "avgAmount": 110.0
         }
       }
     },
     "🔄 Miscellaneous": {
       "summary": {
-        "totalSpent": 261000,
-        "totalReceived": 0,
+        "totalSpent": 2610.0,
+        "totalReceived": 0.0,
         "transactionCount": 15,
-        "avgTransactionAmount": 17400,
-        "netAmount": -261000
+        "avgTransactionAmount": 174.0,
+        "netAmount": -2610.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 118700,
-          "received": 0,
+          "spent": 1187.0,
+          "received": 0.0,
           "transactionCount": 8,
-          "avgAmount": 14837.5
+          "avgAmount": 148.38
         },
         "2025-10": {
-          "spent": 140800,
-          "received": 0,
+          "spent": 1408.0,
+          "received": 0.0,
           "transactionCount": 6,
-          "avgAmount": 23466.67
+          "avgAmount": 234.67
         },
         "2025-11": {
-          "spent": 1500,
-          "received": 0,
+          "spent": 15.0,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 1500
+          "avgAmount": 15.0
         }
       }
     },
     "✈️ Travel": {
       "summary": {
-        "totalSpent": 486640,
-        "totalReceived": 0,
+        "totalSpent": 4866.4,
+        "totalReceived": 0.0,
         "transactionCount": 9,
-        "avgTransactionAmount": 54071.11,
-        "netAmount": -486640
+        "avgTransactionAmount": 540.71,
+        "netAmount": -4866.4
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 206800,
-          "received": 0,
+          "spent": 2068.0,
+          "received": 0.0,
           "transactionCount": 3,
-          "avgAmount": 68933.33
+          "avgAmount": 689.33
         },
         "2025-10": {
-          "spent": 255970,
-          "received": 0,
+          "spent": 2559.7,
+          "received": 0.0,
           "transactionCount": 4,
-          "avgAmount": 63992.5
+          "avgAmount": 639.92
         },
         "2025-11": {
-          "spent": 23870,
-          "received": 0,
+          "spent": 238.7,
+          "received": 0.0,
           "transactionCount": 2,
-          "avgAmount": 11935
+          "avgAmount": 119.35
         }
       }
     },
     "Goa Trip": {
       "summary": {
-        "totalSpent": 139930,
-        "totalReceived": 0,
+        "totalSpent": 1399.3,
+        "totalReceived": 0.0,
         "transactionCount": 1,
-        "avgTransactionAmount": 139930,
-        "netAmount": -139930
+        "avgTransactionAmount": 1399.3,
+        "netAmount": -1399.3
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-11": {
-          "spent": 139930,
-          "received": 0,
+          "spent": 1399.3,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 139930
+          "avgAmount": 1399.3
         }
       }
     },
     "testing tag A": {
       "summary": {
-        "totalSpent": 14100,
-        "totalReceived": 19200,
+        "totalSpent": 141.0,
+        "totalReceived": 192.0,
         "transactionCount": 7,
-        "avgTransactionAmount": 4757.14,
-        "netAmount": 5100
+        "avgTransactionAmount": 47.57,
+        "netAmount": 51.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 7000,
-          "received": 100,
+          "spent": 70.0,
+          "received": 1.0,
           "transactionCount": 2,
-          "avgAmount": 3550
+          "avgAmount": 35.5
         },
         "2025-10": {
-          "spent": 6100,
-          "received": 10100,
+          "spent": 61.0,
+          "received": 101.0,
           "transactionCount": 3,
-          "avgAmount": 5400
+          "avgAmount": 54.0
         },
         "2025-11": {
-          "spent": 1000,
-          "received": 9000,
+          "spent": 10.0,
+          "received": 90.0,
           "transactionCount": 2,
-          "avgAmount": 5000
+          "avgAmount": 50.0
         }
       }
     },
     "🛒 Groceries": {
       "summary": {
-        "totalSpent": 867545,
-        "totalReceived": 0,
+        "totalSpent": 8675.45,
+        "totalReceived": 0.0,
         "transactionCount": 44,
-        "avgTransactionAmount": 19716.93,
-        "netAmount": -867545
+        "avgTransactionAmount": 197.17,
+        "netAmount": -8675.45
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 507500,
-          "received": 0,
+          "spent": 5075.0,
+          "received": 0.0,
           "transactionCount": 26,
-          "avgAmount": 19519.23
+          "avgAmount": 195.19
         },
         "2025-10": {
-          "spent": 233845,
-          "received": 0,
+          "spent": 2338.45,
+          "received": 0.0,
           "transactionCount": 15,
-          "avgAmount": 15589.67
+          "avgAmount": 155.9
         },
         "2025-11": {
-          "spent": 126200,
-          "received": 0,
+          "spent": 1262.0,
+          "received": 0.0,
           "transactionCount": 3,
-          "avgAmount": 42066.67
+          "avgAmount": 420.67
         }
       }
     },
     "💵 Transfers": {
       "summary": {
-        "totalSpent": 2098700,
-        "totalReceived": 0,
+        "totalSpent": 20987.0,
+        "totalReceived": 0.0,
         "transactionCount": 34,
-        "avgTransactionAmount": 61726.47,
-        "netAmount": -2098700
+        "avgTransactionAmount": 617.26,
+        "netAmount": -20987.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 1299200,
-          "received": 0,
+          "spent": 12992.0,
+          "received": 0.0,
           "transactionCount": 18,
-          "avgAmount": 72177.78
+          "avgAmount": 721.78
         },
         "2025-10": {
-          "spent": 799500,
-          "received": 0,
+          "spent": 7995.0,
+          "received": 0.0,
           "transactionCount": 16,
-          "avgAmount": 49968.75
+          "avgAmount": 499.69
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "💰 Automatic Payment": {
       "summary": {
-        "totalSpent": 40100,
-        "totalReceived": 0,
+        "totalSpent": 401.0,
+        "totalReceived": 0.0,
         "transactionCount": 4,
-        "avgTransactionAmount": 10025,
-        "netAmount": -40100
+        "avgTransactionAmount": 100.25,
+        "netAmount": -401.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 40100,
-          "received": 0,
+          "spent": 401.0,
+          "received": 0.0,
           "transactionCount": 4,
-          "avgAmount": 10025
+          "avgAmount": 100.25
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "💵 Self-Transfer": {
       "summary": {
-        "totalSpent": 85100,
-        "totalReceived": 200,
+        "totalSpent": 851.0,
+        "totalReceived": 2.0,
         "transactionCount": 4,
-        "avgTransactionAmount": 21325,
-        "netAmount": -84900
+        "avgTransactionAmount": 213.25,
+        "netAmount": -849.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 200,
+          "spent": 0.0,
+          "received": 2.0,
           "transactionCount": 1,
-          "avgAmount": 200
+          "avgAmount": 2.0
         },
         "2025-10": {
-          "spent": 85100,
-          "received": 0,
+          "spent": 851.0,
+          "received": 0.0,
           "transactionCount": 3,
-          "avgAmount": 28366.67
+          "avgAmount": 283.67
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "🏦 Services": {
       "summary": {
-        "totalSpent": 39000,
-        "totalReceived": 0,
+        "totalSpent": 390.0,
+        "totalReceived": 0.0,
         "transactionCount": 2,
-        "avgTransactionAmount": 19500,
-        "netAmount": -39000
+        "avgTransactionAmount": 195.0,
+        "netAmount": -390.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 39000,
-          "received": 0,
+          "spent": 390.0,
+          "received": 0.0,
           "transactionCount": 2,
-          "avgAmount": 19500
+          "avgAmount": 195.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "ndrjsjnelakebbHqjqishsbsbsuh3h": {
       "summary": {
-        "totalSpent": 6000,
-        "totalReceived": 0,
+        "totalSpent": 60.0,
+        "totalReceived": 0.0,
         "transactionCount": 1,
-        "avgTransactionAmount": 6000,
-        "netAmount": -6000
+        "avgTransactionAmount": 60.0,
+        "netAmount": -60.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 6000,
-          "received": 0,
+          "spent": 60.0,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 6000
+          "avgAmount": 60.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "🏦 Financial": {
       "summary": {
-        "totalSpent": 200,
-        "totalReceived": 0,
+        "totalSpent": 2.0,
+        "totalReceived": 0.0,
         "transactionCount": 2,
-        "avgTransactionAmount": 100,
-        "netAmount": -200
+        "avgTransactionAmount": 1.0,
+        "netAmount": -2.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 200,
-          "received": 0,
+          "spent": 2.0,
+          "received": 0.0,
           "transactionCount": 2,
-          "avgAmount": 100
+          "avgAmount": 1.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "🚖 Taxi": {
       "summary": {
-        "totalSpent": 10000,
-        "totalReceived": 0,
+        "totalSpent": 100.0,
+        "totalReceived": 0.0,
         "transactionCount": 1,
-        "avgTransactionAmount": 10000,
-        "netAmount": -10000
+        "avgTransactionAmount": 100.0,
+        "netAmount": -100.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-10": {
-          "spent": 10000,
-          "received": 0,
+          "spent": 100.0,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 10000
+          "avgAmount": 100.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "🏥 Medical": {
       "summary": {
-        "totalSpent": 163500,
-        "totalReceived": 0,
+        "totalSpent": 1635.0,
+        "totalReceived": 0.0,
         "transactionCount": 3,
-        "avgTransactionAmount": 54500,
-        "netAmount": -163500
+        "avgTransactionAmount": 545.0,
+        "netAmount": -1635.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 163500,
-          "received": 0,
+          "spent": 1635.0,
+          "received": 0.0,
           "transactionCount": 3,
-          "avgAmount": 54500
+          "avgAmount": 545.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "🧾 Bill Payments": {
       "summary": {
-        "totalSpent": 4300,
-        "totalReceived": 0,
+        "totalSpent": 43.0,
+        "totalReceived": 0.0,
         "transactionCount": 1,
-        "avgTransactionAmount": 4300,
-        "netAmount": -4300
+        "avgTransactionAmount": 43.0,
+        "netAmount": -43.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 4300,
-          "received": 0,
+          "spent": 43.0,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 4300
+          "avgAmount": 43.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     },
     "📚 Education": {
       "summary": {
-        "totalSpent": 600,
-        "totalReceived": 0,
+        "totalSpent": 6.0,
+        "totalReceived": 0.0,
         "transactionCount": 1,
-        "avgTransactionAmount": 600,
-        "netAmount": -600
+        "avgTransactionAmount": 6.0,
+        "netAmount": -6.0
       },
       "monthlyBreakdown": {
         "2025-09": {
-          "spent": 600,
-          "received": 0,
+          "spent": 6.0,
+          "received": 0.0,
           "transactionCount": 1,
-          "avgAmount": 600
+          "avgAmount": 6.0
         },
         "2025-10": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         },
         "2025-11": {
-          "spent": 0,
-          "received": 0,
+          "spent": 0.0,
+          "received": 0.0,
           "transactionCount": 0,
-          "avgAmount": 0
+          "avgAmount": 0.0
         }
       }
     }
   },
   "overallSummary": {
-    "totalSpent": 14158213,
-    "totalReceived": 5144742,
-    "netAmount": -9013471,
+    "totalSpent": 141582.13,
+    "totalReceived": 51447.42,
+    "netAmount": -90134.71,
     "totalTransactionCount": 215,
     "uniqueTags": 21
   },
   "monthlySummary": {
     "2025-09": {
-      "totalSpent": 3643418,
-      "totalReceived": 600,
-      "netAmount": -3642818,
+      "totalSpent": 36434.18,
+      "totalReceived": 6.0,
+      "netAmount": -36428.18,
       "transactionCount": 85,
       "uniqueTags": 13
     },
     "2025-10": {
-      "totalSpent": 10537295,
-      "totalReceived": 1107142,
-      "netAmount": -9430153,
+      "totalSpent": 105372.95,
+      "totalReceived": 11071.42,
+      "netAmount": -94301.53,
       "transactionCount": 99,
       "uniqueTags": 16
     },
     "2025-11": {
-      "totalSpent": 1977500,
-      "totalReceived": 4037000,
-      "netAmount": 2059500,
+      "totalSpent": 19775.0,
+      "totalReceived": 40370.0,
+      "netAmount": 20595.0,
       "transactionCount": 31,
       "uniqueTags": 10
     }

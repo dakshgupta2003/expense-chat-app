@@ -41,15 +41,29 @@ class TagDataService:
         """
         query_lower = query.lower()
         
-        # Tag keywords
-        tag_keywords = ["tag", "category", "spent on", "received on", "spending on", "expenses on", "paid for"]
+        # Tag keywords (English + Hindi)
+        tag_keywords = [
+            # English
+            "tag", "category", "spent on", "received on", "spending on", "expenses on", "paid for",
+            # Hindi (Roman script)
+            "kharcha", "kharche", "kharch",  # expense/spending
+            "prapt", "mila", "aaya",  # received
+            "tag pr", "category me"  # on tag, in category
+        ]
         
-        # Common tag names (without emojis for matching)
+        # Common tag names (without emojis for matching) - English + Hindi
         tag_names = [
+            # English
             "food", "travel", "shopping", "groceries", "money transfer", "money received",
             "miscellaneous", "transfers", "self-transfer", "services", "medical", "taxi",
             "automatic payment", "financial", "bill payment", "education", "entertainment",
-            "transport", "healthcare"
+            "transport", "healthcare",
+            # Hindi (Roman script)
+            "khana", "khaane", "khane",  # food
+            "safar", "yatra",  # travel
+            "khareedari",  # shopping
+            "kirana", "sabzi",  # groceries
+            "transport", "sawari", "gaadi"  # transport
         ]
         
         # Check if query contains tag keywords or tag names
@@ -69,7 +83,31 @@ class TagDataService:
         data = self._load_tags_data()
         tags = data.get("tags", {})
         
-        # Try to match with actual tag names from JSON
+        # Hindi to English tag mapping (Roman script)
+        hindi_tag_mapping = {
+            "khana": "food",
+            "khaane": "food",
+            "khane": "food",
+            "safar": "travel",
+            "yatra": "travel",
+            "khareedari": "shopping",
+            "kirana": "groceries",
+            "sabzi": "groceries",
+            "sawari": "transport",
+            "gaadi": "transport",
+            "vehicle": "transport"
+        }
+        
+        # First, check if query contains Hindi words and map to English
+        for hindi_word, english_tag in hindi_tag_mapping.items():
+            if hindi_word in query_lower:
+                # Find the actual tag name with emoji in JSON
+                for tag_name in tags.keys():
+                    tag_name_clean = ''.join(c for c in tag_name if c.isalnum() or c.isspace()).lower().strip()
+                    if english_tag == tag_name_clean:
+                        return tag_name
+        
+        # Try to match with actual tag names from JSON (English)
         for tag_name in tags.keys():
             # Remove emoji for matching, keep full name for return
             tag_name_clean = ''.join(c for c in tag_name if c.isalnum() or c.isspace()).lower().strip()

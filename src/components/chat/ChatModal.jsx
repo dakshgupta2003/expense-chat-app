@@ -33,15 +33,32 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [totalReceived, setTotalReceived] = useState(0);
   const [chartLoading, setChartLoading] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState('november_2025'); // Default to current month
-  const messagesEndRef = useRef(null);
+  const lastBotMessageRef = useRef(null);
+  const messagesContainerRef = useRef(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  // Scroll to the start of the new bot message instead of bottom
+  const scrollToNewMessage = () => {
+    // If there's a last bot message ref, scroll to it
+    if (lastBotMessageRef.current) {
+      lastBotMessageRef.current.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'start' // Scroll to the start of the message
+      });
+    }
   };
 
+  // Only scroll when a new bot message is added (not on every message change)
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    const lastMessage = messages[messages.length - 1];
+    
+    // Only scroll if the last message is from the bot and we're not loading
+    if (lastMessage && lastMessage.sender === 'bot' && !isLoading) {
+      // Small delay to ensure the DOM has updated and ref is set
+      setTimeout(() => {
+        scrollToNewMessage();
+      }, 150);
+    }
+  }, [messages.length, isLoading]);
 
   // Fetch category spending when modal opens or month changes
   useEffect(() => {
@@ -133,28 +150,49 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
       }
       
       // 🔍 Detect general chart intents (Gold / Nifty50)
-      // BUT exclude if user specifically mentions "Paytm Gold" or "Paytm Money"
+      // Show charts for trend/price queries even if "Paytm Gold" or "Paytm Money" is mentioned
       const queryLower = queryText.toLowerCase();
       const isPaytmSpecific = queryLower.includes('paytm gold') || queryLower.includes('paytm money');
+      
+      // Check if query is asking for trends/price/charts (should show chart even for Paytm-specific)
+      const isTrendPriceQuery = queryLower.includes('trend') || 
+                                queryLower.includes('trends') || 
+                                queryLower.includes('price') || 
+                                queryLower.includes('rate') || 
+                                queryLower.includes('chart') ||
+                                queryLower.includes('performance') ||
+                                queryLower.includes('returns') ||
+                                queryLower.includes('benefits') ||
+                                queryLower.includes('benefit');
+      
+      // Check if it's a "how to" query (should NOT show chart, use backend steps)
+      const isHowToQuery = queryLower.includes('how to') || 
+                          queryLower.includes('how can i') || 
+                          queryLower.includes('how do i') ||
+                          queryLower.includes('steps to') ||
+                          queryLower.includes('way to');
+      
+      // Only skip charts for Paytm-specific "how to" queries, but show charts for trend/price queries
+      const shouldSkipChart = isPaytmSpecific && isHowToQuery && !isTrendPriceQuery;
       
       let isNifty50Intent = false;
       let isGoldIntent = false;
       let chartContextData = null;
       
-      if (!isPaytmSpecific) {
-        // Only detect chart intents for GENERAL gold/stock queries
+      if (!shouldSkipChart) {
+        // Detect chart intents for gold/stock queries (including Paytm Gold trends/price)
         isNifty50Intent = detectNifty50Intent(queryText);
         isGoldIntent = !isNifty50Intent && detectGoldIntent(queryText);
         
         if (isNifty50Intent) {
-          console.log('📈 Nifty 50 intent detected (general query)!');
+          console.log('📈 Nifty 50 intent detected!');
           chartContextData = getNifty50ContextMessage(queryText);
         } else if (isGoldIntent) {
-          console.log('🪙 Gold intent detected (general query)!');
+          console.log('🪙 Gold intent detected!');
           chartContextData = getGoldContextMessage(queryText);
         }
       } else {
-        console.log('🚫 Paytm-specific query detected - no charts, backend text only');
+        console.log('🚫 Paytm-specific "how to" query detected - no charts, backend text only');
       }
 
       // Call backend API (Python FastAPI + Azure OpenAI) with enhanced query
@@ -190,8 +228,12 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         visualization: response.visualization || null,
         followup_questions: response.followup_questions || [],
         // Add chart flags only for general queries (not Paytm-specific)
-        ...(isNifty50Intent && { showNifty50Chart: chartContextData.showChart, showSteps: chartContextData.showSteps }),
-        ...(isGoldIntent && { showGoldChart: chartContextData.showChart, showSteps: chartContextData.showSteps })
+        ...(isNifty50Intent && chartContextData && { showNifty50Chart: chartContextData.showChart, showSteps: chartContextData.showSteps }),
+        // For gold intent, always show chart unless it's explicitly a "how to" query
+        ...(isGoldIntent && chartContextData && { 
+          showGoldChart: chartContextData.showChart !== false, // Default to true if not explicitly false
+          showSteps: chartContextData.showSteps 
+        })
       };
       
       setMessages(prev => [...prev, botMessage]);
@@ -328,7 +370,11 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
             </div>
 
             {/* Messages Area */}
-            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide" style={{ overflowX: 'visible' }}>
+            <div 
+              ref={messagesContainerRef}
+              className="flex-1 overflow-y-auto p-4 scrollbar-hide" 
+              style={{ overflowX: 'visible' }}
+            >
               <div className="max-w-2xl mx-auto" style={{ position: 'relative', overflow: 'visible' }}>
                 {/* Donut Chart - Always visible at top */}
                 {!isLoading && (
@@ -392,13 +438,22 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                   </motion.div>
                 )}
                 
-                {messages.map((message) => (
-                  <ChatMessage 
-                    key={message.id} 
-                    message={message}
-                    onFollowUpClick={handleSendMessage}
-                  />
-                ))}
+                {messages.map((message, index) => {
+                  // Check if this is the last message and it's from the bot
+                  const isLastBotMessage = message.sender === 'bot' && index === messages.length - 1;
+                  
+                  return (
+                    <div 
+                      key={message.id}
+                      ref={isLastBotMessage ? lastBotMessageRef : null}
+                    >
+                      <ChatMessage 
+                        message={message}
+                        onFollowUpClick={handleSendMessage}
+                      />
+                    </div>
+                  );
+                })}
                 
                 {/* Loading indicator */}
                 {isLoading && (
@@ -430,8 +485,6 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                     </div>
                   </div>
                 )}
-                
-                <div ref={messagesEndRef} />
               </div>
             </div>
 

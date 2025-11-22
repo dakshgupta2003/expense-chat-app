@@ -15,6 +15,7 @@ const GOLD_KEYWORDS = [
   'gold price',
   'gold rate',
   'gold trend',
+  'gold trends',
   'paytm gold',
   'digital gold',
   'gold performance',
@@ -71,21 +72,41 @@ export const detectGoldIntent = (message) => {
     /how (is|are) gold/i,
     /gold (doing|performing|trending)/i,
     /show.*gold/i,
+    /show me.*gold/i,
+    /show.*gold.*trend/i,
     /gold.*price/i,
     /gold.*trend/i,
+    /gold.*trends/i,
     /gold.*chart/i,
     /(gold|jewellery|jewelry).*return/i,
     /invest.*gold/i,
     /gold.*investment/i,
     /gold.*invest/i,
-    /paytm gold/i
+    /benefits.*gold/i,
+    /gold.*benefits/i,
+    /paytm gold/i,
+    /paytm.*gold.*trend/i,
+    /paytm.*gold.*price/i,
+    /paytm.*gold.*rate/i
   ];
   
   const hasPattern = investmentPatterns.some(pattern => 
     pattern.test(lowerMessage)
   );
   
-  return hasKeyword || hasPattern;
+  // Also check if message contains both "show" and "gold" (for queries like "show me gold trends")
+  const hasShowAndGold = lowerMessage.includes('show') && lowerMessage.includes('gold');
+  
+  // Check if message contains "paytm gold" with trend/price keywords
+  const hasPaytmGoldWithTrend = lowerMessage.includes('paytm') && 
+                                 lowerMessage.includes('gold') && 
+                                 (lowerMessage.includes('trend') || 
+                                  lowerMessage.includes('price') || 
+                                  lowerMessage.includes('rate') ||
+                                  lowerMessage.includes('chart') ||
+                                  lowerMessage.includes('performance'));
+  
+  return hasKeyword || hasPattern || hasShowAndGold || hasPaytmGoldWithTrend;
 };
 
 /**
@@ -184,7 +205,15 @@ export const getGoldContextMessage = (userMessage) => {
     };
   }
   
-  if (lowerMessage.includes('trend') || lowerMessage.includes('chart')) {
+  if (lowerMessage.includes('trend') || lowerMessage.includes('trends') || lowerMessage.includes('chart')) {
+    // Check if it's Paytm Gold specific
+    if (lowerMessage.includes('paytm gold')) {
+      return {
+        message: "Here's the Paytm Gold price trend for the year 2025:",
+        showChart: true,
+        showSteps: false
+      };
+    }
     return {
       message: "Here's the Gold price trend for the year 2025:",
       showChart: true,
@@ -192,7 +221,33 @@ export const getGoldContextMessage = (userMessage) => {
     };
   }
   
-  // Default: show chart for general queries
+  // For benefits queries, also show chart
+  if (lowerMessage.includes('benefit') || lowerMessage.includes('benefits') || lowerMessage.includes('advantage') || lowerMessage.includes('advantages')) {
+    return {
+      message: "Here's how Gold has been performing as an investment in 2025:",
+      showChart: true,
+      showSteps: false
+    };
+  }
+  
+  // For price/rate queries with Paytm Gold
+  if ((lowerMessage.includes('price') || lowerMessage.includes('rate')) && lowerMessage.includes('paytm gold')) {
+    return {
+      message: "Here's the current Paytm Gold price trend for 2025:",
+      showChart: true,
+      showSteps: false
+    };
+  }
+  
+  // Default: show chart for general queries (including "show me gold" and "Paytm Gold" queries)
+  if (lowerMessage.includes('paytm gold')) {
+    return {
+      message: "Here's how Paytm Gold has been performing as an investment in 2025:",
+      showChart: true,
+      showSteps: false
+    };
+  }
+  
   return {
     message: "Here's how Gold has been performing as an investment in 2025:",
     showChart: true,

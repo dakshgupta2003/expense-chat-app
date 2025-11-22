@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="botGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="url(#botGradient)" filter="url(#glow)"/>
+  
+  <!-- Robot head -->
+  <rect x="25" y="30" width="50" height="40" rx="8" fill="white" opacity="0.95"/>
+  
+  <!-- Eyes -->
+  <circle cx="38" cy="45" r="5" fill="#3b82f6"/>
+  <circle cx="62" cy="45" r="5" fill="#3b82f6"/>
+  
+  <!-- Antenna -->
+  <line x1="50" y1="30" x2="50" y2="20" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="18" r="4" fill="#22d3ee"/>
+  
+  <!-- Mouth/smile -->
+  <path d="M 38 58 Q 50 63 62 58" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" fill="none"/>
+  
+  <!-- AI sparkles -->
+  <g opacity="0.9">
+    <path d="M 20 25 L 22 20 L 24 25 L 29 27 L 24 29 L 22 34 L 20 29 L 15 27 Z" fill="#22d3ee"/>
+    <path d="M 78 65 L 79.5 61 L 81 65 L 85 66.5 L 81 68 L 79.5 72 L 78 68 L 74 66.5 Z" fill="#fbbf24"/>
+    <path d="M 85 35 L 86 32 L 87 35 L 90 36 L 87 37 L 86 40 L 85 37 L 82 36 Z" fill="#22d3ee"/>
+  </g>
+</svg>
+

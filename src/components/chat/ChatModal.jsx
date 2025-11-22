@@ -132,18 +132,29 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         }
       }
       
-      // 🔍 Detect special chart intents (Nifty 50 / Gold)
-      const isNifty50Intent = detectNifty50Intent(queryText);
-      const isGoldIntent = !isNifty50Intent && detectGoldIntent(queryText);
+      // 🔍 Detect general chart intents (Gold / Nifty50)
+      // BUT exclude if user specifically mentions "Paytm Gold" or "Paytm Money"
+      const queryLower = queryText.toLowerCase();
+      const isPaytmSpecific = queryLower.includes('paytm gold') || queryLower.includes('paytm money');
       
+      let isNifty50Intent = false;
+      let isGoldIntent = false;
       let chartContextData = null;
       
-      if (isNifty50Intent) {
-        console.log('📈 Nifty 50 intent detected!');
-        chartContextData = getNifty50ContextMessage(queryText);
-      } else if (isGoldIntent) {
-        console.log('🪙 Gold intent detected!');
-        chartContextData = getGoldContextMessage(queryText);
+      if (!isPaytmSpecific) {
+        // Only detect chart intents for GENERAL gold/stock queries
+        isNifty50Intent = detectNifty50Intent(queryText);
+        isGoldIntent = !isNifty50Intent && detectGoldIntent(queryText);
+        
+        if (isNifty50Intent) {
+          console.log('📈 Nifty 50 intent detected (general query)!');
+          chartContextData = getNifty50ContextMessage(queryText);
+        } else if (isGoldIntent) {
+          console.log('🪙 Gold intent detected (general query)!');
+          chartContextData = getGoldContextMessage(queryText);
+        }
+      } else {
+        console.log('🚫 Paytm-specific query detected - no charts, backend text only');
       }
 
       // Call backend API (Python FastAPI + Azure OpenAI) with enhanced query
@@ -161,10 +172,10 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
       // Determine message text based on intent
       let responseText;
       if (chartContextData) {
-        // Use frontend chart message for Gold/Nifty50
+        // Use frontend chart message for Gold/Nifty50 (general queries only)
         responseText = chartContextData.message;
       } else {
-        // Use backend response for other queries
+        // Use backend response for other queries (including Paytm-specific)
         responseText = response.text || response;
         if (response.is_quick_response) {
           responseText = `**Answer**\n\n**Q: ${displayText}**\n\n${responseText}`;
@@ -178,7 +189,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         visualization: response.visualization || null,
         followup_questions: response.followup_questions || [],
-        // Add chart flags if Gold/Nifty50 detected
+        // Add chart flags only for general queries (not Paytm-specific)
         ...(isNifty50Intent && { showNifty50Chart: chartContextData.showChart, showSteps: chartContextData.showSteps }),
         ...(isGoldIntent && { showGoldChart: chartContextData.showChart, showSteps: chartContextData.showSteps })
       };
@@ -225,7 +236,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed inset-x-0 bottom-0 top-20 bg-white rounded-t-3xl shadow-2xl z-50 flex flex-col max-w-2xl mx-auto"
           >
-            <div className="bg-blue-50 text-gray-800 px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
+            <div className="bg-blue-100 text-gray-800 px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
               <div className="flex items-center gap-1">
                 <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0">
                   <svg 

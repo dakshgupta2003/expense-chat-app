@@ -241,21 +241,33 @@ const MultiTagTrendChart = ({ data }) => {
             </p>
             
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-3 rounded-lg border border-blue-200">
+              {/* Paytm Money - Clickable */}
+              <a 
+                href="https://www.paytmmoney.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block bg-gradient-to-br from-blue-50 to-blue-100 p-3 rounded-lg border border-blue-200 cursor-pointer hover:shadow-lg hover:scale-105 hover:border-blue-400 transition-all duration-200"
+              >
                 <div className="text-xs font-semibold text-blue-900 mb-1">💼 Paytm Money</div>
                 <div className="text-lg font-bold text-blue-700">
                   ₹{data.investment_suggestion.investment_split.paytm_money.toLocaleString('en-IN')}
                 </div>
                 <div className="text-xs text-blue-600 mt-1">60% allocation</div>
-              </div>
+              </a>
               
-              <div className="bg-gradient-to-br from-yellow-50 to-yellow-100 p-3 rounded-lg border border-yellow-200">
+              {/* Paytm Gold - Clickable */}
+              <a 
+                href="https://paytm.com/digitalgold" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block bg-gradient-to-br from-yellow-50 to-yellow-100 p-3 rounded-lg border border-yellow-200 cursor-pointer hover:shadow-lg hover:scale-105 hover:border-yellow-400 transition-all duration-200"
+              >
                 <div className="text-xs font-semibold text-yellow-900 mb-1">🥇 Paytm Gold</div>
                 <div className="text-lg font-bold text-yellow-700">
                   ₹{data.investment_suggestion.investment_split.paytm_gold.toLocaleString('en-IN')}
                 </div>
                 <div className="text-xs text-yellow-600 mt-1">40% allocation</div>
-              </div>
+              </a>
             </div>
             
             <div className="mt-3 p-2 bg-gradient-to-r from-purple-50 to-pink-50 rounded border border-purple-200">

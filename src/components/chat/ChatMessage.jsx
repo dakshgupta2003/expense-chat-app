@@ -18,7 +18,7 @@ const ChatMessage = ({ message, onFollowUpClick }) => {
   const isBot = message.sender === 'bot';
   const [showCharts, setShowCharts] = useState(true);
   const [showTagChart, setShowTagChart] = useState(false);
-  const [showSpendingAnalysisChart, setShowSpendingAnalysisChart] = useState(false);
+  const [showSpendingAnalysisChart, setShowSpendingAnalysisChart] = useState(true);
   
   // LOG MESSAGE TEXT BEFORE PARSING
   if (isBot) {
@@ -224,7 +224,7 @@ const ChatMessage = ({ message, onFollowUpClick }) => {
                 </div>
               )}
 
-              {/* Multi-tag spending analysis: Text view (default) */}
+              {/* Multi-tag spending analysis: Text view */}
               {hasMultiTagChart && !showSpendingAnalysisChart && (
                 <div className="px-4 py-3 rounded-2xl bg-gray-100 rounded-tl-none">
                   <div className="text-sm leading-relaxed whitespace-pre-wrap">
@@ -238,7 +238,7 @@ const ChatMessage = ({ message, onFollowUpClick }) => {
                 </div>
               )}
 
-              {/* Multi-tag spending analysis: Chart view */}
+              {/* Multi-tag spending analysis: Chart view (default) */}
               {hasMultiTagChart && showSpendingAnalysisChart && (
                 <div className="px-4 pb-4">
                   <MultiTagTrendChart data={message.visualization} />
@@ -270,14 +270,14 @@ const ChatMessage = ({ message, onFollowUpClick }) => {
           )}
         </div>
         
-        {/* Render gold chart if flag is present */}
+        {/* Render gold chart for general gold queries (not "Paytm Gold" specific) */}
         {isBot && message.showGoldChart && (
           <div className="mt-3" style={{ overflow: 'visible' }}>
             <GoldPriceChart />
           </div>
         )}
 
-        {/* Render Nifty 50 chart if flag is present */}
+        {/* Render Nifty 50 chart for general investment queries (not "Paytm Money" specific) */}
         {isBot && message.showNifty50Chart && (
           <div className="mt-3" style={{ overflow: 'visible' }}>
             <Nifty50Chart />

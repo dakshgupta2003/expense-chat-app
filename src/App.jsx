@@ -115,7 +115,7 @@ function App() {
             {/* Spent Analyser Chatbot - Branded */}
             <button 
               onClick={() => setIsChatOpen(true)}
-              className="group flex items-center gap-1.5 px-2.5 py-2 bg-blue-50 hover:bg-blue-100 active:bg-blue-150 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] relative overflow-hidden border border-blue-100/50"
+              className="group flex items-center gap-1.5 px-2.5 py-2 bg-blue-100 hover:bg-blue-100 active:bg-blue-150 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md active:scale-[0.98] relative overflow-hidden border border-blue-100/50"
               aria-label="Chat with Spent Analyser"
               title="Chat with Spent Analyser - Your AI Financial Assistant"
             >

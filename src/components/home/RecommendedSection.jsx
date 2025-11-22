@@ -8,7 +8,7 @@ const recommendations = [
   },
   {
     id: 2,
-    title: 'Pay ₹0* Brokerage',
+    title: 'Pay ₹0 Brokerage',
     subtitle: 'With Paytm Money',
     emoji: '🔺',
     bgColor: 'bg-blue-50',

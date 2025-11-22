@@ -33,32 +33,30 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
   const [totalReceived, setTotalReceived] = useState(0);
   const [chartLoading, setChartLoading] = useState(true);
   const [selectedMonth, setSelectedMonth] = useState('november_2025'); // Default to current month
-  const lastBotMessageRef = useRef(null);
+  const lastMessageRef = useRef(null);
   const messagesContainerRef = useRef(null);
 
-  // Scroll to the start of the new bot message instead of bottom
-  const scrollToNewMessage = () => {
-    // If there's a last bot message ref, scroll to it
-    if (lastBotMessageRef.current) {
-      lastBotMessageRef.current.scrollIntoView({ 
+  // Scroll to show the last message (user or bot)
+  const scrollToLastMessage = () => {
+    if (lastMessageRef.current) {
+      lastMessageRef.current.scrollIntoView({ 
         behavior: 'smooth', 
         block: 'start' // Scroll to the start of the message
       });
     }
   };
 
-  // Only scroll when a new bot message is added (not on every message change)
+  // Scroll whenever a new message is added (user or bot)
   useEffect(() => {
     const lastMessage = messages[messages.length - 1];
     
-    // Only scroll if the last message is from the bot and we're not loading
-    if (lastMessage && lastMessage.sender === 'bot' && !isLoading) {
+    if (lastMessage) {
       // Small delay to ensure the DOM has updated and ref is set
       setTimeout(() => {
-        scrollToNewMessage();
+        scrollToLastMessage();
       }, 150);
     }
-  }, [messages.length, isLoading]);
+  }, [messages.length]);
 
   // Fetch category spending when modal opens or month changes
   useEffect(() => {
@@ -439,13 +437,13 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                 )}
                 
                 {messages.map((message, index) => {
-                  // Check if this is the last message and it's from the bot
-                  const isLastBotMessage = message.sender === 'bot' && index === messages.length - 1;
+                  // Check if this is the last message (user or bot)
+                  const isLastMessage = index === messages.length - 1;
                   
                   return (
                     <div 
                       key={message.id}
-                      ref={isLastBotMessage ? lastBotMessageRef : null}
+                      ref={isLastMessage ? lastMessageRef : null}
                     >
                       <ChatMessage 
                         message={message}

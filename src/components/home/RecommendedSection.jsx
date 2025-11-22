@@ -24,7 +24,7 @@ const recommendations = [
     id: 4,
     title: 'Mutual Funds',
     subtitle: 'Start SIP with ₹100',
-    emoji: '📈',
+    emoji: '↗️',
     bgColor: 'bg-purple-50',
   },
   {

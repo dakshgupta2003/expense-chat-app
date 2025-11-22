@@ -39,14 +39,14 @@ const QuickQuestions = ({ onQuestionClick }) => {
   };
 
   return (
-    <div className="px-4 py-3 bg-white border-t border-gray-200">
-      <p className="text-xs font-semibold text-gray-700 mb-3">Quick questions:</p>
-      <div className="flex gap-2">
+    <div className="px-4 py-2 bg-white border-t border-gray-200">
+      <p className="text-xs font-semibold text-gray-700 mb-2">Quick questions:</p>
+      <div className="flex gap-1.5">
         {quickQuestions.map((question) => (
           <button
             key={question.id}
             onClick={() => handleClick(question)}
-            className={`flex-1 px-3 py-2.5 rounded-lg text-xs font-medium transition-all text-left ${
+            className={`flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-left ${
               activeQuestion === question.id
                 ? 'bg-blue-600 text-white shadow-md'
                 : 'bg-white text-blue-700 border-2 border-blue-600 hover:bg-blue-50'

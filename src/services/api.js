@@ -240,12 +240,14 @@ export const sendChatQuery = async (query, userId = '14869243', conversationId =
     // Debug logging
     console.log('API Response:', data);
     console.log('Visualization in response:', data.visualization);
+    console.log('Follow-up questions:', data.followup_questions);
     
-    // Return full response including visualization data
+    // Return full response including visualization data and followup questions
     return {
       text: data.response || 'Sorry, I could not process your query.',
       visualization: data.visualization || null,
-      is_quick_response: data.is_quick_response || false
+      is_quick_response: data.is_quick_response || false,
+      followup_questions: data.followup_questions || []
     };
   } catch (error) {
     console.error('Error sending chat query:', error);

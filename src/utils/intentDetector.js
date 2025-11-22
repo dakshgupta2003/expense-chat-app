@@ -182,10 +182,10 @@ export const getLocalResponse = (intent, message = '') => {
     [INTENT.HELP]: [
       `I can help you understand your spending! Try asking:
       
-📊 "Show me my transactions this month"
+"Show me my transactions this month"
 💰 "How much did I spend on food?"
 🔍 "Show my recent expenses"
-📈 "What are my top spending categories?"
+"What are my top spending categories?"
 
 Just ask naturally, and I'll find the data you need!`,
     ],

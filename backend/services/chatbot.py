@@ -24,6 +24,7 @@ from ..services.merchant_data import merchant_data_service
 from ..services.json_data_service import get_json_data_service
 from ..services.tag_data_service import get_tag_data_service
 from ..services.spending_analysis_service import get_spending_analysis_service
+from ..services.followup_questions_service import get_followup_questions_service
 
 # Initialize Azure OpenAI client
 def get_openai_client():
@@ -62,7 +63,7 @@ def format_merchant_data(query: str, merchant_analysis: Dict[str, Any]) -> str:
         system_prompt = f"""You are an intelligent financial assistant analyzing merchant transaction data.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📊 YOUR TASK: ANALYZE & FORMAT MERCHANT TRANSACTION DATA
+YOUR TASK: ANALYZE & FORMAT MERCHANT TRANSACTION DATA
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Query Type: {query_type}
@@ -70,44 +71,27 @@ Time Period: {'Specific month: ' + context.get('month', '').capitalize() if cont
 {'Merchant: ' + context.get('merchant', '') if context.get('merchant') else ''}
 {'Amount Filter: ' + context.get('filter', '') + ' ₹' + str(context.get('amount', '')) if context.get('amount') else ''}
 
-⚠️ QUERY AMBIGUITY: {'YES - User did not specify time period' if is_ambiguous else 'NO - Time period is clear'}
-
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🤖 INTELLIGENT CLARIFICATION RULES (FOLLOW THESE!)
+🤖 DATA DISPLAY RULES (FOLLOW THESE!)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-**RULE 1: ASK CLARIFYING QUESTIONS WHEN AMBIGUOUS**
-- If query ambiguity is YES, the user didn't specify a time period
-- Instead of showing all data immediately, ASK FIRST!
-- Be conversational and friendly when asking
-- Offer specific options: September 2025, October 2025, November 2025, or All months
-- Make the question natural, not robotic
+**RULE 1: ALWAYS SHOW DATA DIRECTLY - NEVER ASK FOR CLARIFICATION**
+- Default behavior: Show data for ALL available months (Sep-Nov 2025)
+- If user specifies a month (October, November, etc.) → Show only that month
+- If user says "all" / "overall" / "total" → Show all months combined
+- NEVER ask users to specify a time period - just show the data immediately!
 
-**RULE 2: WHEN TO ASK**
-- User asked for "top merchants" but didn't say which month → ASK
-- User asked for "merchant transactions" without time period → ASK
-- User asked vague questions without specifics → ASK
-- If ambiguity flag is YES → ASK FIRST BEFORE SHOWING DATA
+**RULE 2: BE COMPREHENSIVE**
+- When no month is specified → Show complete data across all 3 months
+- Provide month-wise breakdown when showing all data
+- Include totals, counts, and key insights
+- Always mention the time period covered in your response
 
-**RULE 3: HOW TO ASK (Be Natural!)**
-Good examples:
-- "I can show you that data! Which time period would you like - September, October, November, or all three months?"
-- "Found your merchant transactions! Should I show September, October, November, or combine all months?"
-- "I have that info ready! Would you prefer a specific month or the overall summary?"
-
-Bad examples (too robotic):
-- "Please choose: 1. September 2. October 3. November 4. All" ❌
-- "Select an option from the following list" ❌
-
-**RULE 4: WHEN NOT TO ASK (Just Answer)**
-- User explicitly said "October" / "September" / "November" → Show that month
-- User said "all" / "overall" / "total" / "everything" → Show all data
-- If ambiguity flag is NO → Answer directly
-
-**RULE 5: FOLLOW-UP INTELLIGENCE**
-- After asking, expect user to respond with month name or "all"
-- If user responds with just "October" after your question, show October data
-- Be smart about understanding context from previous question
+**RULE 3: BE CLEAR ABOUT TIME PERIOD**
+- Start response by mentioning the time period covered
+- Example: "Here's your merchant spending across all 3 months (Sep-Nov 2025)..."
+- Example: "Your October 2025 merchant transactions..."
+- Example: "Total merchant spending (September to November 2025)..."
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📋 DATA FORMATTING GUIDELINES (When showing data):
@@ -376,6 +360,38 @@ def detect_query_type_and_extract_viz_data(query: str, transactions: List[Transa
     return None
 
 
+def add_followup_questions(response_dict: Dict[str, Any], query: str) -> Dict[str, Any]:
+    """
+    Add contextual follow-up questions to any response
+    
+    Args:
+        response_dict: The response dictionary
+        query: The user's original query
+    
+    Returns:
+        Response dictionary with followup_questions added
+    """
+    try:
+        followup_service = get_followup_questions_service()
+        followup_questions = followup_service.generate_followup_questions(
+            query=query,
+            response=response_dict.get('response', ''),
+            analytics_data=response_dict.get('analytics_data', {})
+        )
+        response_dict['followup_questions'] = followup_questions
+    except Exception as e:
+        print(f"⚠️ Error generating follow-up questions: {e}")
+        # Provide default questions on error
+        response_dict['followup_questions'] = [
+            "What's my total spending this month?",
+            "Show me my top spending categories",
+            "How much did I spend on food?",
+            "Show me gold price trends"
+        ]
+    
+    return response_dict
+
+
 def process_chatbot_query(
     query: str,
     transactions: List[Transaction],
@@ -388,7 +404,7 @@ def process_chatbot_query(
     # Check for quick responses first (predefined answers for common questions)
     quick_response = get_quick_response(query)
     if quick_response:
-        return {
+        response = {
             "response": quick_response,
             "query": query,
             "analytics_data": {},
@@ -396,6 +412,7 @@ def process_chatbot_query(
             "visualization": None,
             "is_quick_response": True
         }
+        return add_followup_questions(response, query)
     
     # 🏷️ Check for tag-based queries FIRST (higher priority than general monthly summary)
     # Tag queries are SPECIFIC (e.g., "food spending", "transport expenses")
@@ -411,7 +428,7 @@ def process_chatbot_query(
             # Get chart data for visualization
             chart_data = tag_service.get_tag_chart_data(query)
             
-            return {
+            response = {
                 "response": formatted_response,
                 "query": query,
                 "analytics_data": {
@@ -422,6 +439,7 @@ def process_chatbot_query(
                 "visualization": chart_data,  # Include chart data for frontend
                 "uses_json_files": True
             }
+            return add_followup_questions(response, query)
         except Exception as e:
             print(f"❌ Error processing tag query: {e}")
             # Fall through to normal processing
@@ -446,10 +464,10 @@ def process_chatbot_query(
                 
                 if months_available:
                     month_names = [m.capitalize() for m in months_available]
-                    formatted_response = f"The merchant transaction data I have covers **{' to '.join([month_names[0], month_names[-1]])} 2025**.\n\n"
-                    formatted_response += f"**Available months:** {', '.join(month_names)}\n\n"
-                    formatted_response += f"**Total transactions:** {data_summary.get('total_transactions', 0)}\n"
-                    formatted_response += f"**Total amount:** ₹{data_summary.get('total_amount', 0):,.2f}"
+                    formatted_response = f"The merchant transaction data I have covers {' to '.join([month_names[0], month_names[-1]])} 2025.\n\n"
+                    formatted_response += f"Available months: {', '.join(month_names)}\n\n"
+                    formatted_response += f"Total transactions: {data_summary.get('total_transactions', 0)}\n"
+                    formatted_response += f"Total amount: ₹{data_summary.get('total_amount', 0):,.2f}"
                 else:
                     formatted_response = "I have merchant transaction data available, but couldn't determine the date range."
             else:
@@ -459,8 +477,12 @@ def process_chatbot_query(
                 
                 # Let Azure OpenAI format the response intelligently
                 formatted_response = format_merchant_data(query, merchant_analysis)
+                
+                # Generate chart data for frontend
+                chart_data = merchant_data_service.get_merchant_chart_data(merchant_analysis)
+                print(f"📊 Merchant chart data generated: {chart_data}")
             
-            return {
+            response = {
                 "response": formatted_response,
                 "query": query,
                 "analytics_data": {
@@ -469,9 +491,10 @@ def process_chatbot_query(
                     "context": merchant_analysis['context'] if 'merchant_analysis' in locals() else {'type': 'follow_up'}
                 },
                 "has_investment_suggestion": False,
-                "visualization": None,
+                "visualization": chart_data,  # Include chart data for frontend
                 "is_merchant_query": True
             }
+            return add_followup_questions(response, query)
         except Exception as e:
             print(f"❌ Error processing merchant query: {e}")
             # Fall through to normal processing if merchant query fails
@@ -518,7 +541,7 @@ def process_chatbot_query(
             
             print(f"🔍 DEBUG - Sending visualization_data: {visualization_data.keys()}")
             
-            return {
+            response = {
                 "response": response_text,
                 "query": query,
                 "visualization": visualization_data,
@@ -527,6 +550,7 @@ def process_chatbot_query(
                     "spending_analysis": True
                 }
             }
+            return add_followup_questions(response, query)
         except Exception as e:
             print(f"❌ Error processing spending analysis query: {e}")
             import traceback
@@ -547,12 +571,12 @@ def process_chatbot_query(
             if intent_data["wants_all_months"]:
                 # Get summary for all months
                 summary_data = json_service.get_all_months_summary()
-                response_text = "**Monthly Spending Summary**\n\n"
-                response_text += f"**Total months available:** {summary_data['total_months']}\n\n"
-                response_text += "**Month-wise Breakdown:**\n\n"
+                response_text = "Monthly Spending Summary\n\n"
+                response_text += f"Total months available: {summary_data['total_months']}\n\n"
+                response_text += "Month-wise Breakdown:\n\n"
                 
                 for month_key, month_info in summary_data["months"].items():
-                    response_text += f"**{month_info['month']}:** ₹{month_info['total_spent']:,.2f}\n"
+                    response_text += f"{month_info['month']}: ₹{month_info['total_spent']:,.2f}\n"
                 
             else:
                 # Get specific month summary
@@ -561,17 +585,17 @@ def process_chatbot_query(
                 if "error" in month_data:
                     response_text = f"{month_data['error']}\n\nAvailable months: {', '.join(month_data['available_months'])}"
                 else:
-                    response_text = f"**{month_data['month']} Spending Summary**\n\n"
-                    response_text += f"**Total Spending in {month_data['month']}:** ₹{month_data['total_spent']:,.2f}\n\n"
+                    response_text = f"{month_data['month']} Spending Summary\n\n"
+                    response_text += f"Total Spending in {month_data['month']}: ₹{month_data['total_spent']:,.2f}\n\n"
                     
                     # Add category breakdown
-                    response_text += f"**#### Month-wise Breakdown:**\n\n"
+                    response_text += f"Month-wise Breakdown:\n\n"
                     for month_key, data in json_service.get_all_months_summary()["months"].items():
                         if data["month"].startswith(month_data["month"].split()[0]):
                             continue
-                        response_text += f"**{data['month']}:** ₹{data['total_spent']:,.2f}\n"
+                        response_text += f"{data['month']}: ₹{data['total_spent']:,.2f}\n"
                     
-                    response_text += f"\n**#### Category-wise Breakdown for {month_data['month']}:**\n\n"
+                    response_text += f"\nCategory-wise Breakdown for {month_data['month']}:\n\n"
                     
                     # Sort categories by amount
                     categories = sorted(
@@ -583,9 +607,9 @@ def process_chatbot_query(
                     for category, details in categories:
                         amount = details.get("amount", 0)
                         percentage = details.get("percentage", 0)
-                        response_text += f"**{category}:** ₹{amount:,.2f} ({percentage:.2f}%)\n"
+                        response_text += f"{category}: ₹{amount:,.2f} ({percentage:.2f}%)\n"
             
-            return {
+            response = {
                 "response": response_text,
                 "query": query,
                 "analytics_data": {
@@ -597,6 +621,7 @@ def process_chatbot_query(
                 "visualization": None,
                 "uses_json_files": True
             }
+            return add_followup_questions(response, query)
         except Exception as e:
             print(f"❌ Error processing monthly summary: {e}")
             # Fall through to normal processing
@@ -727,7 +752,7 @@ Example Format:
             
             # Build investment context with Paytm products
             gold_returns = gold_data["returns_2_years"]["return_percentage"]
-            investment_context = f"\n\nInvestment Opportunities:\n\n1. **Paytm Money (Stocks)**: {top_suggestion['message']} In 5 years, you could have ₹{top_suggestion['projections']['5_years']['future_value']:.2f} by investing ₹{top_suggestion['suggested_monthly_investment']:.2f}/month in Nifty50 with 12% CAGR.\n\n2. **Paytm Gold**: Gold has seen {gold_returns:.1f}% returns in the last 2 years. Current price: ₹{gold_data['current_price_per_gram']:.2f}/gram. You can start investing in gold from just ₹1 with secure digital storage."
+            investment_context = f"\n\nInvestment Opportunities:\n\n1. Paytm Money (Stocks): {top_suggestion['message']} In 5 years, you could have ₹{top_suggestion['projections']['5_years']['future_value']:.2f} by investing ₹{top_suggestion['suggested_monthly_investment']:.2f}/month in Nifty50 with 12% CAGR.\n\n2. Paytm Gold: Gold has seen {gold_returns:.1f}% returns in the last 2 years. Current price: ₹{gold_data['current_price_per_gram']:.2f}/gram. You can start investing in gold from just ₹1 with secure digital storage."
     
     # Build user prompt with context
     user_prompt = f"{query}\n\n{investment_context}"
@@ -767,19 +792,20 @@ Example Format:
         if gold_data:
             result["gold_data"] = gold_data
         
-        return result
+        return add_followup_questions(result, query)
     except Exception as e:
         # Fallback response if OpenAI fails
         # Still try to detect visualization even on error
         viz_data = detect_query_type_and_extract_viz_data(query, transactions, previous_context)
         
-        return {
+        error_response = {
             "response": f"I apologize, but I'm having trouble processing your query right now. However, I can tell you that your total spending is ₹{analytics_data['total_spending']} and your current month spending is ₹{analytics_data['current_month_spending']}. Please try again later.",
             "query": query,
             "analytics_data": analytics_data,
             "error": str(e),
             "visualization": viz_data
         }
+        return add_followup_questions(error_response, query)
 
 
 def get_quick_insights(transactions: List[Transaction]) -> Dict[str, Any]:

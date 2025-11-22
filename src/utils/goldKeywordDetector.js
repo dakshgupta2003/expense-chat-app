@@ -186,7 +186,7 @@ export const getGoldContextMessage = (userMessage) => {
   
   if (lowerMessage.includes('trend') || lowerMessage.includes('chart')) {
     return {
-      message: "📈 Here's the Gold price trend for the year 2025:",
+      message: "Here's the Gold price trend for the year 2025:",
       showChart: true,
       showSteps: false
     };
@@ -194,7 +194,7 @@ export const getGoldContextMessage = (userMessage) => {
   
   // Default: show chart for general queries
   return {
-    message: "📊 Here's how Gold has been performing as an investment in 2025:",
+    message: "Here's how Gold has been performing as an investment in 2025:",
     showChart: true,
     showSteps: false
   };

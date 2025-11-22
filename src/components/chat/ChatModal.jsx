@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage';
 import ChatInput from './ChatInput';
-import QuickQuestions from './QuickQuestions';
 import SpendingDonutChart from './SpendingDonutChart';
 import { sendChatQuery } from '../../services/api';
 import { loadCurrentMonthSpending } from '../../utils/monthlyDataLoader';
@@ -51,31 +50,6 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
     }
   }, [isOpen, selectedMonth]);
 
-  // Listen for SIP instruction events from QuickQuestions
-  useEffect(() => {
-    const handleSIPInstructions = (event) => {
-      const { title, instructions } = event.detail;
-      
-      // Format instructions as a bot message using existing backend content
-      const formattedText = `**${title}**\n\n${instructions.content}`;
-      
-      const botMessage = {
-        id: Date.now() + 1,
-        sender: 'bot',
-        text: formattedText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        showSIPInstructions: true
-      };
-      
-      setMessages(prev => [...prev, botMessage]);
-    };
-    
-    window.addEventListener('showSIPInstructions', handleSIPInstructions);
-    
-    return () => {
-      window.removeEventListener('showSIPInstructions', handleSIPInstructions);
-    };
-  }, []);
 
   const loadCategorySpending = async () => {
     try {
@@ -158,59 +132,43 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         }
       }
       
-      // 🔍 Check for Nifty 50 / Paytm Money intent FIRST (more specific)
-      if (detectNifty50Intent(queryText)) {
+      // 🔍 Detect special chart intents (Nifty 50 / Gold)
+      const isNifty50Intent = detectNifty50Intent(queryText);
+      const isGoldIntent = !isNifty50Intent && detectGoldIntent(queryText);
+      
+      let chartContextData = null;
+      
+      if (isNifty50Intent) {
         console.log('📈 Nifty 50 intent detected!');
-        
-        // Generate contextual message based on user's query
-        const contextData = getNifty50ContextMessage(queryText);
-        
-        const botMessage = {
-          id: Date.now() + 1,
-          sender: 'bot',
-          text: contextData.message,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          showNifty50Chart: contextData.showChart, // Only show chart if not asking for steps
-          showSteps: contextData.showSteps
-        };
-        
-        setMessages(prev => [...prev, botMessage]);
-        setIsLoading(false);
-        return; // Don't call backend API for Nifty 50 queries
-      }
-
-      // 🔍 Check for gold intent (only if Nifty 50 not detected)
-      if (detectGoldIntent(queryText)) {
+        chartContextData = getNifty50ContextMessage(queryText);
+      } else if (isGoldIntent) {
         console.log('🪙 Gold intent detected!');
-        
-        // Generate contextual message based on user's query
-        const contextData = getGoldContextMessage(queryText);
-        
-        const botMessage = {
-          id: Date.now() + 1,
-          sender: 'bot',
-          text: contextData.message,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          showGoldChart: contextData.showChart, // Only show chart if not asking for steps
-          showSteps: contextData.showSteps
-        };
-        
-        setMessages(prev => [...prev, botMessage]);
-        setIsLoading(false);
-        return; // Don't call backend API for gold queries
+        chartContextData = getGoldContextMessage(queryText);
       }
 
       // Call backend API (Python FastAPI + Azure OpenAI) with enhanced query
       const response = await sendChatQuery(queryText, userId);
       
-      // Debug logging
-      console.log('Chatbot response:', response);
-      console.log('Visualization data:', response.visualization);
+      // 📊 LOG AI RESPONSE BEFORE CHART PREPARATION
+      console.log('═══════════════════════════════════════════════════════════');
+      console.log('🤖 AI RESPONSE TEXT (before chart processing):');
+      console.log('═══════════════════════════════════════════════════════════');
+      console.log(response.text || response);
+      console.log('═══════════════════════════════════════════════════════════');
+      console.log('📊 Visualization data:', response.visualization);
+      console.log('═══════════════════════════════════════════════════════════');
       
-      // Format quick response with "Answer" label
-      let responseText = response.text || response;
-      if (response.is_quick_response) {
-        responseText = `**Answer**\n\n**Q: ${displayText}**\n\n${responseText}`;
+      // Determine message text based on intent
+      let responseText;
+      if (chartContextData) {
+        // Use frontend chart message for Gold/Nifty50
+        responseText = chartContextData.message;
+      } else {
+        // Use backend response for other queries
+        responseText = response.text || response;
+        if (response.is_quick_response) {
+          responseText = `**Answer**\n\n**Q: ${displayText}**\n\n${responseText}`;
+        }
       }
       
       const botMessage = {
@@ -218,7 +176,11 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
         sender: 'bot',
         text: responseText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        visualization: response.visualization || null
+        visualization: response.visualization || null,
+        followup_questions: response.followup_questions || [],
+        // Add chart flags if Gold/Nifty50 detected
+        ...(isNifty50Intent && { showNifty50Chart: chartContextData.showChart, showSteps: chartContextData.showSteps }),
+        ...(isGoldIntent && { showGoldChart: chartContextData.showChart, showSteps: chartContextData.showSteps })
       };
       
       setMessages(prev => [...prev, botMessage]);
@@ -265,10 +227,10 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
           >
             <div className="bg-blue-50 text-gray-800 px-6 py-3 rounded-t-3xl flex items-center justify-between shadow-lg">
               <div className="flex items-center gap-1">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0">
+                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0">
                   <svg 
-                    width="28" 
-                    height="28" 
+                    width="36" 
+                    height="36" 
                     viewBox="0 0 24 24" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg"
@@ -292,7 +254,7 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                     <text 
                       x="12" 
                       y="16.5" 
-                      fontSize="13" 
+                      fontSize="15" 
                       fontWeight="800" 
                       fill="url(#modalLogoGradient)" 
                       textAnchor="middle"
@@ -332,17 +294,17 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                   <h2 className="text-lg font-bold">
                     Aura.AI
                   </h2>
-                  <p className="text-xs text-gray-600">Your Spent Analyser</p>
+                  <p className="text-xs text-gray-600">Your Spends Analyser</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-4">
-                {/* Paytm Loves AI Logo - Balanced Size */}
+                {/* Paytm Loves AI Logo - Same size as Aura.AI */}
                 <img 
                   src="/paytm-ai-logo.png" 
                   alt="Paytm ❤️ AI" 
                   className="w-auto"
-                  style={{ height: '50px' }}
+                  style={{ height: '64px' }}
                 />
                 
                 <button
@@ -420,7 +382,11 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
                 )}
                 
                 {messages.map((message) => (
-                  <ChatMessage key={message.id} message={message} />
+                  <ChatMessage 
+                    key={message.id} 
+                    message={message}
+                    onFollowUpClick={handleSendMessage}
+                  />
                 ))}
                 
                 {/* Loading indicator */}
@@ -458,15 +424,6 @@ const ChatModal = ({ isOpen, onClose, userId = '14869243' }) => {
               </div>
             </div>
 
-            {/* Quick Questions - Only show when gold chart or spending analysis chart is visible in recent messages */}
-            {(() => {
-              // Check if any of the last 3 messages has a gold chart or spending analysis chart
-              const recentMessages = messages.slice(-3);
-              return recentMessages.some(msg => 
-                msg.showGoldChart || 
-                (msg.visualization && msg.visualization.type === 'multi_tag_trend_chart')
-              );
-            })() && <QuickQuestions onQuestionClick={handleSendMessage} />}
             
             {/* Input Area */}
             <ChatInput onSendMessage={handleSendMessage} disabled={isLoading} />

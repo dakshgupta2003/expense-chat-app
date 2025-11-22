@@ -11,21 +11,31 @@ import GoldPriceChart from './GoldPriceChart';
 import Nifty50Chart from './Nifty50Chart';
 import TagSpendingChart from '../charts/TagSpendingChart';
 import MultiTagTrendChart from '../charts/MultiTagTrendChart';
+import DynamicFollowUpQuestions from './DynamicFollowUpQuestions';
 import { renderMarkdown } from '../../utils/markdown';
 
-const ChatMessage = ({ message }) => {
+const ChatMessage = ({ message, onFollowUpClick }) => {
   const isBot = message.sender === 'bot';
   const [showCharts, setShowCharts] = useState(true);
   const [showTagChart, setShowTagChart] = useState(false);
   const [showSpendingAnalysisChart, setShowSpendingAnalysisChart] = useState(false);
   
+  // LOG MESSAGE TEXT BEFORE PARSING
+  if (isBot) {
+    console.log('╔═══════════════════════════════════════════════════════════╗');
+    console.log('║ 📝 FULL AI RESPONSE (before chart parsing):              ║');
+    console.log('╚═══════════════════════════════════════════════════════════╝');
+    console.log(message.text);
+    console.log('═══════════════════════════════════════════════════════════');
+  }
+  
   // Parse spending data if this is a bot message (for local parsing)
   const spendingData = isBot ? parseSpendingData(message.text) : null;
   const hasCharts = hasVisualizableData(message.text);
 
-  // Debug logging
+  // Debug logging for chart parsing
   if (isBot && hasCharts) {
-    console.log('📊 Charts detected for message:', message.text.substring(0, 50) + '...');
+    console.log('📊 Charts detected! Starting data extraction...');
     console.log('📊 Parsed data:', spendingData);
   }
 
@@ -37,6 +47,9 @@ const ChatMessage = ({ message }) => {
   
   // Check if we have multi-tag spending analysis chart data
   const hasMultiTagChart = isBot && message.visualization?.type === 'multi_tag_trend_chart';
+  
+  // Check if we have merchant spending visualization from backend
+  const hasMerchantVisualization = isBot && message.visualization?.type === 'merchant_spending';
 
   return (
     <div className={`flex gap-3 ${isBot ? 'justify-start' : 'justify-end'} mb-4`}>
@@ -153,8 +166,39 @@ const ChatMessage = ({ message }) => {
                 </div>
               )}
 
+              {/* Merchant visualization from backend */}
+              {hasMerchantVisualization && (
+                <div className="px-4 pb-4">
+                  {/* Stats Cards */}
+                  <div className="mb-4">
+                    <SpendingStats 
+                      summary={{
+                        totalAmount: message.visualization.totalAmount,
+                        transactionCount: message.visualization.transactionCount,
+                        dateRange: { 
+                          start: message.visualization.period, 
+                          end: message.visualization.period 
+                        }
+                      }} 
+                      categories={[]}
+                    />
+                  </div>
+
+                  {/* Show markdown text below stats */}
+                  <div className="text-sm leading-relaxed whitespace-pre-wrap">
+                    {renderMarkdown(message.text)}
+                  </div>
+                  
+                  {message.timestamp && (
+                    <p className="text-xs mt-3 text-gray-500">
+                      {message.timestamp}
+                    </p>
+                  )}
+                </div>
+              )}
+
               {/* Text view (markdown formatted) */}
-              {(!hasCharts || !showCharts || hasServerVisualization) && !showTagChart && !hasMultiTagChart && (
+              {(!hasCharts || !showCharts || hasServerVisualization) && !showTagChart && !hasMultiTagChart && !hasMerchantVisualization && (
                 <div className="px-4 py-3 rounded-2xl bg-gray-100 rounded-tl-none">
                   <div className="text-sm leading-relaxed whitespace-pre-wrap">
                     {renderMarkdown(message.text)}
@@ -240,8 +284,8 @@ const ChatMessage = ({ message }) => {
           </div>
         )}
 
-        {/* Render server-sent visualization if present (excluding tag charts and multi-tag charts which have their own toggle) */}
-        {hasServerVisualization && !hasTagChart && !hasMultiTagChart && (
+        {/* Render server-sent visualization if present (excluding tag charts, multi-tag charts, and merchant visualizations which have their own rendering) */}
+        {hasServerVisualization && !hasTagChart && !hasMultiTagChart && !hasMerchantVisualization && (
           <div className="mt-3 bg-white rounded-xl p-4 shadow-md border border-gray-200" style={{ overflow: 'visible' }}>
             {(() => {
               // Debug logging
@@ -289,6 +333,14 @@ const ChatMessage = ({ message }) => {
               );
             })()}
           </div>
+        )}
+
+        {/* Dynamic Follow-up Questions (only for bot messages) */}
+        {isBot && message.followup_questions && message.followup_questions.length > 0 && onFollowUpClick && (
+          <DynamicFollowUpQuestions 
+            questions={message.followup_questions}
+            onQuestionClick={onFollowUpClick}
+          />
         )}
       </div>
 

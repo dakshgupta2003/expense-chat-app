@@ -77,14 +77,16 @@ class SpendingAnalysisService:
             if len(amounts) < 2:
                 continue
             
-            # Calculate trend (comparing latest 2 months)
+            # Calculate trend (comparing latest 2 months: October vs November)
             oct_amount = amounts[1] if len(amounts) > 1 else 0
             nov_amount = amounts[2] if len(amounts) > 2 else 0
             
             trend = "stable"
             trend_percentage = 0
             
+            # Handle different scenarios for trend calculation
             if oct_amount > 0:
+                # Both months have spending - calculate percentage change
                 change_percentage = ((nov_amount - oct_amount) / oct_amount) * 100
                 trend_percentage = round(change_percentage, 1)
                 
@@ -97,6 +99,20 @@ class SpendingAnalysisService:
                 else:
                     trend = "stable"
                     stable_tags.append(tag_name)
+            elif oct_amount == 0 and nov_amount > 0:
+                # Started spending in November (0 -> positive)
+                trend = "increasing"
+                trend_percentage = 100.0  # Infinite increase, but we cap at 100%
+                increasing_tags.append(tag_name)
+            elif oct_amount > 0 and nov_amount == 0:
+                # Stopped spending in November (positive -> 0)
+                trend = "decreasing"
+                trend_percentage = -100.0
+                decreasing_tags.append(tag_name)
+            else:
+                # Both months are 0 - stable
+                trend = "stable"
+                stable_tags.append(tag_name)
             
             # Calculate slope = (November - September) / 2
             sept_amount = amounts[0] if len(amounts) > 0 else 0
@@ -201,7 +217,7 @@ class SpendingAnalysisService:
         total_spending_all = trends_data.get('total_spending_all_tags', 0)
         total_spending_by_month = trends_data.get('total_spending_by_month', {})
         
-        response = f"📊 Your Spending Analysis (Sep - Nov 2025)\n\n"
+        response = f"Your Spending Analysis (Sep - Nov 2025)\n\n"
         response += f"Total Spending: ₹{total_spending_all:,.2f}\n\n"
         
         # Month-wise breakdown (using actual total spending per month)
@@ -227,7 +243,7 @@ class SpendingAnalysisService:
         
         # Trend Analysis
         if insights['increasing_tags']:
-            response += "📈 Increasing Spending Trends:\n"
+            response += "Increasing Spending Trends:\n"
             for tag_name in insights['increasing_tags'][:3]:  # Top 3
                 tag = next((t for t in tags if t['name'] == tag_name), None)
                 if tag:
@@ -239,7 +255,7 @@ class SpendingAnalysisService:
             response += "\n"
         
         if insights['decreasing_tags']:
-            response += "📉 Decreasing Spending Trends:\n"
+            response += "Decreasing Spending Trends:\n"
             for tag_name in insights['decreasing_tags'][:3]:  # Top 3
                 tag = next((t for t in tags if t['name'] == tag_name), None)
                 if tag:

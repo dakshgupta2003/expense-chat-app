@@ -209,7 +209,7 @@ const MultiTagTrendChart = ({ data }) => {
           <div className="space-y-2 mb-4">
             {data.insights.increasing_tags.length > 0 && (
               <div className="text-sm">
-                <span className="text-red-600 font-medium">📈 Increasing Spending: </span>
+                <span className="text-red-600 font-medium">Increasing Spending: </span>
                 <span className="text-gray-700">
                   {data.insights.increasing_tags.slice(0, 3).join(', ')}
                   {data.insights.increasing_tags.length > 3 && 

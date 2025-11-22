@@ -43,10 +43,10 @@ class MerchantDataService:
         return self.data
     
     def is_merchant_query(self, query: str) -> bool:
-        """Detect if query is merchant-related (English + Hindi)"""
+        """Detect if query is merchant-related (English + Hindi - both Roman & Devanagari)"""
         query_lower = query.lower()
         
-        # Merchant-specific keywords (English + Hindi)
+        # Merchant-specific keywords (English + Hindi in both Roman & Devanagari script)
         merchant_keywords = [
             # English
             'merchant', 'merchants', 'store', 'shop', 'vendor', 'seller',
@@ -56,7 +56,14 @@ class MerchantDataService:
             'transaction with', 'payment to', 'garg', 'abhibus',
             # Hindi (Roman script)
             'dukaan', 'dukaandar',  # shop, shopkeeper
-            'vyapari'  # trader/merchant
+            'vyapari',  # trader/merchant
+            # Hindi (Devanagari script)
+            'मर्चेंट', 'मर्चेंट्स',  # merchant, merchants
+            'दुकान', 'दुकानदार',  # shop, shopkeeper
+            'व्यापारी',  # trader
+            'खरीदा', 'खरीदी',  # bought
+            'भुगतान',  # payment
+            'लेनदेन'  # transaction
         ]
         
         return any(keyword in query_lower for keyword in merchant_keywords)
@@ -225,26 +232,25 @@ class MerchantDataService:
             'type': 'general',
             'data': None,
             'context': {},
-            'ambiguous': False  # Flag for LLM to ask clarifying questions
+            'ambiguous': False  # Never ask for clarification - show all months by default
         }
         
-        # Check if time range is ambiguous (no month specified and no explicit "all")
-        time_range_keywords = ['all', 'overall', 'total', 'everything', 'complete', 'entire', 'full']
-        is_time_explicit = month is not None or any(kw in query_lower for kw in time_range_keywords)
+        # Default behavior: If no month specified, show all available months
+        # No need to check for ambiguity - always show data
         
         # Top merchants query
         if any(keyword in query_lower for keyword in ['top', 'most', 'highest']):
             result['type'] = 'top_merchants'
             result['data'] = self.get_top_merchants(10, month)
-            result['context'] = {'month': month, 'limit': 10, 'ambiguous': not is_time_explicit}
-            result['ambiguous'] = not is_time_explicit
+            result['context'] = {'month': month or 'all', 'limit': 10}
+            # ambiguous = False (show all data by default)
         
         # Specific merchant query
         elif merchant_name:
             result['type'] = 'merchant_transactions'
             result['data'] = self.get_total_spending_by_merchant(merchant_name, month)
-            result['context'] = {'merchant': merchant_name, 'month': month, 'ambiguous': not is_time_explicit}
-            result['ambiguous'] = not is_time_explicit
+            result['context'] = {'merchant': merchant_name, 'month': month or 'all'}
+            # ambiguous = False (show all data by default)
         
         # Amount-based query
         elif any(keyword in query_lower for keyword in ['above', 'more than', 'greater than']):
@@ -253,15 +259,15 @@ class MerchantDataService:
                 amount = float(amount_match.group(1))
                 result['type'] = 'amount_filter'
                 result['data'] = self.get_transactions_above_amount(amount, month)
-                result['context'] = {'amount': amount, 'filter': 'above', 'month': month, 'ambiguous': not is_time_explicit}
-                result['ambiguous'] = not is_time_explicit
+                result['context'] = {'amount': amount, 'filter': 'above', 'month': month or 'all'}
+                # ambiguous = False (show all data by default)
         
         # General merchant list
         else:
             result['type'] = 'all_transactions'
             result['data'] = self.get_all_transactions(month)
-            result['context'] = {'month': month, 'ambiguous': not is_time_explicit}
-            result['ambiguous'] = not is_time_explicit
+            result['context'] = {'month': month or 'all'}
+            # ambiguous = False (show all data by default)
         
         return result
     
@@ -278,6 +284,55 @@ class MerchantDataService:
             'total_amount': self.data.get('total_amount_paid_year'),
             'months_available': list(months.keys()),
             'months_count': len(months)
+        }
+    
+    def get_merchant_chart_data(self, merchant_analysis: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Generate chart data for merchant queries to pass to frontend
+        Returns: Dict with type, totalAmount, transactionCount, and period
+        """
+        if not merchant_analysis or not merchant_analysis.get('data'):
+            return None
+        
+        data = merchant_analysis['data']
+        context = merchant_analysis.get('context', {})
+        month = context.get('month')
+        query_type = merchant_analysis.get('type', '')
+        
+        # Determine period
+        if month and month != 'all':
+            period = f"{month.capitalize()} 2025"
+        else:
+            # All months
+            period = "Sep - Nov 2025"
+        
+        # Calculate totals based on data type
+        if isinstance(data, list):
+            if query_type == 'all_transactions' or query_type == 'merchant_transactions' or query_type == 'amount_filter':
+                # List of individual transactions - calculate from transactions
+                total_amount = sum(txn.get('amount_paid_inr', 0) for txn in data)
+                total_transactions = len(data)
+            elif query_type == 'top_merchants':
+                # List of merchant summaries - use their aggregated values
+                # Field names from JSON: total_amount_inr, total_transactions
+                total_amount = sum(item.get('total_amount_inr', 0) for item in data)
+                total_transactions = sum(item.get('total_transactions', 0) for item in data)
+                print(f"📊 Top merchants chart data: {len(data)} merchants, Total: ₹{total_amount}, Transactions: {total_transactions}")
+            else:
+                # Fallback: try to sum amount_paid_inr from transactions
+                total_amount = sum(item.get('amount_paid_inr', 0) for item in data)
+                total_transactions = len(data)
+        else:
+            # Unexpected data format
+            print(f"⚠️ Unexpected data format in get_merchant_chart_data: {type(data)}")
+            return None
+        
+        return {
+            "type": "merchant_spending",
+            "totalAmount": float(total_amount),
+            "transactionCount": int(total_transactions),
+            "period": period,
+            "month": month or "all"
         }
 
 

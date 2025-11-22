@@ -287,7 +287,7 @@ class TagDataService:
             return f"❌ {insights['error']}\n\nAvailable tags: {', '.join(insights['available_tags'][:10])}..."
         
         if insights.get("type") == "top_tags_summary":
-            response = "📊 Your Top Spending Tags:\n\n"
+            response = "Your Top Spending Tags:\n\n"
             
             for idx, tag_info in enumerate(insights["top_tags"], 1):
                 response += f"{idx}. {tag_info['tag']}\n"

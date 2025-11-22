@@ -21,7 +21,7 @@ const TagSpendingChart = ({ data }) => {
   const firstSpent = data.spent[0];
   const lastSpent = data.spent[data.spent.length - 1];
   const trend = lastSpent > firstSpent ? 'increasing' : lastSpent < firstSpent ? 'decreasing' : 'stable';
-  const trendIcon = trend === 'increasing' ? '📈' : trend === 'decreasing' ? '📉' : '➡️';
+  const trendIcon = trend === 'increasing' ? '↑' : trend === 'decreasing' ? '↓' : '➡️';
   const trendColor = trend === 'increasing' ? 'text-red-600' : trend === 'decreasing' ? 'text-green-600' : 'text-gray-600';
 
   // Custom tooltip

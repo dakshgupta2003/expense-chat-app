@@ -36,6 +36,63 @@ def get_openai_client():
     )
 
 
+def is_financial_or_greeting_query(query: str) -> bool:
+    """
+    Check if a query is financial-related or a greeting message.
+    Returns True if the query should be processed, False otherwise.
+    """
+    query_lower = query.lower().strip()
+    
+    # Greeting keywords
+    greeting_keywords = [
+        "hello", "hi", "hey", "good morning", "good afternoon", "good evening",
+        "thanks", "thank you", "thank", "appreciate", "help", "assist",
+        "what can you do", "what do you do", "who are you", "introduce",
+        "bye", "goodbye", "see you", "talk later"
+    ]
+    
+    # Financial keywords - comprehensive list
+    financial_keywords = [
+        # Spending and expenses
+        "spend", "spending", "expense", "expenses", "cost", "costs", "spent",
+        # Transactions
+        "transaction", "transactions", "txn", "payment", "payments", "paid",
+        # Categories
+        "category", "categories", "food", "travel", "shopping", "entertainment",
+        "transport", "bills", "recharge", "healthcare", "education", "transfer",
+        # Time periods (only when combined with financial context)
+        "this month", "last month", "current month", "previous month",
+        "november", "october", "september", "december", "january", "february",
+        "march", "april", "may", "june", "july", "august",
+        # Analysis and insights
+        "analyze", "analysis", "breakdown", "summary", "insight", "insights",
+        "trend", "trends", "compare", "comparison", "total", "average",
+        # Merchants
+        "merchant", "merchants", "vendor", "vendors", "where did i spend",
+        "top merchants", "which merchant",
+        # Investment and savings
+        "invest", "investment", "investments", "savings", "save", "sip",
+        "mutual fund", "mutual funds", "nifty", "gold", "paytm gold", "paytm money",
+        "stocks", "returns", "cagr",
+        # Amounts and money
+        "rupee", "rupees", "rs", "₹", "amount", "money", "budget", "budgeting",
+        # Financial query patterns (more specific)
+        "how much", "when did i", "where did i spend", "show me my", "list my",
+        "tell me about my", "give me my", "display my", "find my"
+    ]
+    
+    # Check for greetings
+    if any(greeting in query_lower for greeting in greeting_keywords):
+        return True
+    
+    # Check for financial keywords
+    if any(keyword in query_lower for keyword in financial_keywords):
+        return True
+    
+    # If no financial or greeting keywords found, it's not a financial query
+    return False
+
+
 def extract_analytics_data(transactions: List[Transaction]) -> Dict[str, Any]:
     """Extract analytics data from transactions for context"""
     return {
@@ -400,6 +457,31 @@ def process_chatbot_query(
     was_merchant_context: bool = False
 ) -> Dict[str, Any]:
     """Process a chatbot query and return response"""
+    
+    # 🚫 STEP 0: Check if query is financial-related or greeting
+    # If not, return static response indicating this is a financial advisor
+    if not is_financial_or_greeting_query(query):
+        static_response = """I'm a financial advisor specialized in helping you understand your transactional spending history. 
+
+I can assist you with:
+- Analyzing your spending patterns and expenses
+- Showing transaction history and summaries
+- Providing insights on your spending by category, merchant, or time period
+- Investment suggestions based on your spending patterns
+- Quick queries about your transactional data
+
+Please ask me questions related to your financial transactions, spending analysis, or investment advice."""
+        
+        response = {
+            "response": static_response,
+            "query": query,
+            "analytics_data": {},
+            "has_investment_suggestion": False,
+            "visualization": None,
+            "is_quick_response": True,
+            "is_non_financial_query": True
+        }
+        return add_followup_questions(response, query)
     
     # Check for quick responses first (predefined answers for common questions)
     quick_response = get_quick_response(query)

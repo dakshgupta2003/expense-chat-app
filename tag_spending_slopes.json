@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2025-11-20T19:04:16+05:30",
+  "entityId": "1417094886",
+  "description": "Tag spending slopes calculated as (November spending - September spending) / 2",
+  "total_tags": 20,
+  "tags": [
+    {
+      "tag": "💵 Money Transfer",
+      "slope": 8076.5,
+      "september_spent": 0.0,
+      "october_spent": 0.0,
+      "november_spent": 16153.0,
+      "total_change": 16153.0,
+      "trend": "increasing"
+    },
+    {
+      "tag": "Goa Trip",
+      "slope": 699.65,
+      "september_spent": 0.0,
+      "october_spent": 0.0,
+      "november_spent": 1399.3,
+      "total_change": 1399.3,
+      "trend": "increasing"
+    },
+    {
+      "tag": "💵 Money Received",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 0.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "💰 Automatic Payment",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 401.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "💵 Self-Transfer",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 851.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "🏦 Services",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 390.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "ndrjsjnelakebbHqjqishsbsbsuh3h",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 60.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "🏦 Financial",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 2.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "🚖 Taxi",
+      "slope": 0.0,
+      "september_spent": 0.0,
+      "october_spent": 100.0,
+      "november_spent": 0.0,
+      "total_change": 0.0,
+      "trend": "stable"
+    },
+    {
+      "tag": "📚 Education",
+      "slope": -3.0,
+      "september_spent": 6.0,
+      "october_spent": 0.0,
+      "november_spent": 0.0,
+      "total_change": -6.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🧾 Bill Payments",
+      "slope": -21.5,
+      "september_spent": 43.0,
+      "october_spent": 0.0,
+      "november_spent": 0.0,
+      "total_change": -43.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "testing tag A",
+      "slope": -30.0,
+      "september_spent": 70.0,
+      "october_spent": 61.0,
+      "november_spent": 10.0,
+      "total_change": -60.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🥘 Food",
+      "slope": -129.59,
+      "september_spent": 644.18,
+      "october_spent": 1055.4,
+      "november_spent": 385.0,
+      "total_change": -259.18,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "test tag D",
+      "slope": -274.8,
+      "september_spent": 601.6,
+      "october_spent": 390.8,
+      "november_spent": 52.0,
+      "total_change": -549.6,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🔄 Miscellaneous",
+      "slope": -586.0,
+      "september_spent": 1187.0,
+      "october_spent": 1408.0,
+      "november_spent": 15.0,
+      "total_change": -1172.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🏥 Medical",
+      "slope": -817.5,
+      "september_spent": 1635.0,
+      "october_spent": 0.0,
+      "november_spent": 0.0,
+      "total_change": -1635.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🛍 Shopping",
+      "slope": -906.5,
+      "september_spent": 2073.0,
+      "october_spent": 77780.0,
+      "november_spent": 260.0,
+      "total_change": -1813.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "✈️ Travel",
+      "slope": -914.65,
+      "september_spent": 2068.0,
+      "october_spent": 2559.7,
+      "november_spent": 238.7,
+      "total_change": -1829.3,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "🛒 Groceries",
+      "slope": -1906.5,
+      "september_spent": 5075.0,
+      "october_spent": 2338.45,
+      "november_spent": 1262.0,
+      "total_change": -3813.0,
+      "trend": "decreasing"
+    },
+    {
+      "tag": "💵 Transfers",
+      "slope": -6496.0,
+      "september_spent": 12992.0,
+      "october_spent": 7995.0,
+      "november_spent": 0.0,
+      "total_change": -12992.0,
+      "trend": "decreasing"
+    }
+  ]
+}

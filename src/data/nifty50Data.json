@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "currency": "INR",
+    "unit": "Index Points",
+    "lastUpdated": "2025-11-20",
+    "source": "Market Data (Yahoo / Investing)",
+    "description": "Monthly approximate NIFTY 50 index closing values"
+  },
+  "summary": {
+    "currentValue": 25875.80,
+    "currentMonth": "November",
+    "currentYear": 2025,
+    "yearToDateChange": 1231.00,
+    "yearToDateChangePercent": 5.00,
+    "yearHigh": 26216.05,
+    "yearLow": 23500.00
+  },
+  "yearlyData": {
+    "2025": [
+      { "month": "January", "monthNum": 1, "price": 23550.00, "date": "2025-01-31", "notes": "Approx" },
+      { "month": "February", "monthNum": 2, "price": 23650.00, "date": "2025-02-28", "notes": "Approx" },
+      { "month": "March", "monthNum": 3, "price": 23400.00, "date": "2025-03-31", "notes": "Correction" },
+      { "month": "April", "monthNum": 4, "price": 23800.00, "date": "2025-04-30", "notes": "Recovery" },
+      { "month": "May", "monthNum": 5, "price": 24000.00, "date": "2025-05-31", "notes": "Trend up" },
+      { "month": "June", "monthNum": 6, "price": 24250.00, "date": "2025-06-30", "notes": "Mid-year" },
+      { "month": "July", "monthNum": 7, "price": 24300.00, "date": "2025-07-31", "notes": "Stabilization" },
+      { "month": "August", "monthNum": 8, "price": 24500.00, "date": "2025-08-31", "notes": "Uptrend" },
+      { "month": "September", "monthNum": 9, "price": 24800.00, "date": "2025-09-30", "notes": "Strong month" },
+      { "month": "October", "monthNum": 10, "price": 25400.00, "date": "2025-10-31", "notes": "Rally continues" },
+      { "month": "November", "monthNum": 11, "price": 25875.80, "date": "2025-11-20", "notes": "Latest closing" },
+      { "month": "December", "monthNum": 12, "price": 26000.00, "date": "2025-12-31", "notes": "Estimate" }
+    ],
+    "2024": [
+      { "month": "January", "monthNum": 1, "price": 21725.70, "date": "2024-01-31", "notes": "Based on historical daily close" },
+      { "month": "February", "monthNum": 2, "price": 21982.80, "date": "2024-02-29", "notes": "From monthly data" },
+      { "month": "March", "monthNum": 3, "price": 22326.90, "date": "2024-03-31", "notes": "From monthly data" },
+      { "month": "April", "monthNum": 4, "price": 22604.85, "date": "2024-04-30", "notes": "Monthly close" },
+      { "month": "May", "monthNum": 5, "price": 22530.70, "date": "2024-05-31", "notes": "Monthly close" },
+      { "month": "June", "monthNum": 6, "price": 24010.60, "date": "2024-06-30", "notes": "Monthly peak" },
+      { "month": "July", "monthNum": 7, "price": 24951.15, "date": "2024-07-31", "notes": "Strong rally" },
+      { "month": "August", "monthNum": 8, "price": 25235.90, "date": "2024-08-31", "notes": "High close" },
+      { "month": "September", "monthNum": 9, "price": 25810.85, "date": "2024-09-30", "notes": "Major high" },
+      { "month": "October", "monthNum": 10, "price": 24205.35, "date": "2024-10-31", "notes": "Correction" },
+      { "month": "November", "monthNum": 11, "price": 24131.10, "date": "2024-11-30", "notes": "Month close" },
+      { "month": "December", "monthNum": 12, "price": 23644.80, "date": "2024-12-31", "notes": "Year-end close" }
+    ]
+  },
+  "historicalComparison": {
+    "2025": {
+      "averagePrice": 24385.00,
+      "yearStartPrice": 23550.00,
+      "yearEndPrice": 26000.00,
+      "yearHigh": 26216.05,
+      "yearLow": 23400.00,
+      "yearGrowth": 10.45
+    },
+    "2024": {
+      "averagePrice": 23590.00,
+      "yearStartPrice": 21725.70,
+      "yearEndPrice": 23644.80,
+      "yearHigh": 25810.85,
+      "yearLow": 21725.70,
+      "yearGrowth": 8.80
+    }
+  },
+  "insights": {
+    "trendDirection": "upward (2024-2025)",
+    "volatility": "moderate",
+    "yearPerformance": "2024: good gain, 2025: recovery / rally",
+    "keyEvents": [
+      "Nifty broke 25,800 in September 2025",
+      "Strong rebound from mid-2025 corrections"
+    ]
+  }
+}

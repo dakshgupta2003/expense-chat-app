@@ -1,0 +1,514 @@
+{
+  "user": {
+    "entityId": "1417094886"
+  },
+  "monthly_data": {
+    "november_2025": {
+      "analysis_period": {
+        "month": "November 2025",
+        "start_date": "2025-11-01T00:00:00+05:30",
+        "end_date": "2025-11-30T23:59:59+05:30"
+      },
+      "summary": {
+        "total_spent": {
+          "amount": 19765,
+          "currency": "INR",
+          "transaction_count": 26
+        },
+        "total_received": {
+          "amount": 40270,
+          "currency": "INR",
+          "transaction_count": 5
+        },
+        "net_balance": {
+          "amount": 20505,
+          "currency": "INR",
+          "description": "Total Received - Total Spent"
+        }
+      },
+      "spending_by_tag": {
+        "💵 Money Transfer": {
+          "amount": 16143,
+          "percentage": 80.73,
+          "description": "Money transfers to other accounts"
+        },
+        "Goa Trip": {
+          "amount": 1399.30,
+          "percentage": 7.00,
+          "description": "Goa trip expenses"
+        },
+        "🛒 Groceries": {
+          "amount": 1262,
+          "percentage": 6.31,
+          "description": "Grocery shopping expenses"
+        },
+        "🥘 Food": {
+          "amount": 385,
+          "percentage": 1.93,
+          "description": "Food and dining expenses"
+        },
+        "🛍 Shopping": {
+          "amount": 260,
+          "percentage": 1.30,
+          "description": "Shopping expenses"
+        },
+        "✈️ Travel": {
+          "amount": 238.70,
+          "percentage": 1.19,
+          "description": "Travel related expenses"
+        },
+        "test tag D": {
+          "amount": 52,
+          "percentage": 0.26,
+          "description": "Test transactions with tag D"
+        },
+        "🔄 Miscellaneous": {
+          "amount": 15,
+          "percentage": 0.08,
+          "description": "Miscellaneous expenses"
+        },
+        "testing tag A": {
+          "amount": 10,
+          "percentage": 0.05,
+          "description": "Test transactions with tag A"
+        }
+      },
+      "received_by_tag": {
+        "💵 Money Received": {
+          "amount": 40110,
+          "percentage": 99.60,
+          "description": "Money received from other accounts"
+        },
+        "testing tag A": {
+          "amount": 90,
+          "percentage": 0.22,
+          "description": "Test transactions with tag A"
+        },
+        "🛍 Shopping": {
+          "amount": 70,
+          "percentage": 0.17,
+          "description": "Shopping refunds or returns"
+        }
+      },
+      "top_spending_categories": [
+        {
+          "rank": 1,
+          "category": "💵 Money Transfer",
+          "amount": 16143,
+          "percentage": 80.73
+        },
+        {
+          "rank": 2,
+          "category": "Goa Trip",
+          "amount": 1399.30,
+          "percentage": 7.00
+        },
+        {
+          "rank": 3,
+          "category": "🛒 Groceries",
+          "amount": 1262,
+          "percentage": 6.31
+        },
+        {
+          "rank": 4,
+          "category": "🥘 Food",
+          "amount": 385,
+          "percentage": 1.93
+        },
+        {
+          "rank": 5,
+          "category": "🛍 Shopping",
+          "amount": 260,
+          "percentage": 1.30
+        }
+      ],
+      "top_receiving_categories": [
+        {
+          "rank": 1,
+          "category": "💵 Money Received",
+          "amount": 40110,
+          "percentage": 99.60
+        },
+        {
+          "rank": 2,
+          "category": "testing tag A",
+          "amount": 90,
+          "percentage": 0.22
+        },
+        {
+          "rank": 3,
+          "category": "🛍 Shopping",
+          "amount": 70,
+          "percentage": 0.17
+        }
+      ],
+      "insights": {
+        "highest_spending_category": "💵 Money Transfer (80.73% of total spending)",
+        "highest_receiving_category": "💵 Money Received (99.60% of total received)",
+        "essential_expenses": {
+          "amount": 1647,
+          "percentage": 8.24,
+          "categories": ["🛒 Groceries", "🥘 Food"]
+        },
+        "discretionary_expenses": {
+          "amount": 1898,
+          "percentage": 9.49,
+          "categories": ["✈️ Travel", "🛍 Shopping", "Goa Trip"]
+        },
+        "income_analysis": {
+          "primary_source": "💵 Money Received",
+          "primary_source_amount": 40110,
+          "primary_source_percentage": 99.60
+        }
+      }
+    },
+    "october_2025": {
+      "analysis_period": {
+        "month": "October 2025",
+        "start_date": "2025-10-01T00:00:00+05:30",
+        "end_date": "2025-10-31T23:59:59+05:30"
+      },
+      "summary": {
+        "total_spent": {
+          "amount": 98043.35,
+          "currency": "INR",
+          "transaction_count": 86
+        },
+        "total_received": {
+          "amount": 10916.42,
+          "currency": "INR",
+          "transaction_count": 16
+        },
+        "net_balance": {
+          "amount": -87126.93,
+          "currency": "INR",
+          "description": "Total Received - Total Spent (Negative indicates deficit)"
+        }
+      },
+      "spending_by_tag": {
+        "🛍 Shopping": {
+          "amount": 77400,
+          "percentage": 78.45,
+          "description": "Shopping expenses including major purchases"
+        },
+        "💵 Transfers": {
+          "amount": 8824,
+          "percentage": 8.94,
+          "description": "Money transfers to other accounts"
+        },
+        "✈️ Travel": {
+          "amount": 4564.70,
+          "percentage": 4.63,
+          "description": "Travel related expenses"
+        },
+        "🛒 Groceries": {
+          "amount": 2051.45,
+          "percentage": 2.08,
+          "description": "Grocery shopping expenses"
+        },
+        "🥘 Food": {
+          "amount": 1579.40,
+          "percentage": 1.60,
+          "description": "Food and dining expenses"
+        },
+        "🔄 Miscellaneous": {
+          "amount": 1428,
+          "percentage": 1.45,
+          "description": "Miscellaneous expenses"
+        },
+        "💵 Self-Transfer": {
+          "amount": 851,
+          "percentage": 0.86,
+          "description": "Self account transfers"
+        },
+        "💰 Automatic Payment": {
+          "amount": 400,
+          "percentage": 0.41,
+          "description": "Automatic payments"
+        },
+        "test tag D": {
+          "amount": 390.80,
+          "percentage": 0.40,
+          "description": "Test transactions with tag D"
+        },
+        "🏦 Services": {
+          "amount": 390,
+          "percentage": 0.40,
+          "description": "Service payments"
+        },
+        "🚖 Taxi": {
+          "amount": 100,
+          "percentage": 0.10,
+          "description": "Taxi and ride expenses"
+        },
+        "testing tag A": {
+          "amount": 61,
+          "percentage": 0.06,
+          "description": "Test transactions with tag A"
+        },
+        "Other": {
+          "amount": 60,
+          "percentage": 0.06,
+          "description": "Other miscellaneous tags"
+        }
+      },
+      "received_by_tag": {
+        "💵 Money Received": {
+          "amount": 10815.42,
+          "percentage": 99.07,
+          "description": "Money received from other accounts"
+        },
+        "testing tag A": {
+          "amount": 101,
+          "percentage": 0.93,
+          "description": "Test transactions with tag A"
+        }
+      },
+      "top_spending_categories": [
+        {
+          "rank": 1,
+          "category": "🛍 Shopping",
+          "amount": 77400,
+          "percentage": 78.45
+        },
+        {
+          "rank": 2,
+          "category": "💵 Transfers",
+          "amount": 8824,
+          "percentage": 8.94
+        },
+        {
+          "rank": 3,
+          "category": "✈️ Travel",
+          "amount": 4564.70,
+          "percentage": 4.63
+        },
+        {
+          "rank": 4,
+          "category": "🛒 Groceries",
+          "amount": 2051.45,
+          "percentage": 2.08
+        },
+        {
+          "rank": 5,
+          "category": "🥘 Food",
+          "amount": 1579.40,
+          "percentage": 1.60
+        }
+      ],
+      "top_receiving_categories": [
+        {
+          "rank": 1,
+          "category": "💵 Money Received",
+          "amount": 10815.42,
+          "percentage": 99.07
+        },
+        {
+          "rank": 2,
+          "category": "testing tag A",
+          "amount": 101,
+          "percentage": 0.93
+        }
+      ],
+      "insights": {
+        "highest_spending_category": "🛍 Shopping (78.45% of total spending)",
+        "highest_receiving_category": "💵 Money Received (99.07% of total received)",
+        "essential_expenses": {
+          "amount": 3630.85,
+          "percentage": 3.68,
+          "categories": ["🛒 Groceries", "🥘 Food"]
+        },
+        "discretionary_expenses": {
+          "amount": 81964.70,
+          "percentage": 83.08,
+          "categories": ["✈️ Travel", "🛍 Shopping"]
+        },
+        "income_analysis": {
+          "primary_source": "💵 Money Received",
+          "primary_source_amount": 10815.42,
+          "primary_source_percentage": 99.07
+        },
+        "financial_health": "Deficit month - spent ₹87,126.93 more than received"
+      }
+    },
+    "september_2025": {
+      "analysis_period": {
+        "month": "September 2025",
+        "start_date": "2025-09-01T00:00:00+05:30",
+        "end_date": "2025-09-30T23:59:59+05:30"
+      },
+      "summary": {
+        "total_spent": {
+          "amount": 26176.78,
+          "currency": "INR",
+          "transaction_count": 81
+        },
+        "total_received": {
+          "amount": 6,
+          "currency": "INR",
+          "transaction_count": 5
+        },
+        "net_balance": {
+          "amount": -26170.78,
+          "currency": "INR",
+          "description": "Total Received - Total Spent (Negative indicates deficit)"
+        }
+      },
+      "spending_by_tag": {
+        "💵 Transfers": {
+          "amount": 13756,
+          "percentage": 51.74,
+          "description": "Money transfers to other accounts"
+        },
+        "🛒 Groceries": {
+          "amount": 3794,
+          "percentage": 14.27,
+          "description": "Grocery shopping expenses"
+        },
+        "🛍 Shopping": {
+          "amount": 2033,
+          "percentage": 7.65,
+          "description": "Shopping expenses"
+        },
+        "✈️ Travel": {
+          "amount": 2067,
+          "percentage": 7.77,
+          "description": "Travel related expenses"
+        },
+        "🏥 Medical": {
+          "amount": 1635,
+          "percentage": 6.15,
+          "description": "Medical and healthcare expenses"
+        },
+        "🔄 Miscellaneous": {
+          "amount": 1198,
+          "percentage": 4.51,
+          "description": "Miscellaneous expenses"
+        },
+        "🥘 Food": {
+          "amount": 596.18,
+          "percentage": 2.24,
+          "description": "Food and dining expenses"
+        },
+        "test tag D": {
+          "amount": 600.80,
+          "percentage": 2.26,
+          "description": "Test transactions with tag D"
+        },
+        "testing tag A": {
+          "amount": 70,
+          "percentage": 0.26,
+          "description": "Test transactions with tag A"
+        },
+        "🧾 Bill Payments": {
+          "amount": 43,
+          "percentage": 0.16,
+          "description": "Bill payment transactions"
+        },
+        "📚 Education": {
+          "amount": 6,
+          "percentage": 0.02,
+          "description": "Education related expenses"
+        }
+      },
+      "received_by_tag": {
+        "💵 Money Received": {
+          "amount": 3,
+          "percentage": 50.00,
+          "description": "Money received from other accounts"
+        },
+        "💵 Self-Transfer": {
+          "amount": 2,
+          "percentage": 33.33,
+          "description": "Self account transfers"
+        },
+        "testing tag A": {
+          "amount": 1,
+          "percentage": 16.67,
+          "description": "Test transactions with tag A"
+        }
+      },
+      "top_spending_categories": [
+        {
+          "rank": 1,
+          "category": "💵 Transfers",
+          "amount": 13756,
+          "percentage": 51.74
+        },
+        {
+          "rank": 2,
+          "category": "🛒 Groceries",
+          "amount": 3794,
+          "percentage": 14.27
+        },
+        {
+          "rank": 3,
+          "category": "✈️ Travel",
+          "amount": 2067,
+          "percentage": 7.77
+        },
+        {
+          "rank": 4,
+          "category": "🛍 Shopping",
+          "amount": 2033,
+          "percentage": 7.65
+        },
+        {
+          "rank": 5,
+          "category": "🏥 Medical",
+          "amount": 1635,
+          "percentage": 6.15
+        }
+      ],
+      "top_receiving_categories": [
+        {
+          "rank": 1,
+          "category": "💵 Money Received",
+          "amount": 3,
+          "percentage": 50.00
+        },
+        {
+          "rank": 2,
+          "category": "💵 Self-Transfer",
+          "amount": 2,
+          "percentage": 33.33
+        },
+        {
+          "rank": 3,
+          "category": "testing tag A",
+          "amount": 1,
+          "percentage": 16.67
+        }
+      ],
+      "insights": {
+        "highest_spending_category": "💵 Transfers (51.74% of total spending)",
+        "highest_receiving_category": "💵 Money Received (50.00% of total received)",
+        "essential_expenses": {
+          "amount": 4390.18,
+          "percentage": 16.51,
+          "categories": ["🛒 Groceries", "🥘 Food"]
+        },
+        "discretionary_expenses": {
+          "amount": 4100,
+          "percentage": 15.42,
+          "categories": ["✈️ Travel", "🛍 Shopping"]
+        },
+        "income_analysis": {
+          "primary_source": "💵 Money Received",
+          "primary_source_amount": 3,
+          "primary_source_percentage": 50.00
+        },
+        "financial_health": "Severe deficit month - spent ₹26,170.78 more than received. Very low income recorded."
+      }
+    }
+  },
+  "metadata": {
+    "generated_at": "2025-11-18",
+    "data_source": "Elasticsearch MCP Server",
+    "months_covered": ["November 2025", "October 2025", "September 2025"],
+    "filters_applied": [
+      "showInListing: true",
+      "isVisible: true"
+    ]
+  }
+}

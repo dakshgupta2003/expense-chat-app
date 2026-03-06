@@ -1,0 +1,86 @@
+{
+  "description": "Financial Q&A examples for context-aware follow-up questions",
+  "categories": {
+    "spending_analysis": {
+      "questions": [
+        "How can I reduce my monthly expenses?",
+        "What are my top 3 spending categories?",
+        "Show me spending trends over the last 3 months",
+        "Which month did I spend the most?"
+      ]
+    },
+    "food_expenses": {
+      "questions": [
+        "How much did I spend on food this month?",
+        "Compare my food spending across months",
+        "What percentage of my budget goes to food?",
+        "Show me restaurants where I spent the most"
+      ]
+    },
+    "travel_expenses": {
+      "questions": [
+        "How much did I spend on travel?",
+        "Show my travel expenses by month",
+        "What's my average travel spending?",
+        "List all travel-related transactions"
+      ]
+    },
+    "investment_opportunities": {
+      "questions": [
+        "How can I start investing in Paytm Money?",
+        "What are the benefits of investing in gold?",
+        "Show me Paytm Gold price trends",
+        "How much should I invest monthly?"
+      ]
+    },
+    "merchant_analysis": {
+      "questions": [
+        "Which merchants do I spend the most at?",
+        "Show my top 5 merchant transactions",
+        "How much did I spend at specific stores?",
+        "Compare merchant spending month over month"
+      ]
+    },
+    "tag_insights": {
+      "questions": [
+        "What tags do I use for expenses?",
+        "Show spending breakdown by tags",
+        "Which tag has the highest expenses?",
+        "Compare tag spending trends"
+      ]
+    },
+    "savings_tips": {
+      "questions": [
+        "How can I save more money?",
+        "What's my savings potential?",
+        "Show me areas where I can cut costs",
+        "Give me personalized savings advice"
+      ]
+    },
+    "monthly_summary": {
+      "questions": [
+        "Show me this month's spending summary",
+        "Compare this month to last month",
+        "What's my total spending this year?",
+        "Break down my expenses by category"
+      ]
+    },
+    "transfers": {
+      "questions": [
+        "How much did I transfer this month?",
+        "Show all money transfers",
+        "Who did I send money to?",
+        "What's my transfer history?"
+      ]
+    },
+    "financial_health": {
+      "questions": [
+        "How is my financial health?",
+        "Am I spending within budget?",
+        "Show my income vs expenses",
+        "Give me a financial wellness score"
+      ]
+    }
+  }
+}
+
